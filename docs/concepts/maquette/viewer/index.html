@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PictureTime maquette 3D</title>
+<title>PictureTime 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,15 +39,20 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </head>
 <body>
 <div class="band">
-  <h1>PictureTime, maquette de prise en main</h1>
-  <p class="lead">Le boîtier factice aux dimensions prévues. Faites-le tourner pour juger la taille, la poignée et la place des commandes.</p>
+  <h1>PictureTime en 3D</h1>
+  <p class="lead">L'appareil fini tel qu'on l'imagine aujourd'hui, et la maquette de prise en main à imprimer. Faites-le tourner pour juger la taille, la poignée et la place des commandes.</p>
 
   <div class="stage" id="stage">
-    <div class="load" id="load">Chargement de la maquette…</div>
+    <div class="load" id="load">Chargement…</div>
     <div class="hint">Glisser pour tourner, pincer ou molette pour zoomer</div>
   </div>
 
   <div class="bar">
+    <div class="grp" role="group" aria-label="Modèle">
+      <span>Modèle</span>
+      <button id="mProd" aria-pressed="true">Produit fini</button>
+      <button id="mMaq" aria-pressed="false">Maquette</button>
+    </div>
     <div class="grp" role="group" aria-label="Style">
       <span>Style</span>
       <button id="sRetro" aria-pressed="true">Rétro</button>
@@ -66,16 +71,18 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   </div>
 
   <div class="specs">
-    <div class="card"><b>115 × 70 × 35 mm</b><small>boîtier seul</small></div>
-    <div class="card"><b>≈ 123 × 67 × 77 mm</b><small>avec objectif 6 mm, déclencheur et attaches</small></div>
+    <div class="card"><b>115 × 70 × 35 mm</b><small>boîtier seul (35 à 38 mm d'épaisseur selon la batterie)</small></div>
+    <div class="card"><b>≈ 123 × 68 × 77 mm</b><small>avec objectif 6 mm, poignée et déclencheur</small></div>
     <div class="card"><b>250 à 300 g</b><small>poids estimé de l'appareil fini (non mesuré)</small></div>
     <div class="card"><b>147 × 72 × 8 mm</b><small>smartphone de référence affiché à côté</small></div>
   </div>
-  <p class="note">Disposition vue de derrière : viseur en haut à gauche, poignée galbée à droite (variante 10 mm affichée ; une variante 6 mm est imprimée aussi), déclencheur avec collier OFF · COULEUR · N&B, molettes vitesse puis ISO, griffe flash au-dessus du viseur ; roue de correction d’exposition à plat dans l’angle arrière droit (le pouce la fait défiler de côté), avec un appui-pouce en dessous ; le viseur est dans le boîtier, sous la griffe (fenêtres en façade et au dos). Couleurs indicatives : le style final se choisit plus tard. La maquette imprimée est une pièce pleine, les molettes ne tournent pas.</p>
+  <p class="note"><b>Produit fini (approximatif)</b> : capot et dessous en aluminium usiné, flancs gainés de simili-cuir, poignée galbée gainée, objectif noir avec ergot de mise au point, molettes métal, déclencheur chromé avec bouton souple rouge, griffe flash au-dessus du viseur intégré. Les matières et couleurs sont indicatives. <b>Maquette</b> : la pièce pleine à imprimer pour la prise en main.</p>
+  <p class="note">Disposition vue de derrière : viseur en haut à gauche, poignée à droite, déclencheur avec collier OFF · COULEUR · N&amp;B, molettes vitesse puis ISO, griffe ; roue de correction d’exposition à plat dans l’angle arrière droit, appui-pouce en dessous.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 (() => {
 const stage = document.getElementById('stage');
@@ -85,11 +92,10 @@ try {
   if (!window.THREE) throw new Error('three.js not loaded');
   renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
 } catch (e) {
-  // No 3D in this browser: show a fixed render instead of a stuck loader.
   load.remove();
   const img = document.createElement('img');
-  img.src = 'rendu-trois-quarts.png';
-  img.alt = 'Maquette vue de trois-quarts avant';
+  img.src = 'produit-trois-quarts.png';
+  img.alt = 'Appareil fini vu de trois-quarts avant';
   img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
   stage.prepend(img);
   stage.querySelector('.hint').textContent = 'Vue 3D indisponible dans ce navigateur : rendu fixe';
@@ -97,47 +103,39 @@ try {
   return;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
+if (THREE.RoomEnvironment) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+}
 const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.minDistance = 150;
 controls.maxDistance = 900;
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.75));
-const key = new THREE.DirectionalLight(0xffffff, 0.75);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 0.8);
 key.position.set(-200, 300, 260);
 scene.add(key);
-const rim = new THREE.DirectionalLight(0xffffff, 0.35);
-rim.position.set(250, 120, -200);
-scene.add(rim);
-
-const group = new THREE.Group();
-scene.add(group);
 
 // Model coordinates (CadQuery): X right (seen from front), Y towards the back, Z up.
-// Three.js: Y up. Rotate -90° around X so Z becomes up and the lens faces +Z.
-const CENTER = new THREE.Vector3(57.5, 0, 35);
+const CENTER = {x: 57.5, z: 35};
 
-// Part colours by position, for the two styles: [retro, cel].
-const C = {
-  leather: [0x232323, 0xefe8d8],
-  plate: [0xc3c5c7, 0x9aa0a6],
-  lens: [0x18181a, 0x3a3d42],
-  metal: [0xd2d3d4, 0xb9bcc0],
-  shutter: [0xc8371e, 0xc8371e],
+// Materials per style: [retro, cel].
+const MATS = {
+  'aluminium':    [{color: 0xc9ccce, metalness: 0.9, roughness: 0.35}, 0x9aa0a6],
+  'gainage':      [{color: 0x1b1b1b, metalness: 0.0, roughness: 0.9},  0xefe8d8],
+  'anodise-noir': [{color: 0x161617, metalness: 0.5, roughness: 0.45}, 0x3a3d42],
+  'chrome':       [{color: 0xe8e8e8, metalness: 1.0, roughness: 0.15}, 0xc9ccd0],
+  'rouge':        [{color: 0xb3261e, metalness: 0.1, roughness: 0.5},  0xc8371e],
+  'verre':        [{color: 0x1d2633, metalness: 0.2, roughness: 0.05}, 0x2a3440],
+  'acier':        [{color: 0xa8aaac, metalness: 0.9, roughness: 0.4},  0x8d9196],
+  'maquette':     [{color: 0x8f9296, metalness: 0.0, roughness: 0.8},  0xcfcac0],
 };
-function part(x, y, z) {
-  if (y < -0.5 && x > 28) return 'lens';
-  if (z > 72 && Math.hypot(x - 17, y - 12) < 5.5) return 'shutter';
-  if (z > 70.3) return 'metal';
-  if (z > 52.3) return 'plate';
-  return 'leather';
-}
-
-let mesh, edges, phone, style = 0;
 const toonGradient = (() => {
   const d = new Uint8Array([90, 170, 255]);
   const t = new THREE.DataTexture(d, 3, 1, THREE.LuminanceFormat);
@@ -146,23 +144,55 @@ const toonGradient = (() => {
   return t;
 })();
 
-function paint() {
-  const pos = mesh.geometry.attributes.position;
-  const col = mesh.geometry.attributes.color;
-  const c = new THREE.Color();
-  for (let i = 0; i < pos.count; i += 3) {
-    // Colour whole triangles by their centroid so parts keep clean borders.
-    const x = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3;
-    const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
-    const z = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
-    c.setHex(C[part(x, y, z)][style]);
-    for (let k = 0; k < 3; k++) col.setXYZ(i + k, c.r, c.g, c.b);
+function geometryFrom(b64, scale) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const q = new Int16Array(bytes.buffer);
+  const pos = new Float32Array(q.length);
+  for (let i = 0; i < q.length; i++) pos[i] = q[i] * scale;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function makeModel(parts, scale) {
+  const holder = new THREE.Group();
+  for (const p of parts) {
+    const geo = geometryFrom(p.positions, scale);
+    const mesh = new THREE.Mesh(geo);
+    mesh.userData.mat = p.mat;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 32), new THREE.LineBasicMaterial({color: 0x111111}));
+    edges.userData.edges = true;
+    holder.add(mesh, edges);
   }
-  col.needsUpdate = true;
-  mesh.material = style === 0
-    ? new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55, metalness: 0.15, flatShading: false})
-    : new THREE.MeshToonMaterial({vertexColors: true, gradientMap: toonGradient});
-  edges.visible = style === 1;
+  holder.rotation.x = -Math.PI / 2;
+  holder.position.set(-CENTER.x, -CENTER.z, 17.5);
+  return holder;
+}
+
+let models = {}, current = 'prod', style = 0, phone;
+
+function applyStyle() {
+  const model = models[current];
+  if (!model) return;
+  model.traverse(o => {
+    if (o.userData.edges) { o.visible = style === 1; return; }
+    if (!o.isMesh || !o.userData.mat) return;
+    const m = MATS[o.userData.mat] || MATS.maquette;
+    o.material = style === 0
+      ? new THREE.MeshStandardMaterial(Object.assign({flatShading: false}, m[0]))
+      : new THREE.MeshToonMaterial({color: m[1], gradientMap: toonGradient});
+  });
+}
+
+function show(name) {
+  current = name;
+  for (const [k, g] of Object.entries(models)) g.visible = k === name;
+  document.getElementById('mProd').setAttribute('aria-pressed', name === 'prod');
+  document.getElementById('mMaq').setAttribute('aria-pressed', name === 'maq');
+  applyStyle();
 }
 
 function makePhone() {
@@ -173,18 +203,15 @@ function makePhone() {
     new THREE.MeshStandardMaterial({color: 0x23262b, roughness: 0.15, metalness: 0.1}));
   screen.position.z = 3.95;
   g.add(body, screen);
-  // Standing upright to the left of the camera (seen from the front), same ground.
   g.position.set(-CENTER.x - 55, 147.6 / 2 - CENTER.z, 0);
   return g;
 }
 
-const VIEWS = {
-  tq: [-190, 120, 320], face: [0, 0, 420], dos: [0, 10, -420], dessus: [0, 420, 1],
-};
+const VIEWS = {tq: [-190, 120, 320], face: [0, 0, 420], dos: [0, 10, -420], dessus: [0, 420, 1]};
 function view(name) {
   const [x, y, z] = VIEWS[name];
   camera.position.set(x, y, z);
-  controls.target.set(phone.visible ? -40 : 0, 0, 0);
+  controls.target.set(phone && phone.visible ? -40 : 0, 0, 0);
   controls.update();
 }
 
@@ -197,61 +224,34 @@ function resize() {
 const ro = new ResizeObserver(resize);
 ro.observe(stage);
 
-async function fetchWithProgress(url) {
+async function getJSON(url) {
   const res = await fetch(url);
-  if (!res.ok || !res.body) return res.arrayBuffer();
-  const reader = res.body.getReader();
-  const chunks = [];
-  let got = 0;
-  for (;;) {
-    const {done, value} = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    got += value.length;
-    load.textContent = `Chargement de la maquette… ${(got / 1e6).toFixed(1)} Mo`;
-  }
-  const out = new Uint8Array(got);
-  let o = 0;
-  for (const c of chunks) { out.set(c, o); o += c.length; }
-  return out.buffer;
+  if (!res.ok) throw new Error(url);
+  return res.json();
 }
 
-fetchWithProgress('maquette.json').then(buf => {
-  const data = JSON.parse(new TextDecoder().decode(buf));
-  const bin = atob(data.positions);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const q = new Int16Array(bytes.buffer);
-  const pos = new Float32Array(q.length);
-  for (let i = 0; i < q.length; i++) pos[i] = q[i] * data.scale;
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3));
-  geo.computeVertexNormals();
-  mesh = new THREE.Mesh(geo);
-  edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 32),
-    new THREE.LineBasicMaterial({color: 0x111111}));
-  const holder = new THREE.Group();
-  holder.add(mesh, edges);
-  holder.rotation.x = -Math.PI / 2;
-  holder.position.set(-CENTER.x, -CENTER.z, 17.5);
-  group.add(holder);
+Promise.all([getJSON('produit.json'), getJSON('maquette.json')]).then(([prod, maq]) => {
+  models.prod = makeModel(prod.parts, prod.scale);
+  models.maq = makeModel([{mat: 'maquette', positions: maq.positions}], maq.scale);
+  scene.add(models.prod, models.maq);
   phone = makePhone();
-  group.add(phone);
-  paint();
+  scene.add(phone);
+  show('prod');
   view('tq');
   load.remove();
-}).catch(() => { load.textContent = 'La maquette n’a pas pu être chargée.'; });
+}).catch(() => { load.textContent = 'Le modèle n’a pas pu être chargé.'; });
 
 function setStyle(s) {
   style = s;
   document.getElementById('sRetro').setAttribute('aria-pressed', s === 0);
   document.getElementById('sCel').setAttribute('aria-pressed', s === 1);
-  if (mesh) paint();
+  applyStyle();
 }
 document.getElementById('sRetro').addEventListener('click', () => setStyle(0));
 document.getElementById('sCel').addEventListener('click', () => setStyle(1));
-document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => mesh && view(b.dataset.v)));
+document.getElementById('mProd').addEventListener('click', () => show('prod'));
+document.getElementById('mMaq').addEventListener('click', () => show('maq'));
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => models.prod && view(b.dataset.v)));
 document.getElementById('phone').addEventListener('click', e => {
   if (!phone) return;
   phone.visible = !phone.visible;
