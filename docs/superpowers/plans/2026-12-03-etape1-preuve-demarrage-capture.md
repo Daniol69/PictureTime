@@ -75,7 +75,7 @@ docs/etape1/mesures.md             # procédures de mesure + tableau de résulta
 
 ---
 
-### Tâche 1 : liste d'achats et guide de montage
+### Task 1: liste d'achats et guide de montage
 
 À livrer en premier : les délais de livraison sont les plus longs du projet.
 
@@ -125,7 +125,7 @@ git commit -m "docs: liste d'achats et guide de montage de l'étape 1"
 
 ---
 
-### Tâche 2 : logique pure (configuration, exposition, nommage, journal)
+### Task 2: logique pure (configuration, exposition, nommage, journal)
 
 **Fichiers :**
 - Créer : `firmware/app/CMakeLists.txt`, `src/settings.{h,cpp}`, `src/exposure.{h,cpp}`, `src/storage.{h,cpp}`, `src/shot_log.{h,cpp}`
@@ -227,7 +227,7 @@ git commit -m "feat(app): configuration, exposition, nommage et journal"
 
 ---
 
-### Tâche 3 : file d'écriture et écriture DNG
+### Task 3: file d'écriture et écriture DNG
 
 **Fichiers :**
 - Créer : `src/writer_queue.{h,cpp}`, `src/dng_writer.{h,cpp}`, `tools/check_dng.py`
@@ -298,7 +298,7 @@ git commit -m "feat(app): file d'écriture bornée et écriture DNG atomique"
 
 ---
 
-### Tâche 4 : parties matérielles et application complète
+### Task 4: parties matérielles et application complète
 
 Ces parties ne se testent pas sur PC. On vérifie qu'elles compilent ici, puis la vérification fonctionnelle se fait à la Tâche 6.
 
@@ -382,7 +382,7 @@ git commit -m "feat(app): capture libcamera, GPIO et boucle principale"
 
 ---
 
-### Tâche 5 : image Buildroot de base et livraison
+### Task 5: image Buildroot de base et livraison
 
 **Fichiers :**
 - Créer : tout `firmware/buildroot-external/`, `firmware/scripts/build-image.sh`, `firmware/scripts/buildroot-version` (contenu : `2025.02.1`, à remplacer par le dernier tag `2025.02.x` existant au moment de l'exécution)
@@ -447,7 +447,7 @@ git commit -m "feat(image): image Buildroot de base pour Pi Zero 2 W"
 
 ---
 
-### Tâche 6 : premières mesures sur l'appareil
+### Task 6: premières mesures sur l'appareil
 
 **Fichiers :**
 - Créer : `docs/etape1/mesures.md` (procédures + tableau de résultats, rempli au fur et à mesure)
@@ -507,7 +507,7 @@ git commit -m "docs: résultats des mesures de référence de l'étape 1"
 
 ---
 
-### Tâche 7 : optimisation du démarrage
+### Task 7: optimisation du démarrage
 
 On procède par paliers : chaque palier demande au porteur de réécrire une carte et de refaire la procédure de démarrage (5 démarrages). On ne garde un changement que s'il améliore le temps sans casser la capture. On s'arrête dès qu'on atteint 3 s.
 
