@@ -18,7 +18,7 @@ Disposition, vue de derrière (côté photographe) :
 - viseur en haut à gauche ;
 - poignée à droite ;
 - sur le capot, de droite à gauche : déclencheur avec son collier marche/arrêt, molette de vitesse (la plus grande), molette ISO, puis la griffe ;
-- molette de correction à l'arrière, dans l'angle droit, sous le pouce ;
+- molette de correction à l’arrière, dans l’angle droit, sous le pouce, légèrement enfoncée dans le capot et à environ 6 mm du collier du déclencheur ;
 - petit sélecteur couleur/N&B à l'arrière, sous la ligne du capot.
 
 ## Poids

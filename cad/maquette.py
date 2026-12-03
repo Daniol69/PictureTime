@@ -69,9 +69,11 @@ def viewfinder_windows(b):
 def top_controls():
     parts = []
     # Shutter button with ON/OFF collar (photographer's right = small X).
-    collar = cq.Workplane("XY").workplane(offset=H).center(17, 12).circle(9).extrude(2.2)
-    tab = cq.Workplane("XY").workplane(offset=H).center(17 + 10, 12 - 4).rect(7, 4).extrude(2.2)
-    button = cq.Workplane("XY").workplane(offset=H + 2.2).center(17, 12).circle(5).extrude(4).faces(">Z").fillet(1.5)
+    # Shutter towards the front edge, where the index finger falls.
+    SX, SY = 19, 10
+    collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
+    tab = cq.Workplane("XY").workplane(offset=H).center(SX + 10, SY - 3).rect(7, 4).extrude(2.2)
+    button = cq.Workplane("XY").workplane(offset=H + 2.2).center(SX, SY).circle(5).extrude(4).faces(">Z").fillet(1.5)
     parts += [collar.union(tab), button]
     # Speed dial (largest) and ISO dial.
     parts.append(knurled_disc(21, 7).translate((40, 15, H)))
@@ -80,8 +82,9 @@ def top_controls():
     shoe = cq.Workplane("XY").workplane(offset=H).center(82, 17).rect(18.6, 18).extrude(3)
     shoe = shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(82, 17).rect(12.5, 20).extrude(2))
     parts.append(shoe)
-    # Exposure compensation: small thumb dial at the back corner (photographer's right).
-    parts.append(knurled_disc(15, 5).translate((12, 29, H)))
+    # Exposure compensation: thumb dial sunk 2 mm into the back corner (photographer's right),
+    # overhanging the back edge so the thumb turns it from behind; ~6 mm clear of the shutter collar.
+    parts.append(knurled_disc(15, 5).translate((10.5, 31.5, H - 2)))
     return parts
 
 
