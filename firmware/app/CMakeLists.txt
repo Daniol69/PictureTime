@@ -24,6 +24,14 @@ pkg_check_modules(TIFF REQUIRED IMPORTED_TARGET libtiff-4)
 target_link_libraries(pt_core PUBLIC Threads::Threads PkgConfig::TIFF)
 target_include_directories(pt_core PUBLIC src)
 
+if(NOT PT_HOST_ONLY)
+  pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
+  pkg_check_modules(GPIOD REQUIRED IMPORTED_TARGET libgpiod>=2)
+  add_executable(picturetime src/main.cpp src/hw/capture.cpp src/hw/gpio.cpp)
+  target_link_libraries(picturetime PRIVATE pt_core PkgConfig::LIBCAMERA PkgConfig::GPIOD)
+  install(TARGETS picturetime RUNTIME DESTINATION bin)
+endif()
+
 if(PT_HOST_ONLY)
   # System GoogleTest (apt: libgtest-dev); fall back to downloading it.
   find_package(GTest QUIET)

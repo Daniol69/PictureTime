@@ -1,0 +1,169 @@
+// picturetime: camera application for the Raspberry Pi Zero 2 W + HQ camera.
+#include <fcntl.h>
+#include <sys/statvfs.h>
+#include <unistd.h>
+
+#include <atomic>
+#include <chrono>
+#include <csignal>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "dng_writer.h"
+#include "exposure.h"
+#include "hw/capture.h"
+#include "hw/gpio.h"
+#include "settings.h"
+#include "shot_log.h"
+#include "storage.h"
+#include "writer_queue.h"
+
+namespace fs = std::filesystem;
+using namespace std::chrono;
+
+namespace {
+
+const char* kDataDir = "/data";
+const char* kGpioChip = "/dev/gpiochip0";
+constexpr unsigned kShutterLine = 17;
+constexpr unsigned kLedLine = 27;
+constexpr size_t kQueueCapacity = 3;
+
+std::atomic<bool> g_stop{false};
+void on_signal(int) { g_stop = true; }
+
+double boottime_s() {
+  timespec ts{};
+  clock_gettime(CLOCK_BOOTTIME, &ts);
+  return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+std::string read_file(const fs::path& p) {
+  std::ifstream in(p);
+  std::stringstream ss;
+  ss << in.rdbuf();
+  return ss.str();
+}
+
+// Appends one line and fsyncs, so the log survives a power cut.
+void append_line(const fs::path& p, const std::string& line, const std::string& header = "") {
+  const bool fresh = !fs::exists(p);
+  const int fd = ::open(p.c_str(), O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd < 0) return;
+  std::string text = (fresh && !header.empty() ? header + "\n" : "") + line + "\n";
+  ssize_t ignored = ::write(fd, text.data(), text.size());
+  (void)ignored;
+  ::fsync(fd);
+  ::close(fd);
+}
+
+std::vector<std::string> list_names(const fs::path& dir) {
+  std::vector<std::string> names;
+  std::error_code ec;
+  for (const auto& e : fs::directory_iterator(dir, ec)) names.push_back(e.path().filename().string());
+  return names;
+}
+
+uint64_t free_bytes(const fs::path& dir) {
+  struct statvfs s {};
+  if (statvfs(dir.c_str(), &s) != 0) return 0;
+  return static_cast<uint64_t>(s.f_bavail) * s.f_frsize;
+}
+
+void log_temperature() {
+  std::ifstream in("/sys/class/thermal/thermal_zone0/temp");
+  long milli = 0;
+  if (in >> milli) std::cerr << "temp_c=" << milli / 1000.0 << '\n';
+}
+
+}  // namespace
+
+int main() {
+  const double app_start = boottime_s();
+  std::signal(SIGTERM, on_signal);
+  std::signal(SIGINT, on_signal);
+
+  const fs::path data(kDataDir);
+  const fs::path dcim = data / "DCIM";
+  pt::Settings settings;
+  if (fs::exists(data / "picturetime.conf")) {
+    auto parsed = pt::parse_settings(read_file(data / "picturetime.conf"));
+    for (const auto& w : parsed.warnings) std::cerr << "picturetime.conf: " << w << '\n';
+    settings = parsed.settings;
+  }
+
+  try {
+    pt::StatusLed led(kGpioChip, kLedLine);
+    pt::ShutterButton button(kGpioChip, kShutterLine);
+    pt::CaptureSession camera(settings);
+    camera.start();
+    camera.wait_completed(3);  // let auto-exposure settle
+
+    led.set(pt::LedState::Ready);
+    const double ready = boottime_s();
+    append_line(data / "boot.log", pt::boot_line(app_start, ready));
+    std::cerr << pt::boot_line(app_start, ready) << '\n';
+
+    std::error_code ec;
+    fs::create_directories(dcim, ec);
+    int next_index = pt::next_photo_index(list_names(dcim));
+    pt::WriterQueue queue(kQueueCapacity);
+    auto last_temp = steady_clock::now() - minutes(1);
+
+    while (!g_stop) {
+      if (steady_clock::now() - last_temp >= minutes(1)) {
+        log_temperature();
+        last_temp = steady_clock::now();
+      }
+      if (queue.pending() == 0) led.set(pt::LedState::Ready);
+
+      auto press = button.wait_press(milliseconds(200));
+      if (!press) continue;
+
+      if (!pt::enough_space(free_bytes(data))) {
+        std::cerr << "card full: shot skipped\n";
+        led.set(pt::LedState::Error);
+        continue;
+      }
+      const uint32_t expected_exposure = settings.shutter_us ? *settings.shutter_us : 100000;
+      auto frame = camera.wait_frame_after(*press, pt::frame_wait_timeout(expected_exposure));
+      if (!frame) {
+        std::cerr << "no frame after press (timeout)\n";
+        led.set(pt::LedState::Error);
+        continue;
+      }
+      const int index = next_index++;
+      const uint64_t press_ns = *press;
+      led.set(pt::LedState::Writing);
+      queue.push([frame = std::move(*frame), index, press_ns, dcim, data]() mutable {
+        frame.image.data = frame.pixels.data();  // re-point after the move
+        const auto t0 = steady_clock::now();
+        pt::write_dng((dcim / pt::photo_filename(index)).string(), frame.image, frame.md);
+        const auto write_ms = duration_cast<milliseconds>(steady_clock::now() - t0).count();
+        pt::ShotRecord rec{index, press_ns, frame.info.sensor_ts_ns, frame.info.exposure_us,
+                           frame.md.analogue_gain, frame.md.digital_gain, static_cast<uint32_t>(write_ms)};
+        append_line(data / "latency.csv", pt::to_csv_line(rec), pt::csv_header());
+      });
+    }
+
+    camera.stop();
+    queue.drain();
+    ::sync();
+    led.set(pt::LedState::Off);
+  } catch (const std::exception& e) {
+    std::cerr << "fatal: " << e.what() << '\n';
+    try {
+      pt::StatusLed led(kGpioChip, kLedLine);
+      led.set(pt::LedState::Error);
+      std::this_thread::sleep_for(seconds(2));
+    } catch (...) {
+    }
+    return 1;
+  }
+  return 0;
+}
