@@ -1,0 +1,255 @@
+# PictureTime — appareil photo numérique « esprit argentique » — conception
+
+Date : 2026-12-03
+Statut : brouillon, en attente de validation
+
+## 1. Intention
+
+Fabriquer un petit appareil photo numérique pour la femme du porteur de projet. Elle possède déjà un boîtier semi-pro avec de gros objectifs : celui-ci ne cherche pas à le remplacer en qualité d'image. Il doit lui rendre la prise en main, l'authenticité et la simplicité de l'argentique, dans un objet qu'elle glisse dans son sac et sort sans réfléchir.
+
+Usage principal : photo de rue, de jour comme de nuit (préférence pour la nuit), contrastes forts, noir et blanc. Référence d'inspiration : le TimeLens (appareil numérique sans écran façon jetable), mais avec une vraie qualité d'image, du RAW et des réglages manuels.
+
+Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du commerce équivalent (Leica M11-D, Pixii Max) coûte des milliers d'euros. Un Fujifilm X-Pro3 d'occasion s'en approche, mais garde un écran. Ces options ont été écartées en connaissance de cause.
+
+## 2. Objectifs
+
+- Aucun écran visible : on cadre avec un viseur optique, on ne revoit pas les photos sur l'appareil.
+- RAW (DNG) enregistré à chaque prise, plus un JPEG couleur ou noir et blanc selon un sélecteur.
+- Commandes physiques crantées façon argentique : molette vitesse, molette ISO, sélecteur couleur / N&B. L'ouverture et la mise au point se font sur les bagues de l'objectif.
+- Deux objectifs interchangeables à vis (monture CS), environ 35 mm et environ 45 mm en équivalent 24×36.
+- Démarrage à froid le plus rapide possible : objectif 3 s entre le levier d'allumage et la première photo possible, plafond 5 s.
+- Compact : il doit tenir dans un sac à main et se prendre d'une main.
+- Look rétro (années 60-70) dessiné sur mesure.
+- Fiable : pas de photo perdue ni de carte corrompue quand on éteint.
+
+## 3. Non-objectifs (version 1)
+
+- Autofocus, stabilisation, vidéo.
+- Revoir les photos sur l'appareil.
+- Wi-Fi ou transfert sans fil vers le téléphone (possible plus tard ; le Pi Zero 2 W a le Wi-Fi).
+- Simulations de pellicule multiples (possible plus tard par logiciel ; le RAW permet tout a posteriori).
+- Flash intégré. Une griffe pour un mini-flash externe est une option ultérieure ; la synchronisation avec un capteur à obturateur déroulant impose des poses lentes (de l'ordre de 1/10 s, à mesurer).
+- Téléobjectif : sans écran, la mise au point à l'estime n'est pas fiable au-delà d'environ 50 mm équivalent.
+
+## 4. Anti-objectifs (échec même si « ça marche »)
+
+- Un écran visible de l'extérieur, ou des menus.
+- Un démarrage qui fait rater les photos de rue (au-delà de 5 s).
+- Un retard au déclenchement perceptible (objectif : moins de 150 ms entre l'appui et la capture).
+- Des photos perdues ou une carte corrompue à l'extinction.
+- Un objet fragile, bricolé d'apparence, ou trop gros pour être emporté au quotidien.
+
+## 5. Contraintes
+
+- Budget : 400 à 500 € maximum au total, essais ratés compris.
+- Outils : fer à souder (le porteur a de l'expérience, sur du matériel de guitare : traversant, point à point). Pas d'imprimante 3D. Un fablab est peut-être accessible, mais ce n'est pas garanti : on prévoit des services d'impression en ligne.
+- Le porteur débute en CAO et en logiciel embarqué. La conception, la CAO et le code sont produits avec Claude ; le porteur assemble, soude et teste.
+- Approvisionnement : le Raspberry Pi Zero 2 W est en rupture chez les revendeurs officiels depuis mi-2026. On le trouve à environ 50 € sur Amazon. Solution de repli : le Raspberry Pi 3 A+, même famille de processeur, mais une carte plus grande (65 × 56 mm).
+
+## 6. Approches considérées
+
+### Plateforme électronique
+
+| Option | Verdict |
+|---|---|
+| **Raspberry Pi Zero 2 W + caméra HQ (IMX477)** | **Retenue.** DNG natif et couleurs calibrées (libcamera), petite carte, énorme documentation. |
+| Luckfox Pico (RV1106) + IMX415 | Écartée. Démarrage rapide non garanti (6 à 8 s mesurés avec l'image standard), aucune chaîne DNG, capteur plus petit au format 16:9, IMX415 non confirmé officiellement. |
+| ESP32-S3 | Écarté. Capteurs 2 à 5 Mpx, pas de RAW utile, qualité « jouet ». |
+| ESP32-P4 | Écarté pour l'instant. Pilotes IMX communautaires seulement (IMX219/IMX708, pas d'IMX477), chaîne d'image limitée à environ 1920 px de large. Piste à surveiller. |
+| Arduino | Impossible : pas assez de mémoire ni de puissance pour un capteur photo moderne. |
+| Radxa / Orange Pi / Banana Pi | Écartées. Support caméra bien plus faible que libcamera sur Pi : on perdrait le DNG calibré. |
+| Capteur 1 pouce (IMX283, OneInchEye) | Écarté. Il impose un Pi 5 ou un module Compute (plus gros, plus gourmand), coûte 300 à 400 € pour le capteur seul, et son pilote est encore en développement. Surtout, en mise au point à l'estime, il faut fermer d'environ 2 crans pour garder la même zone de netteté, ce qui annule l'essentiel de son avantage de nuit. |
+
+### Forme de l'appareil
+
+| Option | Verdict |
+|---|---|
+| **Boîtier sur mesure au style rétro** | **Retenue.** Permet les objectifs interchangeables et la compacité. |
+| Conversion d'un compact argentique en panne (ex. Yashica Electro 35) | Écartée par choix. Authentique, mais le viseur est fixé à environ 45 mm (donc objectifs interchangeables illusoires), le télémètre est découplé et chaque appareil est un cas unique. On garde l'idée de **récupérer des pièces** sur des appareils cassés (surtout le viseur). |
+| Conversion d'un reflex ou d'un télémétrique à objectifs interchangeables | Impossible avec ce capteur : un 50 mm argentique y devient un ~280 mm. |
+| Achat d'un appareil du commerce | Écarté : hors budget, ou avec un écran. |
+
+### Fabrication du boîtier
+
+| Option | Verdict |
+|---|---|
+| **A. Impression 3D en ligne** : essais en plastique standard (FDM), version finale en nylon noir MJF, gainage simili-cuir découpé au laser, molettes métal | **Retenue.** Seule option dans le budget qui donne des formes arrondies et un vrai look rétro. |
+| B. Achat d'une imprimante 3D (~250 €) | Écartée pour le budget. À reconsidérer si les allers-retours d'essais deviennent trop lents ou trop chers. |
+| C. Plaques empilées découpées au laser | Écartée : forme en boîte, plus épaisse, viseur et molettes plus délicats à intégrer. |
+
+## 7. Conception retenue
+
+### 7.1 Vue d'ensemble
+
+```
+ Levier ON/OFF ─┐   Molettes vitesse, ISO   Sélecteur couleur/N&B   Déclencheur
+                ▼            ▼                        ▼                  ▼
+          ┌───────────────────────── Microcontrôleur (toujours alimenté, veille µA) ─┐
+          │ lit les commandes, garde l'heure, pilote l'alim du Pi, mesure batterie   │
+          └───────────────┬───────────────────────────────┬──────────────────────────┘
+                          │ liaison série (UART) + GPIO   │ commande d'alimentation
+                          ▼                               ▼
+   Batterie LiPo 1S ─► charge USB-C ─► convertisseur 5 V ─► Raspberry Pi Zero 2 W ─► carte microSD
+                                                             │ nappe CSI
+                                                             ▼
+                                                   Caméra HQ (IMX477, monture CS) ◄─ objectif 6 mm / 8 mm
+   LED d'état (prêt / écriture / batterie faible)      Viseur optique récupéré (indépendant)
+```
+
+### 7.2 Matériel
+
+**Calcul et capteur**
+- Raspberry Pi Zero 2 W (version sans connecteur soudé). Repli : Pi 3 A+.
+- Caméra Raspberry Pi HQ, version **monture C/CS** (pas la version M12). On garde le filtre infrarouge d'origine.
+- Nappe CSI au format Pi Zero (22 broches vers 15 broches), longueur choisie selon l'implantation.
+
+**Objectifs** (monture CS, pas de bague C/CS à manipuler)
+- ~6 mm (≈ 33 mm équivalent), par exemple l'objectif 6 mm officiel Raspberry Pi.
+- ~8 mm (≈ 44 mm équivalent).
+- Le choix exact des modèles revient au constructeur. Critères : couverture correcte du capteur 1/2,3", bague d'ouverture et bague de mise au point réelles, encombrement court. Prévoir de comparer 2 ou 3 modèles bon marché si le budget le permet.
+- **Point clé : les objectifs CS de vidéosurveillance n'ont en général ni échelle de distances ni valeurs d'ouverture gravées.** Or la mise au point à l'estime en dépend. Il faut étalonner chaque objectif (distance réelle selon la position de la bague, ouverture selon la position) puis ajouter une **bague-échelle imprimée ou gravée** clipsée sur chaque objectif, avec des repères de profondeur de champ. Ordre de grandeur : à 6 mm et f/2, tout est net d'environ 1,8 m à l'infini quand on règle sur l'hyperfocale (environ 3,6 m).
+
+**Alimentation et gestion**
+- Batterie LiPo 1 cellule en sachet plat, environ 2 000 à 3 000 mAh, avec protection. Elle se loge dans la poignée.
+- Module de charge USB-C avec convertisseur élévateur 5 V (ou un module « UPS » pour Pi Zero si l'encombrement convient). Le choix revient au constructeur ; critère : courant de sortie suffisant pour le Pi et la caméra en pointe (≥ 1,5 A sous 5 V).
+- Microcontrôleur toujours alimenté en veille basse consommation (par exemple un RP2040 en petit format, un ATtiny ou un STM32 ; au choix du constructeur). Il a quatre rôles :
+  1. **Alimentation.** Levier sur ON : il alimente le Pi. Levier sur OFF : il prévient le Pi, attend qu'il confirme la fin des écritures (délai maximal d'environ 10 s), puis coupe le courant.
+  2. **Commandes.** Il lit les molettes (commutateurs rotatifs câblés en échelle de résistances sur ses entrées analogiques), le sélecteur et le déclencheur, avec anti-rebond, puis transmet l'état au Pi par liaison série.
+  3. **Heure.** Il garde l'heure (le Pi n'a pas d'horloge sauvegardée) et la donne au Pi au démarrage pour dater les photos.
+  4. **Batterie.** Il mesure la tension et signale une batterie faible.
+- Le déclencheur peut aussi être câblé directement sur une broche du Pi si cela réduit la latence. Le constructeur tranche après mesure.
+
+**Autonomie et usage (choix de Claude, à valider)**
+- Usage visé : elle allume l'appareil pour une scène ou une balade, pas en permanence. Il peut rester allumé pendant une sortie de nuit de 2 à 3 h.
+- Objectif d'autonomie : au moins 3 h allumé, capteur actif, et 300 photos par charge. Consommation estimée avec le capteur actif en continu : 1 à 1,5 W, donc une batterie d'environ 2 500 mAh. Cela pèse sur la taille de la poignée et doit être vérifié à l'étape 1.
+- Extinction automatique après 10 min sans action (durée réglable dans le fichier de configuration) pour ne pas vider la batterie au fond d'un sac. Le levier reste sur ON. Un appui sur le déclencheur (ou un aller-retour du levier) relance le démarrage à froid.
+- Chaleur : environ 1,5 W dans un boîtier en nylon fermé. Prévoir un chemin thermique (pastille thermique vers une plaque ou le capot) et mesurer la température au prototype.
+
+**Transfert des photos (choix de Claude, à valider)**
+- Port USB-C unique, qui sert à la charge **et** au transfert. Branché sur un ordinateur, l'appareil apparaît comme une clé USB ne contenant que les photos (mode « USB gadget » du Pi Zero). Les lignes de données USB doivent donc être reliées au port USB OTG du Pi en plus du circuit de charge.
+- On ne peut pas photographier pendant qu'il est branché en mode transfert.
+- Raison : retirer la carte microSD, qui contient aussi le système, expose à des messages « formater ce disque » sous Windows et à des manipulations hasardeuses. La trappe SD reste une solution de secours, pas le moyen normal.
+
+**Commandes**
+- **Molette vitesse :** A, 1/1000, 1/500, 1/250, 1/125, 1/60, 1/30, 1/15, 1/8, 1/4. Prévoir un commutateur 12 positions ; les positions libres peuvent servir à 1/2 et 1 s.
+- **Molette ISO :** A, 100, 200, 400, 800, 1600, 3200, 6400.
+- **Sélecteur couleur / N&B :** 2 positions. Molette ou petit levier, selon l'esthétique (à décider avec elle).
+- **Déclencheur :** une seule course (pas de mi-course en v1), microrupteur à clic franc sous un poussoir. Le dessus du poussoir est taraudé au filetage standard des déclencheurs souples, pour y visser un bouton décoratif du commerce.
+- **Levier d'allumage :** mécanique, deux positions.
+- **LED d'état discrète,** visible depuis l'arrière ou le dessus : en démarrage, prête, écriture, batterie faible.
+- **Retour sonore ou vibrant** au déclenchement : optionnel, désactivable.
+- **Commutateurs :** commutateurs rotatifs de qualité à cran franc (5 à 15 € pièce) surmontés de molettes métal (aluminium ou laiton) achetées toutes faites. La gravure des valeurs se fait sur la molette ou sur le capot.
+
+**Viseur**
+- Bloc viseur optique récupéré sur un compact argentique en panne, cadrant environ 35 à 45 mm. Le boîtier est dessiné autour du viseur réellement obtenu, donc **on l'achète avant de figer la CAO**.
+- Le viseur montre le cadrage d'un objectif. Pour l'autre, on ajoute si possible un repère de cadre, sinon on l'accepte comme approximatif. La correction de parallaxe en vue rapprochée se fait par des repères.
+
+**Divers**
+- Carte microSD de qualité (classe A1/U3), 32 à 64 Go.
+- Écrou 1/4" de trépied (insert fileté), attaches de dragonne.
+- Port USB-C (charge et transfert) accessible sans outil. Trappe d'accès à la carte SD pour le dépannage.
+
+### 7.3 Logiciel
+
+**Système**
+- Image Linux minimale construite sur mesure (Buildroot ou équivalent) : noyau réduit, aucun service inutile, l'application de l'appareil lancée directement au démarrage. On n'utilise pas Raspberry Pi OS.
+- Système de fichiers en lecture seule. Les photos vont sur une partition de données séparée, lisible depuis un ordinateur (FAT32 ou exFAT), écrites avec synchronisation explicite.
+- Objectif de démarrage : environ 3 s du levier à « prête », mesurées et décomposées (micrologiciel du Pi, noyau, initialisation caméra). La phase du micrologiciel du Pi (≈ 1 à 1,5 s) est un plancher difficilement compressible.
+
+**Application**
+- Écrite en **C++, directement sur libcamera**, en s'inspirant du code de capture DNG de `rpicam-apps`. Pas de Python, à cause du temps de démarrage.
+- Le capteur tourne en continu sans affichage. Cela permet à l'exposition et à la balance des blancs automatiques de converger avant l'appui, et de capturer sans délai de changement de mode. Objectif : moins de 150 ms entre l'appui et la capture. Le compromis entre mode plein capteur en continu, consommation et latence revient au constructeur, après mesure.
+- À chaque prise :
+  - **DNG** pleine définition (12 Mpx), toujours ;
+  - **JPEG** couleur ou noir et blanc selon le sélecteur.
+- **Rendu N&B :** courbe de tons contrastée. Par défaut, la courbe se durcit quand les ISO montent, pour imiter une pellicule poussée. Ce comportement doit pouvoir se désactiver par un fichier de configuration sur la carte.
+- **Exposition :**
+  - Vitesse et ISO manuelles : appliquées telles quelles.
+  - Vitesse sur A : vitesse automatique selon la mesure.
+  - ISO sur A : ISO automatique.
+  - Les deux sur A : tout automatique.
+  - L'ouverture est mécanique sur l'objectif ; l'appareil ne la connaît pas.
+  - Mesure par défaut : pondérée centrale avec protection des hautes lumières (scènes de nuit avec sources lumineuses). Le choix fin revient au constructeur.
+- Données EXIF : date et heure (fournies par le microcontrôleur), vitesse, ISO. La focale et l'ouverture sont inconnues et laissées vides.
+- **Extinction :** sur demande du microcontrôleur, on termine l'écriture en cours, on synchronise, on confirme, puis on s'arrête.
+- **Cadence :** au moins une photo par seconde en rafale manuelle. Une file d'écriture en mémoire évite de bloquer le déclencheur pendant l'écriture du DNG (~24 Mo).
+
+### 7.4 Boîtier
+
+- Fabrication selon l'option A (section 6). La CAO est produite au format STEP/STL, idéalement paramétrique (par exemple CadQuery ou OpenSCAD, versionnés dans ce dépôt) pour itérer facilement.
+- Encombrement visé, à confirmer après la première maquette : environ 115 × 70 × 35 mm pour le boîtier, plus 25 à 35 mm d'objectif.
+- Implantation de départ, au style télémétrique :
+  - objectif décalé d'un côté de la façade ;
+  - viseur en haut, du côté opposé à la poignée ;
+  - batterie dans la poignée ;
+  - Pi Zero 2 W à plat derrière le capteur ;
+  - molettes et déclencheur sur le capot supérieur, côté main droite ;
+  - levier d'allumage autour du déclencheur ou sur le capot ;
+  - trappe SD et USB-C accessibles sans outil.
+- La caméra HQ est fixée par ses 4 trous M2,5 (carré de 30 mm) sur un support rigide. Le plan du capteur doit rester parallèle à la façade.
+- **Finition :** nylon MJF noir mat, gainage simili-cuir découpé au laser, capot supérieur imprimé (une version aluminium usiné est une évolution possible hors budget v1), molettes métal.
+- **Style :** le look exact (proportions, forme du capot, matériaux, gravures) se décide avec la future utilisatrice sur la base de maquettes visuelles, avant la version finale.
+
+### 7.5 Budget prévisionnel
+
+| Poste | Estimation |
+|---|---|
+| Pi Zero 2 W (au prix Amazon actuel) | ~50 € |
+| Caméra HQ + nappe | ~60 € |
+| 2 objectifs CS | 60–100 € |
+| Batterie, charge USB-C, alimentation 5 V, microcontrôleur | ~35 € |
+| 3 commutateurs rotatifs + molettes métal | ~60 € |
+| Viseur récupéré | 20–30 € |
+| Déclencheur, levier, LED, microSD, visserie, fils, inserts | ~30 € |
+| Impressions d'essai (2 à 4) | 40–80 € |
+| Impression finale MJF + simili-cuir | 50–70 € |
+| **Total estimé** | **~405–515 €** |
+
+Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fablab pour les essais, des molettes plus simples.
+
+## 8. Ordre de réalisation (risques d'abord)
+
+1. **Prouver le démarrage rapide et la capture.** Acheter seulement le Pi, la caméra HQ et un objectif. Construire l'image minimale, mesurer le démarrage et la latence de déclenchement, produire un DNG correct. Si on n'atteint pas 5 s, revoir l'approche avant d'acheter le reste.
+2. Microcontrôleur et alimentation : extinction propre, lecture des molettes, heure.
+3. Rendu JPEG couleur et N&B ; étalonnage des objectifs et bagues-échelles.
+4. Achat du viseur, puis maquette de boîtier en impression d'essai (vérifier que tout rentre et que la prise en main convient).
+5. Maquettes visuelles du style avec elle, puis version finale du boîtier, gainage et molettes.
+
+## 9. Ce qui a été décidé, et par qui
+
+**Décidé par le porteur (et sa femme)**
+- Pas d'écran, viseur optique, RAW, molettes crantées, objectifs interchangeables, compact.
+- Démarrage à froid accepté (quelques secondes), mais il doit être le plus rapide possible.
+- Sélecteur réduit à couleur / noir et blanc.
+- Boîtier sur mesure au style rétro, plutôt qu'une conversion d'appareil existant. Récupération de pièces sur des appareils cassés acceptée.
+- Fabrication option A (impression 3D en ligne).
+- Budget 400 à 500 € maximum.
+
+**Choix faits par Claude (à contester si besoin)**
+- Raspberry Pi Zero 2 W + caméra HQ ; abandon du Luckfox, de l'ESP32 et du capteur 1 pouce.
+- Deux objectifs (~33 et ~44 mm équivalent), pas de téléobjectif.
+- Microcontrôleur de gestion d'alimentation et de lecture des commandes.
+- Application en C++ sur libcamera, système Linux minimal sur mesure.
+- Courbe N&B qui se durcit avec les ISO (désactivable).
+- Valeurs des crans de vitesse et d'ISO.
+- Pas de Wi-Fi, de flash ni de simulations de pellicule en v1.
+- Autonomie visée (3 h allumé, 300 photos) et extinction automatique après 10 min d'inactivité.
+- Transfert des photos par USB-C, l'appareil apparaissant comme une clé USB.
+
+**Laissé au constructeur**
+- Références exactes des objectifs, du module de charge et du microcontrôleur.
+- Mode de fonctionnement continu du capteur, selon les mesures de latence et de consommation.
+- Méthode de mesure de l'exposition.
+- Outil de CAO paramétrique et outil de construction de l'image Linux.
+
+**À décider plus tard avec elle**
+- Style visuel du boîtier (maquettes à l'appui).
+- Molette ou levier pour couleur / N&B.
+
+## 10. Questions ouvertes (en attente de réponse)
+
+1. Y a-t-il une date limite (Noël, anniversaire, voyage) ? Si oui, l'ordre de réalisation et le périmètre de la v1 changent.
+2. Le budget de 400 à 500 € inclut-il les outils de développement (adaptateur USB-série, wattmètre USB, cartes de rechange), les frais de port et les pièces de test ?
+3. Quels ordinateurs utilisent le porteur et sa femme (Windows, Mac, Linux) ? Cela détermine qui construit l'image Linux (Claude la fournit prête à écrire, ou le porteur la construit) et la compatibilité du mode clé USB.
+4. Quel logiciel utilise-t-elle pour développer ses RAW (Lightroom, Capture One, darktable, appli téléphone) ? Les DNG doivent être validés dans ce logiciel.
+5. Prise en main : porte-t-elle des lunettes ? Vise-t-elle de l'œil droit ou gauche ? Est-elle droitière ? Préfère-t-elle ~35 mm ou ~45 mm comme focale principale ? Ces réponses guident le choix du viseur, la disposition viseur/poignée et l'objectif à acheter en premier.
