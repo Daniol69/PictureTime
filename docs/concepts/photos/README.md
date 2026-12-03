@@ -8,6 +8,7 @@ Ce ne sont **pas** de vraies photos : ce sont des images générées par IA (Leo
 | `terrasse-nuit.jpg` | Sur une table de café, rue mouillée la nuit |
 | `rue-nb.jpg` | En main, la nuit, noir et blanc contrasté |
 | `dessus-table.jpg` | Vue de dessus avec dragonne, carte SD et câble USB-C |
+| `echelle-objets.jpg` | À côté d'un smartphone, d'une carte bancaire et d'une tasse à espresso |
 
 Écarts avec le vrai modèle, à garder en tête :
 
@@ -15,3 +16,4 @@ Ce ne sont **pas** de vraies photos : ce sont des images générées par IA (Leo
 - la poignée change de forme d'une image à l'autre (bloc plat, plus ou moins large) ;
 - la finition est celle d'un produit industriel : une première version faite main (corps imprimé, gainage collé, capot en tôle) aura des arêtes moins parfaites ;
 - sur `terrasse-nuit.jpg`, l'enseigne lumineuse porte un faux mot.
+- sur `echelle-objets.jpg`, l'appareil est environ 30 % trop grand par rapport au smartphone (il devrait être à peine moins haut que le téléphone n'est large) ; la carte bancaire est à peu près à la bonne taille. Pour l'échelle exacte, voir `docs/concepts/echelle.png`.
