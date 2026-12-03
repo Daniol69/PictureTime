@@ -103,18 +103,18 @@ def top_controls():
     return parts
 
 
-# Exposure compensation: thumbwheel built into the back, top right (photographer's side),
-# axis along X, protruding ~2.5 mm from the back face. Values engraved on its rim.
-WHEEL_X, WHEEL_Z, WHEEL_D, WHEEL_W = 12.0, 61.0, 16.0, 6.0
+# Exposure compensation: horizontal thumb dial (axis vertical) at the top-back corner on the
+# photographer's right, like the rear command dial of most cameras. Its rim sticks out of the
+# back by ~2.5 mm; values engraved on the rim are read from above. Thumb swipes sideways.
+WHEEL_X, WHEEL_D, WHEEL_T = 12.0, 16.0, 5.0
+WHEEL_Z0 = 61.5  # underside; top surface of the body is at H = 70
 
 
 def thumbwheel(b):
     yc = D + 2.5 - WHEEL_D / 2
-    slot = (cq.Workplane("YZ").workplane(offset=WHEEL_X - WHEEL_W / 2 - 0.4)
-            .center(yc + 2, WHEEL_Z).rect(WHEEL_D + 4, WHEEL_D + 1).extrude(WHEEL_W + 0.8))
-    wheel = (knurled_disc(WHEEL_D, WHEEL_W, ribs=30, depth=0.5)
-             .rotate((0, 0, 0), (0, 1, 0), 90)          # axis along X
-             .translate((WHEEL_X - WHEEL_W / 2, yc, WHEEL_Z)))
+    slot = (cq.Workplane("XY").workplane(offset=WHEEL_Z0 - 0.4)
+            .center(WHEEL_X, yc + 2).rect(WHEEL_D + 1, WHEEL_D + 4).extrude(WHEEL_T + 0.8))
+    wheel = knurled_disc(WHEEL_D, WHEEL_T, ribs=30, depth=0.5).translate((WHEEL_X, yc, WHEEL_Z0))
     return b.cut(slot).union(wheel)
 
 

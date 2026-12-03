@@ -25,7 +25,7 @@ Disposition, vue de derrière (côté photographe) :
 - viseur en haut à gauche ;
 - poignée à droite ;
 - sur le capot, de droite à gauche : déclencheur avec son collier à 3 positions (OFF · COULEUR · N&B), molette de vitesse (la plus grande), molette ISO, puis la griffe au-dessus du viseur (environ 6 mm entre les commandes) ;
-- correction d’exposition : roue encastrée dans le dos, en haut à droite, qui dépasse d’environ 2,5 mm sous le pouce (valeurs gravées sur sa tranche) ;
+- correction d’exposition : roue posée à plat dans l’angle supérieur arrière droit, qui dépasse du dos d’environ 2,5 mm ; le pouce la fait défiler de côté, ses valeurs gravées sur la tranche se lisent par-dessus ;
 - au dos : oculaire du viseur, LED d'état, et un petit appui-pouce en relief juste sous la roue de correction.
 
 ## Poids
