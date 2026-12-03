@@ -9,11 +9,11 @@ Les prix sont indicatifs (décembre 2026). Kubii, Gotron, Letmeknow et GoTronic 
 | Article | Qté | Pourquoi | Prix indicatif | Où |
 |---|---|---|---|---|
 | **Raspberry Pi Zero 2 W**, version **sans connecteurs** (« without headers », pas « WH ») | 1 | Le petit ordinateur de l'appareil. Sans connecteurs, il est plus fin et tu soudes les fils directement. | ~20 € au prix normal, ~50 € sur Amazon | Kubii, Gotron (affichait du stock, à vérifier), précommande Seeed Studio. Sinon Amazon, en choisissant une offre **« expédié par Amazon »**. |
-| **Caméra Raspberry Pi HQ (High Quality Camera)**, version **C/CS** (pas la version « M12 ») | 1 | Le capteur 12 Mpx et la monture à vis pour les objectifs. | ~58,50 € | Kubii, Letmeknow, GoTronic |
-| **Nappe caméra pour Pi Zero**, 22 broches vers 15 broches, 15 cm | 1 | Le Pi Zero a un connecteur caméra plus petit que la nappe livrée avec la caméra. | ~3–5 € | Kubii (« câble caméra Pi Zero »), GoTronic |
-| **Objectif officiel Raspberry Pi 6 mm** (grand-angle, monture CS) | 1 | Premier objectif, environ 33 mm en équivalent 24×36. Le plus tolérant pour la mise au point à l'estime. | ~29,40 € | Kubii, Letmeknow |
+| **Arducam IMX477 Pi HQ Camera avec objectif 6 mm CS** (kit : caméra + objectif 6 mm f/1.2 + nappe 22→22 broches 30 cm + nappe 22→15 broches) | 1 | **Choisie.** Même capteur que la caméra officielle, monture CS, filtre infrarouge fixe (pas la version « NoIR », pas la version « IR-Cut auto »). La nappe 22→22 est celle du Pi Zero 2 W. | ~95,90 € | Amazon |
 
-> La caméra HQ est livrée avec une bague « C vers CS ». **On la retire** pour visser l'objectif 6 mm, qui est en monture CS directe.
+> Si la caméra est livrée avec une bague « C vers CS » montée, **on la retire** pour visser l'objectif 6 mm, qui est en monture CS directe.
+>
+> Solution de rechange si ce kit est indisponible : caméra HQ officielle Raspberry Pi version C/CS (~58,50 €, Kubii) + objectif officiel 6 mm (~29,40 €) + nappe Pi Zero 22→15 broches (~4 €).
 
 ## Stockage
 
@@ -46,11 +46,11 @@ Les prix sont indicatifs (décembre 2026). Kubii, Gotron, Letmeknow et GoTronic 
 
 | | Prix |
 |---|---|
-| Pièces qui iront dans l'appareil (Pi à 50 €, caméra, nappe, objectif, 2 cartes, bouton, LED) | ~155 € |
+| Pièces qui iront dans l'appareil (Pi à 50 €, kit caméra Arducam avec objectif, 2 cartes, bouton, LED) | ~170 € |
 | Outils (alimentation, câble à interrupteur, wattmètre, adaptateur série, fils) | ~35 € |
-| **Total étape 1** | **~190 €** (~160 € si tu trouves le Pi à 20 €) |
+| **Total étape 1** | **~205 €** (~175 € si tu trouves le Pi à 20 €) |
 
-Sur le budget de l'appareil (400 à 500 €), seuls les ~155 € de pièces comptent. Les outils sont hors budget, comme convenu.
+Sur le budget de l'appareil (400 à 500 €), seuls les ~170 € de pièces comptent. Les outils sont hors budget, comme convenu.
 
 ## En parallèle (pas indispensable à l'étape 1, mais utile tôt)
 
@@ -62,6 +62,7 @@ Sur le budget de l'appareil (400 à 500 €), seuls les ~155 € de pièces comp
 ## À ne pas acheter maintenant
 
 - Le deuxième objectif, le viseur, la batterie, les molettes : on attend le verdict de l'étape 1.
-- La version « M12 » de la caméra HQ ni la « Camera Module 3 » : ce ne sont pas les bons modules.
+- La version « M12 » de la caméra HQ, les versions « NoIR » ou « IR-Cut auto », ni la « Camera Module 3 » : ce ne sont pas les bons modules.
+- Pour l'appareil final, une nappe 22→22 broches plus courte (5 à 10 cm) sera à prévoir à l'étape 2 : celle de 30 cm du kit est longue pour un boîtier compact.
 - Un Pi Zero **W** (première génération, sans « 2 ») : trop lent. Il faut bien le **Zero 2 W**.
 - Un kit Pi Zero avec boîtier, alimentation et connecteurs déjà soudés : plus cher, et les connecteurs gênent.

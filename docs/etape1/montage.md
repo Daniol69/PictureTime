@@ -30,13 +30,15 @@ Ne branche **rien** sur les broches 2 et 4 (5 V). Un fil en 5 V sur une broche G
 
 ## 2. Brancher la caméra
 
-1. Sur la caméra HQ, soulève doucement la languette noire du connecteur.
-2. Glisse le **côté large** de la nappe (15 broches), **contacts métalliques vers le circuit**, à l'opposé de la languette. Rabaisse la languette.
-3. Sur le Pi Zero, tire doucement le petit verrou du connecteur caméra (au bout de la carte, à l'opposé de la fente microSD).
-4. Glisse le **côté étroit** de la nappe (22 broches), **contacts métalliques vers la carte**. Repousse le verrou.
-5. Retire la bague « C vers CS » de la caméra et visse l'objectif 6 mm. Ouvre son diaphragme (bague vers la plus petite valeur f/).
+Avec le kit Arducam, utilise la **nappe de 30 cm à 22 broches des deux côtés** (les deux bouts étroits). La nappe 22→15 broches ne sert pas.
 
-Toujours **débrancher l'alimentation** avant de toucher à la nappe.
+1. Sur la caméra, soulève doucement le petit verrou du connecteur.
+2. Glisse un bout de la nappe, **contacts métalliques tournés vers le circuit de la caméra**, jusqu'au fond. Rabaisse le verrou.
+3. Sur le Pi Zero, tire doucement le petit verrou du connecteur caméra (au bout de la carte, à l'opposé de la fente microSD).
+4. Glisse l'autre bout, **contacts métalliques tournés vers la carte du Pi**. Repousse le verrou.
+5. Si une bague « C vers CS » est vissée sur la caméra, retire-la, puis visse l'objectif 6 mm. Ouvre son diaphragme (bague vers la plus petite valeur f/).
+
+Toujours **débrancher l'alimentation** avant de toucher à la nappe. Si la caméra n'est pas détectée au premier démarrage, la cause la plus fréquente est une nappe à l'envers à l'un des deux bouts : éteins, retourne ce bout, réessaie.
 
 ## 3. Souder le déclencheur et la LED
 
