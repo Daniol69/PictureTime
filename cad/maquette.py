@@ -82,10 +82,22 @@ def top_controls():
     shoe = cq.Workplane("XY").workplane(offset=H).center(82, 17).rect(18.6, 18).extrude(3)
     shoe = shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(82, 17).rect(12.5, 20).extrude(2))
     parts.append(shoe)
-    # Exposure compensation: thumb dial sunk 2 mm into the back corner (photographer's right),
-    # overhanging the back edge so the thumb turns it from behind; ~6 mm clear of the shutter collar.
-    parts.append(knurled_disc(15, 5).translate((10.5, 31.5, H - 2)))
     return parts
+
+
+# Exposure compensation: thumbwheel built into the back, top right (photographer's side),
+# axis along X, protruding ~2.5 mm from the back face. Values engraved on its rim.
+WHEEL_X, WHEEL_Z, WHEEL_D, WHEEL_W = 12.0, 61.0, 16.0, 6.0
+
+
+def thumbwheel(b):
+    yc = D + 2.5 - WHEEL_D / 2
+    slot = (cq.Workplane("YZ").workplane(offset=WHEEL_X - WHEEL_W / 2 - 0.4)
+            .center(yc + 2, WHEEL_Z).rect(WHEEL_D + 4, WHEEL_D + 1).extrude(WHEEL_W + 0.8))
+    wheel = (knurled_disc(WHEEL_D, WHEEL_W, ribs=30, depth=0.5)
+             .rotate((0, 0, 0), (0, 1, 0), 90)          # axis along X
+             .translate((WHEEL_X - WHEEL_W / 2, yc, WHEEL_Z)))
+    return b.cut(slot).union(wheel)
 
 
 def back_details(b):
@@ -109,6 +121,7 @@ def build():
     for p in top_controls():
         b = b.union(p)
     b = back_details(b)
+    b = thumbwheel(b)
     b = lugs_and_tripod(b)
     return b
 
