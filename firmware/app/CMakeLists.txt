@@ -15,7 +15,13 @@ add_library(pt_core STATIC
   src/exposure.cpp
   src/storage.cpp
   src/shot_log.cpp
+  src/writer_queue.cpp
+  src/dng_writer.cpp
 )
+find_package(Threads REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(TIFF REQUIRED IMPORTED_TARGET libtiff-4)
+target_link_libraries(pt_core PUBLIC Threads::Threads PkgConfig::TIFF)
 target_include_directories(pt_core PUBLIC src)
 
 if(PT_HOST_ONLY)
@@ -33,7 +39,11 @@ if(PT_HOST_ONLY)
     tests/exposure_test.cpp
     tests/storage_test.cpp
     tests/shot_log_test.cpp
+    tests/writer_queue_test.cpp
+    tests/dng_writer_test.cpp
   )
+  target_compile_definitions(pt_tests PRIVATE
+    PT_CHECK_DNG_SCRIPT="${CMAKE_CURRENT_SOURCE_DIR}/../../tools/check_dng.py")
   target_link_libraries(pt_tests PRIVATE pt_core GTest::gtest_main)
   include(GoogleTest)
   gtest_discover_tests(pt_tests)
