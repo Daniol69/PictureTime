@@ -52,6 +52,13 @@ Les prix sont indicatifs (décembre 2026). Kubii, Gotron, Letmeknow et GoTronic 
 
 Sur le budget de l'appareil (400 à 500 €), seuls les ~155 € de pièces comptent. Les outils sont hors budget, comme convenu.
 
+## En parallèle (pas indispensable à l'étape 1, mais utile tôt)
+
+| Article | Qté | Pourquoi | Prix indicatif | Où |
+|---|---|---|---|---|
+| **Appareil jetable AgfaPhoto LeBox, version « Outdoor » (sans flash)**, objectif 31 mm | 1 | Son viseur sera récupéré pour l'appareil. Faire d'abord les 27 photos, sortir la cartouche (la pellicule est alors entièrement rentrée, rien ne se voile), puis démonter. La version sans flash évite le condensateur haute tension. | ~19 € | Amazon, Fnac, magasins photo |
+| **Impression de la maquette de prise en main** (`docs/concepts/maquette/maquette.stl`) | 1 | Juger la taille et la disposition en main avant de dessiner le vrai boîtier. Réglages dans `docs/concepts/maquette/README.md`. | ~15–30 € | Fablab, JLC3DP (FDM), Craftcloud |
+
 ## À ne pas acheter maintenant
 
 - Le deuxième objectif, le viseur, la batterie, les molettes : on attend le verdict de l'étape 1.
