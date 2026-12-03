@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts the camera application.
+PIDFILE=/run/picturetime.pid
+case "$1" in
+  start)
+    modprobe -a imx477 bcm2835-unicam bcm2835-isp 2>/dev/null
+    if mountpoint -q /data; then LOG=/data/picturetime.log; else LOG=/dev/console; fi
+    start-stop-daemon -S -b -m -p "$PIDFILE" -x /bin/sh -- -c "exec /usr/bin/picturetime >>$LOG 2>&1"
+    ;;
+  stop)
+    start-stop-daemon -K -p "$PIDFILE" -s TERM 2>/dev/null
+    i=0; while [ -e /proc/$(cat $PIDFILE 2>/dev/null) ] && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done
+    ;;
+esac
+exit 0

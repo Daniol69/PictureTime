@@ -1,0 +1,8 @@
+config BR2_PACKAGE_PICTURETIME_APP
+	bool "picturetime-app"
+	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_LIBCAMERA
+	select BR2_PACKAGE_LIBGPIOD2
+	select BR2_PACKAGE_TIFF
+	help
+	  PictureTime camera application.

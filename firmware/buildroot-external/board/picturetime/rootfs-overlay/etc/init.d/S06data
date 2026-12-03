@@ -1,0 +1,13 @@
+#!/bin/sh
+# Mount the PHOTOS partition on /data.
+case "$1" in
+  start)
+    mount -t exfat -o noatime /dev/mmcblk0p3 /data || { echo "data: mount failed"; exit 1; }
+    mkdir -p /data/DCIM
+    ;;
+  stop)
+    sync
+    umount /data 2>/dev/null
+    ;;
+esac
+exit 0

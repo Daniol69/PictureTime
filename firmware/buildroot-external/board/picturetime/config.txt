@@ -1,0 +1,17 @@
+# PictureTime, Raspberry Pi Zero 2 W (baseline, not yet optimised for boot time)
+start_file=start.elf
+fixup_file=fixup.dat
+kernel=Image
+arm_64bit=1
+disable_overscan=1
+gpu_mem=64
+
+# Serial console on GPIO14/15 (ttyAMA0)
+enable_uart=1
+dtoverlay=miniuart-bt
+
+# Raspberry Pi HQ camera
+camera_auto_detect=0
+dtoverlay=imx477
+# Contiguous memory for 4 full-resolution raw buffers plus the ISP
+dtoverlay=cma,cma-128

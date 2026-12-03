@@ -1,0 +1,1 @@
+source "$BR2_EXTERNAL_PICTURETIME_PATH/package/picturetime-app/Config.in"

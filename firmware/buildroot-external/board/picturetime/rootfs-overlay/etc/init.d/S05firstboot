@@ -1,0 +1,15 @@
+#!/bin/sh
+# First boot only: create partition 3 (PHOTOS, exFAT) on the rest of the SD card.
+DISK=/dev/mmcblk0
+PART=${DISK}p3
+case "$1" in
+  start)
+    [ -b "$PART" ] && exit 0
+    echo "firstboot: creating PHOTOS partition"
+    echo ",,7" | sfdisk --append --no-reread "$DISK" || { echo "firstboot: sfdisk failed"; exit 1; }
+    partx -a "$DISK" 2>/dev/null
+    i=0; while [ ! -b "$PART" ] && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
+    mkfs.exfat -L PHOTOS "$PART" || echo "firstboot: mkfs.exfat failed"
+    ;;
+esac
+exit 0
