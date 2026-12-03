@@ -28,7 +28,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 - Revoir les photos sur l'appareil.
 - Wi-Fi ou transfert sans fil vers le téléphone (possible plus tard ; le Pi Zero 2 W a le Wi-Fi).
 - Simulations de pellicule multiples (possible plus tard par logiciel ; le RAW permet tout a posteriori).
-- Flash intégré. Une griffe pour un mini-flash externe est une option ultérieure ; la synchronisation avec un capteur à obturateur déroulant impose des poses lentes (de l'ordre de 1/10 s, à mesurer).
+- Flash intégré (écarté par le porteur). À la place, la v1 a une griffe pour mini-flash externe (voir 7.2). La synchronisation avec un capteur à obturateur déroulant impose des poses lentes (de l'ordre de 1/10 s, à mesurer). Le logiciel de synchro flash peut venir après la v1 ; la griffe et son câblage, eux, sont prévus dès le boîtier v1.
 - Téléobjectif : sans écran, la mise au point à l'estime n'est pas fiable au-delà d'environ 50 mm équivalent.
 
 ## 4. Anti-objectifs (échec même si « ça marche »)
@@ -147,6 +147,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 **Divers**
 - Carte microSD de qualité (classe A1/U3), 32 à 64 Go.
 - Écrou 1/4" de trépied (insert fileté), attaches de dragonne.
+- Griffe porte-accessoire métallique sur le capot. Son contact central de synchronisation (X-sync) est relié à une broche du Pi via un optocoupleur, qui isole le Pi de la tension du flash. Coût : environ 5 à 10 €.
 - Port USB-C (charge et transfert) accessible sans outil. Trappe d'accès à la carte SD pour le dépannage.
 
 ### 7.3 Logiciel
@@ -227,6 +228,7 @@ Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fabla
 - Boîtier sur mesure au style rétro, plutôt qu'une conversion d'appareil existant. Récupération de pièces sur des appareils cassés acceptée.
 - Fabrication option A (impression 3D en ligne).
 - Budget 400 à 500 € maximum.
+- Pas de flash intégré : griffe pour flash externe uniquement.
 
 **Choix faits par Claude (à contester si besoin)**
 - Raspberry Pi Zero 2 W + caméra HQ ; abandon du Luckfox, de l'ESP32 et du capteur 1 pouce.
