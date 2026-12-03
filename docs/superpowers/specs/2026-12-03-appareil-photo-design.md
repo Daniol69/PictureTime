@@ -188,7 +188,10 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
   - trappe SD et USB-C accessibles sans outil.
 - La caméra HQ est fixée par ses 4 trous M2,5 (carré de 30 mm) sur un support rigide. Le plan du capteur doit rester parallèle à la façade.
 - **Finition :** nylon MJF noir mat, gainage simili-cuir découpé au laser, capot supérieur imprimé (une version aluminium usiné est une évolution possible hors budget v1), molettes métal.
-- **Style :** le look exact (proportions, forme du capot, matériaux, gravures) se décide avec la future utilisatrice sur la base de maquettes visuelles, avant la version finale.
+- **Style :** le look exact (proportions, forme du capot, matériaux, gravures) se décide avec la future utilisatrice sur la base de maquettes visuelles, avant la version finale. Deux pistes sont sur la table :
+  - **Rétro années 60-70 :** nylon noir, gainage simili-cuir, molettes métal.
+  - **Cel-shading** (style bande dessinée, façon jeu Borderlands, comme sur certaines voitures ou certains casques) : aplats de couleur, ombres peintes et contours noirs épais. Cette piste a deux conséquences sur la CAO. D'abord, des formes à arêtes et facettes nettes, pour que les contours suivent des arêtes réelles. Ensuite, des contours modélisés comme de fines rainures, remplies de peinture noire puis essuyées : les traits restent nets et résistent à l'usure d'un appareil transporté tous les jours dans un sac. Il faut alors une impression en matière claire peignable (nylon naturel ou résine), une peinture des aplats et un vernis dur mat. Prévoir 20 à 40 € de peinture et de vernis, compensés par l'absence de simili-cuir.
+  - La piste doit être choisie avant la CAO finale du boîtier (étape 5). Elle n'a aucune influence sur les étapes 1 à 4.
 
 ### 7.5 Budget prévisionnel
 
