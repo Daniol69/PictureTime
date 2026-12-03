@@ -70,17 +70,18 @@ def top_controls():
     parts = []
     # Shutter button with ON/OFF collar (photographer's right = small X).
     # Shutter towards the front edge, where the index finger falls.
-    SX, SY = 19, 10
+    SX, SY = 17, 11
     collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
-    tab = cq.Workplane("XY").workplane(offset=H).center(SX + 10, SY - 3).rect(7, 4).extrude(2.2)
+    # ON/OFF tab points to the front corner, away from the speed dial.
+    tab = cq.Workplane("XY").workplane(offset=H).center(SX + 6, SY - 7).rect(6, 4).extrude(2.2)
     button = cq.Workplane("XY").workplane(offset=H + 2.2).center(SX, SY).circle(5).extrude(4).faces(">Z").fillet(1.5)
     parts += [collar.union(tab), button]
     # Speed dial (largest) and ISO dial.
-    parts.append(knurled_disc(21, 7).translate((40, 15, H)))
-    parts.append(knurled_disc(17, 6).translate((63, 15, H)))
-    # Cold/hot shoe.
-    shoe = cq.Workplane("XY").workplane(offset=H).center(82, 17).rect(18.6, 18).extrude(3)
-    shoe = shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(82, 17).rect(12.5, 20).extrude(2))
+    parts.append(knurled_disc(21, 7).translate((43, 16, H)))   # speed
+    parts.append(knurled_disc(17, 6).translate((68, 17, H)))   # ISO
+    # Hot shoe, right above the viewfinder (as on many rangefinders).
+    shoe = cq.Workplane("XY").workplane(offset=H).center(96, 17).rect(18.6, 18).extrude(3)
+    shoe = shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(96, 17).rect(12.5, 20).extrude(2))
     parts.append(shoe)
     return parts
 
