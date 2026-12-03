@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PictureTime maquette 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: catalogue d'appareil photo, sobre et précis.
+   IDEA: le studio de prise de vue produit, fond gris continu, l'objet tournant sur sa plaque.
+   PICTURE: la maquette 3D pleine largeur, orientable, avec smartphone d'échelle.
+   COLOUR and TYPE: gris studio, encre noire, rouge déclencheur ; Archivo pour les titres, Inter pour le texte.
+   LAYOUT: titre court, viseuse 3D, barre de commandes, fiche de cotes en dessous. */
+:root{color-scheme:light dark;--bg:light-dark(#e8e6e1,#141414);--panel:light-dark(#f6f5f2,#1d1d1d);--ink:light-dark(#151515,#ecebe8);--mute:light-dark(#5f5c57,#a6a39d);--line:light-dark(#d3d0ca,#2e2e2e);--red:#c8371e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Archivo,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0;color:var(--mute);max-width:70ch}
+.stage{position:relative;height:min(72vh,640px);min-height:340px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,light-dark(#fbfaf8,#2a2a2a),light-dark(#d9d6d0,#0e0e0e));margin-top:18px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 10px;border-radius:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp span{font-size:14px;color:var(--mute);margin-right:4px}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:22px}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.card b{display:block;font:700 22px/1.2 Archivo,system-ui,sans-serif;white-space:nowrap}
+.card small{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:14px;margin-top:16px;max-width:80ch}
+@media(prefers-reduced-motion:reduce){.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>PictureTime, maquette de prise en main</h1>
+  <p class="lead">Le boîtier factice aux dimensions prévues. Faites-le tourner pour juger la taille, la poignée et la place des commandes.</p>
+
+  <div class="stage" id="stage">
+    <div class="load" id="load">Chargement de la maquette…</div>
+    <div class="hint">Glisser pour tourner, pincer ou molette pour zoomer</div>
+  </div>
+
+  <div class="bar">
+    <div class="grp" role="group" aria-label="Style">
+      <span>Style</span>
+      <button id="sRetro" aria-pressed="true">Rétro</button>
+      <button id="sCel" aria-pressed="false">Cel-shading</button>
+    </div>
+    <div class="grp" role="group" aria-label="Vue">
+      <span>Vue</span>
+      <button data-v="tq">Trois-quarts</button>
+      <button data-v="face">Face</button>
+      <button data-v="dos">Dos</button>
+      <button data-v="dessus">Dessus</button>
+    </div>
+    <div class="grp">
+      <button id="phone" aria-pressed="true">Smartphone à côté</button>
+    </div>
+  </div>
+
+  <div class="specs">
+    <div class="card"><b>115 × 70 × 35 mm</b><small>boîtier seul</small></div>
+    <div class="card"><b>≈ 123 × 67 × 77 mm</b><small>avec objectif 6 mm, déclencheur et attaches</small></div>
+    <div class="card"><b>250 à 300 g</b><small>poids estimé de l'appareil fini (non mesuré)</small></div>
+    <div class="card"><b>147 × 72 × 8 mm</b><small>smartphone de référence affiché à côté</small></div>
+  </div>
+  <p class="note">Disposition vue de derrière : viseur en haut à gauche, poignée à droite, déclencheur avec collier marche/arrêt, molettes vitesse puis ISO, griffe flash ; correction d'exposition sous le pouce à l'arrière. Couleurs indicatives : le style final se choisit plus tard. La maquette imprimée est une pièce pleine, les molettes ne tournent pas.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+const stage = document.getElementById('stage');
+const load = document.getElementById('load');
+let renderer;
+try {
+  if (!window.THREE) throw new Error('three.js not loaded');
+  renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+} catch (e) {
+  // No 3D in this browser: show a fixed render instead of a stuck loader.
+  load.remove();
+  const img = document.createElement('img');
+  img.src = 'rendu-trois-quarts.png';
+  img.alt = 'Maquette vue de trois-quarts avant';
+  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
+  stage.prepend(img);
+  stage.querySelector('.hint').textContent = 'Vue 3D indisponible dans ce navigateur : rendu fixe';
+  document.querySelector('.bar').hidden = true;
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 150;
+controls.maxDistance = 900;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 0.75);
+key.position.set(-200, 300, 260);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.35);
+rim.position.set(250, 120, -200);
+scene.add(rim);
+
+const group = new THREE.Group();
+scene.add(group);
+
+// Model coordinates (CadQuery): X right (seen from front), Y towards the back, Z up.
+// Three.js: Y up. Rotate -90° around X so Z becomes up and the lens faces +Z.
+const CENTER = new THREE.Vector3(57.5, 0, 35);
+
+// Part colours by position, for the two styles: [retro, cel].
+const C = {
+  leather: [0x232323, 0xefe8d8],
+  plate: [0xc3c5c7, 0x9aa0a6],
+  lens: [0x18181a, 0x3a3d42],
+  metal: [0xd2d3d4, 0xb9bcc0],
+  shutter: [0xc8371e, 0xc8371e],
+};
+function part(x, y, z) {
+  if (y < -0.5 && x > 28) return 'lens';
+  if (z > 72 && Math.hypot(x - 17, y - 12) < 5.5) return 'shutter';
+  if (z > 70.3) return 'metal';
+  if (z > 52.3) return 'plate';
+  return 'leather';
+}
+
+let mesh, edges, phone, style = 0;
+const toonGradient = (() => {
+  const d = new Uint8Array([90, 170, 255]);
+  const t = new THREE.DataTexture(d, 3, 1, THREE.LuminanceFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+})();
+
+function paint() {
+  const pos = mesh.geometry.attributes.position;
+  const col = mesh.geometry.attributes.color;
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i += 3) {
+    // Colour whole triangles by their centroid so parts keep clean borders.
+    const x = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3;
+    const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
+    const z = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
+    c.setHex(C[part(x, y, z)][style]);
+    for (let k = 0; k < 3; k++) col.setXYZ(i + k, c.r, c.g, c.b);
+  }
+  col.needsUpdate = true;
+  mesh.material = style === 0
+    ? new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55, metalness: 0.15, flatShading: false})
+    : new THREE.MeshToonMaterial({vertexColors: true, gradientMap: toonGradient});
+  edges.visible = style === 1;
+}
+
+function makePhone() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(71.6, 147.6, 7.8),
+    new THREE.MeshStandardMaterial({color: 0x101012, roughness: 0.3, metalness: 0.4}));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(66, 142),
+    new THREE.MeshStandardMaterial({color: 0x23262b, roughness: 0.15, metalness: 0.1}));
+  screen.position.z = 3.95;
+  g.add(body, screen);
+  // Standing upright to the left of the camera (seen from the front), same ground.
+  g.position.set(-CENTER.x - 55, 147.6 / 2 - CENTER.z, 0);
+  return g;
+}
+
+const VIEWS = {
+  tq: [-190, 120, 320], face: [0, 0, 420], dos: [0, 10, -420], dessus: [0, 420, 1],
+};
+function view(name) {
+  const [x, y, z] = VIEWS[name];
+  camera.position.set(x, y, z);
+  controls.target.set(phone.visible ? -40 : 0, 0, 0);
+  controls.update();
+}
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize);
+ro.observe(stage);
+
+async function fetchWithProgress(url) {
+  const res = await fetch(url);
+  if (!res.ok || !res.body) return res.arrayBuffer();
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    got += value.length;
+    load.textContent = `Chargement de la maquette… ${(got / 1e6).toFixed(1)} Mo`;
+  }
+  const out = new Uint8Array(got);
+  let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out.buffer;
+}
+
+fetchWithProgress('maquette.json').then(buf => {
+  const data = JSON.parse(new TextDecoder().decode(buf));
+  const bin = atob(data.positions);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const q = new Int16Array(bytes.buffer);
+  const pos = new Float32Array(q.length);
+  for (let i = 0; i < q.length; i++) pos[i] = q[i] * data.scale;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3));
+  geo.computeVertexNormals();
+  mesh = new THREE.Mesh(geo);
+  edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 32),
+    new THREE.LineBasicMaterial({color: 0x111111}));
+  const holder = new THREE.Group();
+  holder.add(mesh, edges);
+  holder.rotation.x = -Math.PI / 2;
+  holder.position.set(-CENTER.x, -CENTER.z, 17.5);
+  group.add(holder);
+  phone = makePhone();
+  group.add(phone);
+  paint();
+  view('tq');
+  load.remove();
+}).catch(() => { load.textContent = 'La maquette n’a pas pu être chargée.'; });
+
+function setStyle(s) {
+  style = s;
+  document.getElementById('sRetro').setAttribute('aria-pressed', s === 0);
+  document.getElementById('sCel').setAttribute('aria-pressed', s === 1);
+  if (mesh) paint();
+}
+document.getElementById('sRetro').addEventListener('click', () => setStyle(0));
+document.getElementById('sCel').addEventListener('click', () => setStyle(1));
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => mesh && view(b.dataset.v)));
+document.getElementById('phone').addEventListener('click', e => {
+  if (!phone) return;
+  phone.visible = !phone.visible;
+  e.currentTarget.setAttribute('aria-pressed', phone.visible);
+  controls.target.set(phone.visible ? -40 : 0, 0, 0);
+  controls.update();
+});
+
+(function loop() {
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
+</body>
+</html>
