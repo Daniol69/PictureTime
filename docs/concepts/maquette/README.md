@@ -17,9 +17,9 @@ Un boîtier **factice**, en une seule pièce pleine, aux dimensions prévues pou
 Disposition, vue de derrière (côté photographe) :
 - viseur en haut à gauche ;
 - poignée à droite ;
-- sur le capot, de droite à gauche : déclencheur avec son collier marche/arrêt, molette de vitesse (la plus grande), molette ISO, puis la griffe au-dessus du viseur (environ 6 mm entre les commandes) ;
+- sur le capot, de droite à gauche : déclencheur avec son collier à 3 positions (OFF · COULEUR · N&B), molette de vitesse (la plus grande), molette ISO, puis la griffe au-dessus du viseur (environ 6 mm entre les commandes) ;
 - correction d’exposition : roue encastrée dans le dos, en haut à droite, qui dépasse d’environ 2,5 mm sous le pouce (valeurs gravées sur sa tranche) ;
-- petit sélecteur couleur/N&B à l'arrière, sous la ligne du capot.
+- au dos : oculaire du viseur, LED d'état, et un petit appui-pouce en relief juste sous la roue de correction.
 
 ## Poids
 

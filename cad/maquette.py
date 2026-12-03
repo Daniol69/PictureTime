@@ -72,7 +72,7 @@ def top_controls():
     # Shutter towards the front edge, where the index finger falls.
     SX, SY = 17, 11
     collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
-    # ON/OFF tab points to the front corner, away from the speed dial.
+    # Collar tab: OFF / COLOUR / B&W (3 positions). Points to the front corner, away from the speed dial.
     tab = cq.Workplane("XY").workplane(offset=H).center(SX + 6, SY - 7).rect(6, 4).extrude(2.2)
     button = cq.Workplane("XY").workplane(offset=H + 2.2).center(SX, SY).circle(5).extrude(4).faces(">Z").fillet(1.5)
     parts += [collar.union(tab), button]
@@ -103,8 +103,12 @@ def thumbwheel(b):
 
 def back_details(b):
     led = cq.Workplane("XZ").workplane(offset=-D).center(70, 62).circle(1.5).extrude(0.8)
-    switch = cq.Workplane("XZ").workplane(offset=-D - 1.5).center(40, 61).rect(9, 4).extrude(1.5).edges().fillet(0.6)
-    return b.cut(led).union(switch)
+    # Colour / B&W is no longer a back switch: it is part of the shutter collar (OFF / COLOUR / B&W).
+    # Thumb rest just below the compensation wheel: the thumb parks here, so the wheel is only
+    # turned on purpose.
+    rest = (cq.Workplane("XZ").workplane(offset=-D).center(22, 44).rect(14, 8).extrude(-2.5)
+            .edges("|Y").fillet(3.0).faces(">Y").edges().fillet(1.0))
+    return b.cut(led).union(rest)
 
 
 def lugs_and_tripod(b):
