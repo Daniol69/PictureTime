@@ -1,0 +1,102 @@
+# Étape 2 — Pièces de l'appareil final (repérage)
+
+But : chiffrer le budget réel et repérer les références **avant** d'acheter. **Rien n'est à commander maintenant** : on attend le verdict de l'étape 1, et deux choix restent ouverts (en fin de document).
+
+Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une ligne marquée « estimation » n'a pas de prix vérifié.
+
+## Déjà achetées à l'étape 1 (rappel)
+
+| Pièce | Prix |
+|---|---|
+| Raspberry Pi Zero 2 W | ~20–50 € |
+| Caméra HQ (C/CS) + nappe Pi Zero | ~62 € |
+| Objectif 6 mm CS (≈ 33 mm équivalent) | ~29 € |
+| 2 cartes microSD | ~20 € |
+| **Sous-total** | **~130–160 €** |
+
+## À acheter à l'étape 2
+
+### Optique
+
+| Pièce | Référence repérée | Prix | Remarque |
+|---|---|---|---|
+| 2e objectif 8 mm CS (≈ 44 mm éq.) | Arducam 8 mm CS (plusieurs versions : choisir celle « manual focus **and adjustable aperture** », format ≥ 1/2,3") | ~17–25 € | Vérifier qu'il a une vraie bague de diaphragme. |
+| Viseur | TTArtisan 35 mm (viseur externe optique, 25 g) | ~50 € | Voir « Le viseur » plus bas. |
+
+### Commandes
+
+| Pièce | Référence repérée | Prix | Remarque |
+|---|---|---|---|
+| Commutateur 12 positions × 2 (ISO, correction) | Lorlin CK1049 / CKF1049 (RS) | ~3–5 € pièce | Cran franc, axe 6 mm, butée réglable (pour limiter la correction à 9 crans). |
+| Commutateur 16 positions (vitesse) | **Choix ouvert**, voir plus bas | 5–20 € | Pas de pièce « évidente » : c'est le point délicat. |
+| Molettes métal moletées × 4, axe 6 mm | Ex. Cliff FC7254, Kilo International (Farnell, DigiKey) | ~3–15 € pièce | Modèles simples ; des molettes usinées « appareil photo » sur mesure coûteraient plus. |
+| Bouton de déclencheur | Microrupteur à clic franc + douille filetée pour bouton souple standard ; boutons souples du commerce (JJC, Artisan Obscura…) | ~2 € + 5–15 € | Le filetage standard des déclencheurs souples est à confirmer sur la pièce choisie. |
+| Levier ON/OFF | Micro-interrupteur à levier, monté en collier du déclencheur (pièce imprimée) | ~2 € | |
+| Sélecteur couleur / N&B | Micro-interrupteur à glissière | ~1 € | |
+| Griffe flash avec contact | Adaptateur « hot shoe → PC sync » type JJC JSC-2, démonté et intégré, + optocoupleur (PC817) | ~5 € + 1 € | L'optocoupleur isole le Pi de la tension du flash. |
+
+### Électronique et énergie
+
+| Pièce | Référence repérée | Prix | Remarque |
+|---|---|---|---|
+| Microcontrôleur | RP2040-Zero (Waveshare) ou équivalent | ~5 € | Lit les molettes, pilote l'alimentation. |
+| Charge USB-C + 5 V | Adafruit PowerBoost 1000C (broche « EN » pour couper le 5 V) ; ou module IP5306 bon marché | ~25 € / ~3 € | Le PowerBoost permet de charger pendant l'utilisation. |
+| Batterie | LiPo 1S ~2 500 mAh avec protection, format 104050 (10 × 40 × 50 mm) | ~10–15 € (estimation) | À confirmer après la mesure de consommation de l'étape 1. |
+| Module horloge | DS3231 mini + pile CR1220 | ~4 € | Décidé. |
+| Divers | Inserts filetés M2/M3, vis, fils, gaine, connecteurs | ~15 € | |
+
+### Boîtier
+
+| Pièce | Prix | Remarque |
+|---|---|---|
+| Maquette de prise en main (étape C) | ~15–30 € | Une seule pièce pleine, voir `docs/concepts/maquette/`. |
+| Impressions d'essai (2 à 4) | ~40–80 € | FDM bon marché ou fablab. |
+| Impression finale en nylon MJF (JLC3DP ou équivalent) | ~50–70 € (estimation) | Prix réel donné par le devis en ligne une fois le fichier prêt. |
+| Gainage simili-cuir (feuille adhésive, découpe laser ou cutter) | ~10–20 € | |
+
+## Budget total estimé
+
+| | Estimation |
+|---|---|
+| Étape 1 (pièces qui restent dans l'appareil) | ~130–160 € |
+| Optique (8 mm + viseur) | ~70–75 € |
+| Commandes | ~40–90 € |
+| Électronique et énergie | ~35–65 € |
+| Boîtier (maquette, essais, final, gainage) | ~115–200 € |
+| **Total** | **~390–590 €** |
+
+L'écart vient surtout de trois postes : le prix du Pi (20 ou 50 €), le choix du module de charge (3 ou 25 €) et le nombre d'essais d'impression. **Tenir sous 500 € est possible**, à condition de prendre le Pi au prix normal s'il revient en stock, des molettes simples et peu d'essais d'impression.
+
+## Le viseur : pas obligé de le récupérer
+
+Quatre possibilités, de la plus sûre à la plus artisanale :
+
+1. **Viseur externe du commerce intégré au boîtier.** Le TTArtisan 35 mm (~50 €, 25 g) est conçu pour se glisser dans une griffe d'appareil. On peut lui faire un logement dans le capot. Ses cadres de 35 mm correspondent presque exactement à l'objectif 6 mm (≈ 33 mm). Optique propre, cadres lumineux, rien à mettre au point. **C'est ma recommandation**, si la focale principale est la 35. Pour la ~45 mm, il faudrait un viseur de 40 ou 50 mm (référence à chercher une fois la focale connue).
+2. **Viseur d'appareil jetable.** Les labos photo donnent souvent les jetables usagés. Leur viseur cadre autour de 30–35 mm, il est minuscule et ne coûte presque rien. C'est du plastique, avec un cadrage approximatif. Une très bonne solution pour les maquettes.
+3. **Viseur fait maison, deux lentilles.** C'est le principe des viseurs de compacts (viseur dit « Galiléen inversé ») : une lentille divergente à l'avant, une convergente à l'arrière, dans un tube imprimé. Les lentilles coûtent 10 à 20 € (fournisseurs d'optique). C'est faisable, mais il faut tâtonner (distance entre lentilles, flou, cadrage) et le résultat sera moins net qu'un viseur du commerce. Projet sympa, pas indispensable.
+4. **Viseur à cadre (« sportif »)** : un cadre en fil à l'avant et un œilleton à l'arrière, tout imprimable. Très simple, mais encombrant et peu élégant sur un compact.
+
+## Choix ouverts (à trancher après l'étape 1)
+
+1. **Molette de vitesse 16 positions.** Il n'existe pas de commutateur 16 positions « appareil photo » courant :
+   - *Commutateur codé hexadécimal avec petit axe* (Grayhill 94HBB16RAT, ~5 €) : bon marché, mais le cran est probablement léger, façon roue codeuse, et l'axe est court. À tester en main.
+   - *Codeur absolu Grayhill 25L* (~19 €) : 16 positions avec axe, mais délai de livraison annoncé de 12 semaines, et le toucher est à vérifier.
+   - *Molette sur mesure* : un capteur magnétique (AS5600, ~3 €) lit la position d'un aimant, et le cran vient d'une bille à ressort dans une roue crantée imprimée. Toucher entièrement maîtrisé, n'importe quel nombre de crans, mais c'est de la mise au point mécanique.
+   - *Ma proposition* : commander un 94HBB16RAT (5 €) pour juger son cran ; s'il est trop mou, partir sur la molette sur mesure.
+2. **Alimentation.** Deux voies :
+   - *Notre montage* (microcontrôleur + PowerBoost + DS3231 + batterie 2 500 mAh) : tout est maîtrisé, autonomie choisie, mais plus de câblage.
+   - *PiSugar 3* : module tout-en-un pour Pi Zero (charge, horloge, extinction propre, batterie 1 200 mAh), prix actuel non vérifié. Moins de câblage, mais la batterie est petite (environ 3 h estimées, à confirmer par la mesure de consommation) et le format est imposé.
+   - Je trancherai avec la consommation mesurée à l'étape 1.
+
+## Sources des prix
+
+- [Grayhill 94HBB16RAT (DigiKey)](https://www.digikey.co.uk/en/products/detail/grayhill-inc/94HBB16RAT/726320)
+- [Grayhill 25LB22-H (Future Electronics)](https://www.futureelectronics.com/p/electromechanical--switches--encoder-switches--optical-encoder-switches/25lb22-h-grayhill-1501436)
+- [Lorlin 12 positions (RS)](https://uk.rs-online.com/web/p/rotary-switches/7118350)
+- [Molettes 6 mm (DigiKey, Cliff FC7254)](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC7254/21406846)
+- [TTArtisan 35 mm (Adorama)](https://www.adorama.com/tta35viewb.html)
+- [Arducam 8 mm CS (Arducam)](https://www.arducam.com/product/arducam-cs-mount-lens-for-raspberry-pi-hq-camera-8mm-focal-length-with-manual-focus-and-adjustable-aperture/)
+- [JJC JSC-2 (Kamerastore)](https://kamerastore.com/en-us/products/jjc-jsc-2-hot-shoe-adapter-with-pc-sync-socket)
+- [Boutons de déclencheur souples (B&H)](https://www.bhphotovideo.com/c/product/1942303-REG/jjc_srb_c11dr_srb_c11_soft_release_button.html)
+- [PiSugar 3 (CNX Software)](https://www.cnx-software.com/2025/01/06/pisugar3-is-a-low-cost-raspberry-pi-ups-module-with-rtc-hardware-battery-protection-and-power-management-features/)
+- [JLC3DP PA12 MJF](https://jlc3dp.com/help/article/PA12-HP-Nylon)
