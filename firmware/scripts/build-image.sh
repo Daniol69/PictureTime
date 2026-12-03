@@ -42,6 +42,10 @@ echo "== Configuring ($DEFCONFIG)"
 make -C "$BR_DIR" O="$OUT_DIR" BR2_EXTERNAL="$EXTERNAL" BR2_DL_DIR="$DL_DIR" "$DEFCONFIG" >/dev/null
 
 echo "== Building (first build: 1 to 3 hours)"
+# Local-source app and board config files: force Buildroot to pick up their changes.
+if [ -d "$OUT_DIR/build" ] && ls -d "$OUT_DIR"/build/picturetime-app-* >/dev/null 2>&1; then
+  make -C "$BR_DIR" O="$OUT_DIR" BR2_DL_DIR="$DL_DIR" picturetime-app-rebuild rpi-firmware-rebuild
+fi
 make -C "$BR_DIR" O="$OUT_DIR" BR2_DL_DIR="$DL_DIR"
 
 echo "== Compressing"

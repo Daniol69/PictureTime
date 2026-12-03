@@ -1,5 +1,6 @@
 // picturetime: camera application for the Raspberry Pi Zero 2 W + HQ camera.
 #include <fcntl.h>
+#include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <unistd.h>
 
@@ -12,6 +13,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "dng_writer.h"
@@ -50,6 +52,13 @@ std::string read_file(const fs::path& p) {
   return ss.str();
 }
 
+// Flushes the whole /data filesystem. Besides the data, this clears the exFAT
+// "volume dirty" flag, so a power cut does not leave the card flagged for repair.
+int g_data_fd = -1;
+void sync_data() {
+  if (g_data_fd >= 0) ::syncfs(g_data_fd);
+}
+
 // Appends one line and fsyncs, so the log survives a power cut.
 void append_line(const fs::path& p, const std::string& line, const std::string& header = "") {
   const bool fresh = !fs::exists(p);
@@ -60,6 +69,7 @@ void append_line(const fs::path& p, const std::string& line, const std::string& 
   (void)ignored;
   ::fsync(fd);
   ::close(fd);
+  sync_data();
 }
 
 std::vector<std::string> list_names(const fs::path& dir) {
@@ -67,6 +77,13 @@ std::vector<std::string> list_names(const fs::path& dir) {
   std::error_code ec;
   for (const auto& e : fs::directory_iterator(dir, ec)) names.push_back(e.path().filename().string());
   return names;
+}
+
+bool data_mount_ok(const fs::path& data) {
+  struct stat d {}, r {};
+  struct statvfs v {};
+  if (stat(data.c_str(), &d) != 0 || stat("/", &r) != 0 || statvfs(data.c_str(), &v) != 0) return false;
+  return pt::usable_data_mount(d.st_dev, r.st_dev, (v.f_flag & ST_RDONLY) != 0);
 }
 
 uint64_t free_bytes(const fs::path& dir) {
@@ -99,33 +116,52 @@ int main() {
 
   try {
     pt::StatusLed led(kGpioChip, kLedLine);
+    if (!data_mount_ok(data)) {
+      // Without the PHOTOS partition every shot would be lost: refuse to run, blink Error.
+      std::cerr << "fatal: /data is not a writable PHOTOS partition\n";
+      while (!g_stop) {
+        led.set(pt::LedState::Error);
+        std::this_thread::sleep_for(milliseconds(500));
+      }
+      return 1;
+    }
+    g_data_fd = ::open(data.c_str(), O_RDONLY | O_DIRECTORY);
+    std::error_code ec;
+    fs::create_directories(dcim, ec);
+    for (const auto& name : pt::stale_temp_files(list_names(dcim))) fs::remove(dcim / name, ec);
+
     pt::ShutterButton button(kGpioChip, kShutterLine);
     pt::CaptureSession camera(settings);
     camera.start();
-    camera.wait_completed(3);  // let auto-exposure settle
+    if (!camera.wait_completed(3, seconds(5)))  // let auto-exposure settle
+      throw std::runtime_error("camera delivers no frames");
 
     led.set(pt::LedState::Ready);
     const double ready = boottime_s();
     append_line(data / "boot.log", pt::boot_line(app_start, ready));
     std::cerr << pt::boot_line(app_start, ready) << '\n';
 
-    std::error_code ec;
-    fs::create_directories(dcim, ec);
     int next_index = pt::next_photo_index(list_names(dcim));
     pt::WriterQueue queue(kQueueCapacity);
     auto last_temp = steady_clock::now() - minutes(1);
+    size_t seen_failures = 0;
 
     while (!g_stop) {
       if (steady_clock::now() - last_temp >= minutes(1)) {
         log_temperature();
+        sync_data();  // also flushes picturetime.log (stderr is redirected there)
         last_temp = steady_clock::now();
+      }
+      if (const size_t f = queue.failures(); f != seen_failures) {
+        seen_failures = f;
+        led.set(pt::LedState::Error);  // a photo could not be written
       }
       if (queue.pending() == 0) led.set(pt::LedState::Ready);
 
       auto press = button.wait_press(milliseconds(200));
       if (!press) continue;
 
-      if (!pt::enough_space(free_bytes(data))) {
+      if (!pt::enough_space(free_bytes(data), queue.pending())) {
         std::cerr << "card full: shot skipped\n";
         led.set(pt::LedState::Error);
         continue;
@@ -147,12 +183,13 @@ int main() {
         const auto write_ms = duration_cast<milliseconds>(steady_clock::now() - t0).count();
         pt::ShotRecord rec{index, press_ns, frame.info.sensor_ts_ns, frame.info.exposure_us,
                            frame.md.analogue_gain, frame.md.digital_gain, static_cast<uint32_t>(write_ms)};
-        append_line(data / "latency.csv", pt::to_csv_line(rec), pt::csv_header());
+        append_line(data / "latency.csv", pt::to_csv_line(rec), pt::csv_header());  // also syncs /data
       });
     }
 
     camera.stop();
     queue.drain();
+    sync_data();
     ::sync();
     led.set(pt::LedState::Off);
   } catch (const std::exception& e) {

@@ -31,6 +31,11 @@ void WriterQueue::drain() {
   empty_.wait(lock, [this] { return pending_ == 0; });
 }
 
+size_t WriterQueue::failures() const {
+  std::lock_guard<std::mutex> lock(mu_);
+  return failures_;
+}
+
 size_t WriterQueue::pending() const {
   std::lock_guard<std::mutex> lock(mu_);
   return pending_;
@@ -46,15 +51,19 @@ void WriterQueue::run() {
       job = std::move(jobs_.front());
       jobs_.pop_front();
     }
+    bool failed = false;
     try {
       job();
     } catch (const std::exception& e) {
+      failed = true;
       std::cerr << "writer job failed: " << e.what() << '\n';
     } catch (...) {
+      failed = true;
       std::cerr << "writer job failed: unknown exception\n";
     }
     {
       std::lock_guard<std::mutex> lock(mu_);
+      if (failed) ++failures_;
       --pending_;
       has_room_.notify_one();
       if (pending_ == 0) empty_.notify_all();

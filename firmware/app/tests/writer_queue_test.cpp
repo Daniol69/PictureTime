@@ -52,4 +52,5 @@ TEST(WriterQueue, ThrowingJobDoesNotStopQueue) {
   q.push([&] { second = true; });
   q.drain();
   EXPECT_TRUE(second);
+  EXPECT_EQ(q.failures(), 1u);
 }

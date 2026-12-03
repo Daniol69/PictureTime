@@ -20,6 +20,7 @@ class WriterQueue {
   void push(std::function<void()> job);
   void drain();  // blocks until no job is pending
   size_t pending() const;
+  size_t failures() const;  // number of jobs that threw since construction
 
  private:
   void run();
@@ -31,6 +32,7 @@ class WriterQueue {
   std::condition_variable empty_;
   std::deque<std::function<void()>> jobs_;
   size_t pending_ = 0;
+  size_t failures_ = 0;
   bool stopping_ = false;
   std::thread worker_;
 };

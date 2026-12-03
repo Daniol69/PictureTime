@@ -2,6 +2,7 @@
 
 #include <gpiod.h>
 
+#include <cerrno>
 #include <stdexcept>
 #include <string>
 
@@ -53,16 +54,25 @@ ShutterButton::~ShutterButton() {
   if (chip_) gpiod_chip_close(chip_);
 }
 
+void ShutterButton::read_events() {
+  const int n = gpiod_line_request_read_edge_events(req_, events_, 8);
+  for (int i = 0; i < n; ++i)
+    pending_.add(gpiod_edge_event_get_timestamp_ns(gpiod_edge_event_buffer_get_event(events_, i)));
+}
+
 std::optional<uint64_t> ShutterButton::wait_press(std::chrono::milliseconds timeout) {
+  // Drain whatever arrived while the caller was busy, without blocking.
+  while (gpiod_line_request_wait_edge_events(req_, 0) > 0) read_events();
+  if (auto ts = pending_.pop()) return ts;
+
   const int64_t ns = std::chrono::duration_cast<std::chrono::nanoseconds>(timeout).count();
   const int ready = gpiod_line_request_wait_edge_events(req_, ns);
-  if (ready < 0) throw std::runtime_error("gpiod: wait failed");
-  if (ready == 0) return std::nullopt;
-  const int n = gpiod_line_request_read_edge_events(req_, events_, 8);
-  if (n <= 0) return std::nullopt;
-  // The first falling edge is the press; later ones in the burst are bounce or repeats.
-  gpiod_edge_event* ev = gpiod_edge_event_buffer_get_event(events_, 0);
-  return gpiod_edge_event_get_timestamp_ns(ev);
+  if (ready < 0) {
+    if (errno == EINTR) return std::nullopt;  // a signal (e.g. SIGTERM): let the caller check it
+    throw std::runtime_error("gpiod: wait failed");
+  }
+  if (ready > 0) read_events();
+  return pending_.pop();
 }
 
 StatusLed::StatusLed(const char* chip, unsigned line) : chip_(open_chip(chip)), line_(line) {
@@ -80,11 +90,7 @@ StatusLed::~StatusLed() {
 
 void StatusLed::set(LedState state) {
   std::lock_guard<std::mutex> lock(mu_);
-  if (state == LedState::Error) {
-    if (state_ != LedState::Error) before_error_ = state_;
-    error_until_ = std::chrono::steady_clock::now() + std::chrono::seconds(2);
-  }
-  state_ = state;
+  logic_.set(state, std::chrono::steady_clock::now());
 }
 
 void StatusLed::write(bool on) {
@@ -97,8 +103,7 @@ void StatusLed::run() {
     LedState s;
     {
       std::lock_guard<std::mutex> lock(mu_);
-      if (state_ == LedState::Error && steady_clock::now() >= error_until_) state_ = before_error_;
-      s = state_;
+      s = logic_.effective(steady_clock::now());
     }
     const auto now_ms = duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
     switch (s) {

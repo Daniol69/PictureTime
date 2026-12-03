@@ -1,4 +1,5 @@
 #pragma once
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -33,8 +34,8 @@ class CaptureSession {
   CaptureSession& operator=(const CaptureSession&) = delete;
 
   void start();
-  // Blocks until `count` requests have completed since start().
-  void wait_completed(int count);
+  // Blocks until `count` requests have completed since start(); false on timeout.
+  bool wait_completed(int count, std::chrono::milliseconds timeout);
   // First frame whose exposure began at or after the press.
   std::optional<CapturedFrame> wait_frame_after(uint64_t press_ts_ns, std::chrono::milliseconds timeout);
   void stop();
@@ -53,7 +54,7 @@ class CaptureSession {
   libcamera::Stream* raw_stream_ = nullptr;
   BayerOrder order_ = BayerOrder::RGGB;
   bool packed_ = true;
-  bool running_ = false;
+  std::atomic<bool> running_{false};
 
   std::mutex mu_;
   std::condition_variable cv_;

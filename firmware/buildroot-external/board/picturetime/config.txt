@@ -13,5 +13,5 @@ dtoverlay=miniuart-bt
 # Raspberry Pi HQ camera
 camera_auto_detect=0
 dtoverlay=imx477
-# Contiguous memory for 4 full-resolution raw buffers plus the ISP
-dtoverlay=cma,cma-128
+# Contiguous memory: 6 full-resolution raw buffers (4 app + 2 pipeline, ~111 MB) plus the ISP
+dtoverlay=cma,cma-256

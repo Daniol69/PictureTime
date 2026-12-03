@@ -7,6 +7,7 @@
 #include <ctime>
 #include <iostream>
 #include <stdexcept>
+#include <thread>
 
 namespace pt {
 
@@ -45,6 +46,9 @@ std::string now_exif_datetime() {
 CaptureSession::CaptureSession(const Settings& settings) : settings_(settings) {
   manager_ = std::make_unique<CameraManager>();
   if (manager_->start() != 0) throw std::runtime_error("camera manager failed to start");
+  // The sensor can finish probing a little after boot: retry for up to 3 s.
+  for (int i = 0; i < 30 && manager_->cameras().empty(); ++i)
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
   if (manager_->cameras().empty()) throw std::runtime_error("no camera detected");
   camera_ = manager_->cameras().front();
   if (camera_->acquire() != 0) throw std::runtime_error("camera busy");
@@ -120,6 +124,8 @@ void CaptureSession::start() {
     controls.set(controls::FrameDurationLimits, Span<const int64_t, 2>({int64_t{0}, max_frame}));
   }
   if (settings_.iso) controls.set(controls::AnalogueGain, iso_to_gain(*settings_.iso).analogue);
+  // Auto shutter: the tuning file's "short" profile caps the exposure at 1/30 s (33333 us).
+  if (!settings_.shutter_us) controls.set(controls::AeExposureMode, controls::ExposureShort);
 
   if (camera_->start(&controls) != 0) throw std::runtime_error("camera start failed");
   running_ = true;
@@ -128,9 +134,9 @@ void CaptureSession::start() {
   }
 }
 
-void CaptureSession::wait_completed(int count) {
+bool CaptureSession::wait_completed(int count, std::chrono::milliseconds timeout) {
   std::unique_lock<std::mutex> lock(mu_);
-  cv_.wait(lock, [&] { return completed_ >= count; });
+  return cv_.wait_for(lock, timeout, [&] { return completed_ >= count; });
 }
 
 std::optional<CapturedFrame> CaptureSession::wait_frame_after(uint64_t press_ts_ns,
@@ -169,7 +175,9 @@ CapturedFrame CaptureSession::copy_frame(Request* request, const FrameInfo& info
   const ControlList& md = request->metadata();
   f.md.exposure_us = info.exposure_us;
   f.md.analogue_gain = md.get(controls::AnalogueGain).value_or(1.0f);
-  f.md.digital_gain = settings_.iso ? iso_to_gain(*settings_.iso).digital : 1.0f;
+  // Fixed ISO above the analogue maximum: the extra gain is ours to record. Auto: the AGC's own digital gain.
+  f.md.digital_gain = settings_.iso ? iso_to_gain(*settings_.iso).digital
+                                    : md.get(controls::DigitalGain).value_or(1.0f);
   f.md.colour_gains = {1.0f, 1.0f};
   if (auto g = md.get(controls::ColourGains)) f.md.colour_gains = {(*g)[0], (*g)[1]};
   f.md.ccm = {1, 0, 0, 0, 1, 0, 0, 0, 1};

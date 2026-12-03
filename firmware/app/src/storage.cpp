@@ -32,6 +32,23 @@ std::string photo_filename(int index) {
   return buf;
 }
 
-bool enough_space(uint64_t free_bytes) { return free_bytes >= kMinFreeBytes; }
+bool enough_space(uint64_t free_bytes, size_t pending_shots) {
+  return free_bytes >= kMinFreeBytes + (static_cast<uint64_t>(pending_shots) + 1) * kShotBytes;
+}
+
+std::vector<std::string> stale_temp_files(const std::vector<std::string>& filenames) {
+  std::vector<std::string> out;
+  for (const auto& name : filenames) {
+    if (name.size() <= 4) continue;
+    std::string ext = name.substr(name.size() - 4);
+    for (auto& c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (ext == ".tmp") out.push_back(name);
+  }
+  return out;
+}
+
+bool usable_data_mount(uint64_t data_dev, uint64_t root_dev, bool read_only) {
+  return data_dev != root_dev && !read_only;
+}
 
 }  // namespace pt

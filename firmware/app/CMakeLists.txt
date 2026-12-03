@@ -17,6 +17,8 @@ add_library(pt_core STATIC
   src/shot_log.cpp
   src/writer_queue.cpp
   src/dng_writer.cpp
+  src/led_logic.cpp
+  src/press_queue.cpp
 )
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -49,6 +51,8 @@ if(PT_HOST_ONLY)
     tests/shot_log_test.cpp
     tests/writer_queue_test.cpp
     tests/dng_writer_test.cpp
+    tests/led_logic_test.cpp
+    tests/press_queue_test.cpp
   )
   target_compile_definitions(pt_tests PRIVATE
     PT_CHECK_DNG_SCRIPT="${CMAKE_CURRENT_SOURCE_DIR}/../../tools/check_dng.py")
