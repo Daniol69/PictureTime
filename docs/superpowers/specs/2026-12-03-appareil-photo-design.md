@@ -1,7 +1,7 @@
 # PictureTime — appareil photo numérique « esprit argentique » — conception
 
 Date : 2026-12-03
-Statut : brouillon, en attente de validation
+Statut : en attente de validation
 
 ## 1. Intention
 
@@ -249,10 +249,11 @@ Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fabla
 - Style visuel du boîtier (maquettes à l'appui).
 - Molette ou levier pour couleur / N&B.
 
-## 10. Questions ouvertes (en attente de réponse)
+## 10. Réponses du porteur et points en suspens
 
-1. Y a-t-il une date limite (Noël, anniversaire, voyage) ? Si oui, l'ordre de réalisation et le périmètre de la v1 changent.
-2. Le budget de 400 à 500 € inclut-il les outils de développement (adaptateur USB-série, wattmètre USB, cartes de rechange), les frais de port et les pièces de test ?
-3. Quels ordinateurs utilisent le porteur et sa femme (Windows, Mac, Linux) ? Cela détermine qui construit l'image Linux (Claude la fournit prête à écrire, ou le porteur la construit) et la compatibilité du mode clé USB.
-4. Quel logiciel utilise-t-elle pour développer ses RAW (Lightroom, Capture One, darktable, appli téléphone) ? Les DNG doivent être validés dans ce logiciel.
-5. Prise en main : porte-t-elle des lunettes ? Vise-t-elle de l'œil droit ou gauche ? Est-elle droitière ? Préfère-t-elle ~35 mm ou ~45 mm comme focale principale ? Ces réponses guident le choix du viseur, la disposition viseur/poignée et l'objectif à acheter en premier.
+- **Date limite :** aucune. On garde l'ordre « risques d'abord ».
+- **Budget :** les 400 à 500 € visent l'appareil. Les petits outils de développement, les frais de port et les pièces de test peuvent s'y ajouter.
+- **Ordinateurs :** elle utilise un Mac, et un PC Windows est disponible. Claude fournit l'image système prête à écrire, par exemple avec Raspberry Pi Imager, qui fonctionne sur les deux. La partition photos en mode clé USB doit être lisible nativement par macOS et Windows (exFAT ou FAT32).
+- **Logiciel RAW :** probablement Lightroom, **à confirmer**. Les DNG sont validés dans Lightroom, avec darktable en contrôle secondaire.
+- **Prise en main :** pas de lunettes, œil droit, droitière. La disposition télémétrique classique convient : viseur en haut à gauche vu de l'arrière, poignée à droite. Le nez se retrouve à côté du boîtier, pas contre l'arrière.
+- **Focale principale :** inconnue, **à confirmer**. Astuce : dans Lightroom, le filtre « Métadonnées > Focale » de la Bibliothèque montre les focales qu'elle utilise le plus avec son boîtier actuel. Cela ne bloque pas l'étape 1, qui se fait avec un seul objectif de test (le 6 mm, le moins cher). Le viseur à récupérer doit cadrer selon cette focale principale. **Il faut donc la connaître avant l'achat du viseur (étape 4).**
