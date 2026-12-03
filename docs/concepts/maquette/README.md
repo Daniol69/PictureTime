@@ -33,21 +33,11 @@ Disposition, vue de derrière (côté photographe) :
 
 ## Poids
 
-Je vise un poids proche de celui de l'appareil fini. **Estimation non mesurée : 250 à 300 g.** Le détail :
-
-| Élément | Poids estimé |
-|---|---|
-| Objectif 6 mm | ~53 g |
-| Batterie | ~45 g |
-| Caméra HQ | ~30 g |
-| Viseur | ~25 g |
-| Molettes métal | ~20 g |
-| Coque en nylon | ~70 g |
-| Divers | ~30 g |
+Je vise un poids proche de celui de l'appareil fini. **Estimation non mesurée : environ 290 à 390 g, probablement autour de 340 g.** Le détail est dans `docs/concepts/produit/README.md` (section « Poids estimé »).
 
 Pour comparer : un Ricoh GR III pèse 257 g et un Fujifilm X100V 478 g.
 
-Plein à 100 %, la maquette pèserait environ 390 g en PLA, trop lourd. Demande donc un **remplissage d'environ 40 %**, et ajuste avec quelques pièces de monnaie collées dans le creux de la poignée si elle paraît trop légère.
+Plein à 100 %, la maquette pèserait environ 390 g en PLA. Demande un **remplissage d'environ 40 %**, pèse la maquette reçue, puis complète jusqu'à environ 340 g avec des pièces de monnaie collées dans le creux de la poignée (une pièce de 2 € pèse 8,5 g).
 
 ## Faire imprimer
 
