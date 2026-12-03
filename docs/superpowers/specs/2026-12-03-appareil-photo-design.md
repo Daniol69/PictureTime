@@ -133,10 +133,11 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 **Commandes**
 - **Molette vitesse (16 positions) :** A, B, 4 s, 2 s, 1 s, 1/2, 1/4, 1/8, 1/15, 1/30, 1/60, 1/125, 1/250, 1/500, 1/1000 (15 crans utilisés, 1 libre). Commutateur 16 positions à axe, par exemple un commutateur codé en binaire (4 fils) lu par le microcontrôleur ; prix probable 20 à 40 €, à vérifier. **B (pose longue)** : l'exposition dure tant que le déclencheur est maintenu (déclencheur souple à câble possible grâce au filetage), avec un plafond à fixer par le constructeur selon les limites du capteur.
 - **Molette ISO :** A, 100, 200, 400, 800, 1600, 3200, 6400.
+- **Disposition (décidée par le porteur : molettes séparées, pas de molettes empilées en v1) :** vitesse et ISO sur le capot côté droit ; correction d'exposition en petite molette à l'arrière, angle droit, sous le pouce ; levier ON/OFF en collier du déclencheur ; sélecteur couleur/N&B en petit levier à l'arrière ou sur le côté. Placement exact fixé sur la maquette imprimée.
 - **Molette de correction d'exposition :** −2, −1,5, −1, −0,5, 0, +0,5, +1, +1,5, +2 (9 crans, commutateur 12 positions avec butée). Agit dès que la vitesse ou les ISO sont sur A ; sans effet en tout manuel.
 - **Sélecteur couleur / N&B :** 2 positions. Molette ou petit levier, selon l'esthétique (à décider avec elle).
 - **Déclencheur :** une seule course (pas de mi-course en v1), microrupteur à clic franc sous un poussoir. Le dessus du poussoir est taraudé au filetage standard des déclencheurs souples, pour y visser un bouton décoratif du commerce.
-- **Levier d'allumage :** mécanique, deux positions.
+- **Levier d'allumage :** mécanique, deux positions, en collier autour du déclencheur.
 - **LED d'état discrète,** visible depuis l'arrière ou le dessus : en démarrage, prête, écriture, batterie faible.
 - **Retour sonore ou vibrant** au déclenchement : optionnel, désactivable.
 - **Commutateurs :** commutateurs rotatifs de qualité à cran franc (5 à 15 € pièce) surmontés de molettes métal (aluminium ou laiton) achetées toutes faites. La gravure des valeurs se fait sur la molette ou sur le capot.
