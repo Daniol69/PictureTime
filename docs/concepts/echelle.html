@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>PictureTime — échelle</title>
+<style>
+  body{margin:0;background:#f4f1ea;font-family:"Helvetica Neue",Arial,sans-serif;color:#222}
+  .wrap{width:1400px;padding:28px 36px}
+  h1{font-size:26px;margin:0 0 4px}
+  p.sub{margin:0 0 18px;color:#555;font-size:15px}
+  svg text{font-family:"Helvetica Neue",Arial,sans-serif}
+</style></head><body><div class="wrap">
+<h1>PictureTime : encombrement prévu, à l'échelle exacte</h1>
+<p class="sub">Toutes les formes sont à la même échelle (1 mm = 3,6 px). Dimensions de l'appareil : cible de la conception (boîtier 115 × 70 × 35 mm, objectif 6 mm officiel), à confirmer par la première maquette.</p>
+<!-- scale: 3.6 px per mm -->
+<svg width="1330" height="640" viewBox="0 0 1330 640">
+  <defs>
+    <pattern id="leather" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#2b2b2b"/><circle cx="2" cy="2" r="0.9" fill="#3a3a3a"/><circle cx="5" cy="4.5" r="0.7" fill="#353535"/>
+    </pattern>
+  </defs>
+  <g font-size="15" fill="#333">
+  <!-- ===== VUE DE FACE ===== -->
+  <text x="0" y="22" font-size="18" font-weight="bold">Vue de face</text>
+  <g transform="translate(0,40)">
+    <!-- camera body 115 x 70 mm => 414 x 252 -->
+    <rect x="0" y="0" width="414" height="252" rx="22" fill="url(#leather)" stroke="#111" stroke-width="2"/>
+    <!-- top plate band 18mm -->
+    <path d="M22,0 H392 A22,22 0 0 1 414,22 V65 H0 V22 A22,22 0 0 1 22,0 Z" fill="#c9c9c4" stroke="#111" stroke-width="2"/>
+    <!-- viewfinder window top-right from front (top-left from back): 14x10mm -->
+    <rect x="320" y="14" width="50" height="36" rx="4" fill="#556" stroke="#111" stroke-width="2"/>
+    <!-- LED -->
+    <circle cx="290" cy="32" r="4" fill="#4caf50" stroke="#111"/>
+    <!-- lens: mount dia 36mm centered at x=60mm,y=40mm => 216,144; radius 64.8 -->
+    <circle cx="216" cy="150" r="64.8" fill="#9a9a96" stroke="#111" stroke-width="2"/>
+    <circle cx="216" cy="150" r="52" fill="#1b1b1b" stroke="#111" stroke-width="2"/>
+    <circle cx="216" cy="150" r="28" fill="#2c3440"/>
+    <circle cx="206" cy="140" r="7" fill="#5d6b7c"/>
+    <!-- grip (left from front) -->
+    <rect x="14" y="80" width="40" height="160" rx="12" fill="none" stroke="#555" stroke-dasharray="6 5"/>
+    <text x="16" y="270" font-size="13" fill="#666">poignée</text>
+    <!-- dims -->
+    <line x1="0" y1="282" x2="414" y2="282" stroke="#a33" stroke-width="1.5"/>
+    <text x="180" y="302" fill="#a33">115 mm</text>
+    <line x1="428" y1="0" x2="428" y2="252" stroke="#a33" stroke-width="1.5"/>
+    <text x="436" y="132" fill="#a33">70 mm</text>
+  </g>
+
+  <!-- smartphone 147.6 x 71.6 (portrait) => 531 x 258, rotated landscape to compare? keep portrait -->
+  <g transform="translate(510,40)">
+    <rect x="0" y="0" width="258" height="531" rx="40" fill="#111" stroke="#000" stroke-width="2"/>
+    <rect x="10" y="10" width="238" height="511" rx="32" fill="#222"/>
+    <text x="50" y="270" fill="#ddd" font-size="16">smartphone</text>
+    <text x="50" y="292" fill="#aaa" font-size="14">147 × 72 × 8 mm</text>
+  </g>
+
+  <!-- credit card 85.6 x 54 => 308 x 194 -->
+  <g transform="translate(0,380)">
+    <rect x="0" y="0" width="308" height="194" rx="12" fill="#2f5d8c" stroke="#123" stroke-width="2"/>
+    <rect x="30" y="60" width="50" height="38" rx="6" fill="#d8b85a"/>
+    <text x="30" y="160" fill="#fff" font-size="16">carte bancaire</text>
+    <text x="30" y="180" fill="#dde" font-size="13">86 × 54 mm</text>
+  </g>
+
+  <!-- ===== VUE DE DESSUS ===== -->
+  <text x="830" y="22" font-size="18" font-weight="bold">Vue de dessus</text>
+  <g transform="translate(830,60)">
+    <!-- body 115 x 35 mm => 414 x 126 -->
+    <rect x="0" y="0" width="414" height="126" rx="20" fill="#c9c9c4" stroke="#111" stroke-width="2"/>
+    <!-- dials (from top, grip right-from-back -> on top view with front facing down, grip is on left?) -->
+    <!-- Top view, front edge at bottom: front-left = grip side. Dials on photographer's right = left in this view -->
+    <circle cx="60" cy="62" r="34" fill="#b0b0aa" stroke="#111" stroke-width="2"/>
+    <text x="40" y="67" font-size="12">vitesse</text>
+    <circle cx="140" cy="62" r="28" fill="#b0b0aa" stroke="#111" stroke-width="2"/>
+    <text x="126" y="67" font-size="12">ISO</text>
+    <circle cx="200" cy="40" r="14" fill="#c33" stroke="#111" stroke-width="2"/>
+    <text x="218" y="36" font-size="12">déclencheur</text>
+    <rect x="190" y="74" width="40" height="12" rx="6" fill="#888" stroke="#111"/>
+    <text x="236" y="85" font-size="12">levier ON</text>
+    <rect x="300" y="44" width="80" height="34" rx="4" fill="#556" stroke="#111"/>
+    <text x="304" y="100" font-size="12">viseur</text>
+    <!-- lens protruding from front (bottom): dia 36mm => 130 wide, ~30mm => 108 -->
+    <rect x="151" y="126" width="130" height="108" rx="10" fill="#1b1b1b" stroke="#111" stroke-width="2"/>
+    <line x1="151" y1="160" x2="281" y2="160" stroke="#666"/>
+    <line x1="151" y1="196" x2="281" y2="196" stroke="#666"/>
+    <text x="10" y="170" font-size="13" fill="#555">objectif 6 mm</text><text x="10" y="188" font-size="13" fill="#555">~30 mm de saillie</text>
+    <!-- dims -->
+    <line x1="0" y1="-14" x2="414" y2="-14" stroke="#a33" stroke-width="1.5"/>
+    <text x="180" y="-20" fill="#a33">115 mm</text>
+    <line x1="428" y1="0" x2="428" y2="126" stroke="#a33" stroke-width="1.5"/>
+    <text x="436" y="68" fill="#a33">35 mm</text>
+    <line x1="428" y1="126" x2="428" y2="234" stroke="#a33" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="436" y="186" fill="#a33">+30</text>
+    <text x="0" y="262" font-size="13" fill="#666">(avant de l'appareil en bas : l'objectif dépasse vers l'avant)</text>
+  </g>
+
+  <!-- phone seen from top for thickness comparison: 147.6 x 7.8 => 531 x 28 -->
+  <g transform="translate(830,380)">
+    <text x="0" y="-8" font-size="14" fill="#333">Smartphone vu de dessus, même échelle :</text>
+    <rect x="0" y="0" width="531" height="28" rx="12" fill="#111"/>
+    <text x="0" y="60" font-size="14" fill="#333">À retenir : un peu plus court qu'un smartphone, aussi haut que lui</text>
+    <text x="0" y="80" font-size="14" fill="#333">est large, et environ 4 fois plus épais (8 avec l'objectif).</text>
+  </g>
+  </g>
+</svg>
+</div></body></html>
