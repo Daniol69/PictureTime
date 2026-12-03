@@ -15,7 +15,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 
 - Aucun écran visible : on cadre avec un viseur optique, on ne revoit pas les photos sur l'appareil.
 - RAW (DNG) enregistré à chaque prise, plus un JPEG couleur ou noir et blanc selon un sélecteur.
-- Commandes physiques crantées façon argentique : molette vitesse, molette ISO, sélecteur couleur / N&B. L'ouverture et la mise au point se font sur les bagues de l'objectif.
+- Commandes physiques crantées façon argentique : molette vitesse (poses longues et pose B comprises), molette ISO, molette de correction d'exposition, sélecteur couleur / N&B. L'ouverture et la mise au point se font sur les bagues de l'objectif.
 - Deux objectifs interchangeables à vis (monture CS), environ 35 mm et environ 45 mm en équivalent 24×36.
 - Démarrage à froid le plus rapide possible : objectif 3 s entre le levier d'allumage et la première photo possible, plafond 5 s.
 - Compact : il doit tenir dans un sac à main et se prendre d'une main.
@@ -82,7 +82,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 ### 7.1 Vue d'ensemble
 
 ```
- Levier ON/OFF ─┐   Molettes vitesse, ISO   Sélecteur couleur/N&B   Déclencheur
+ Levier ON/OFF ─┐   Molettes vitesse, ISO, correction   Sélecteur couleur/N&B   Déclencheur
                 ▼            ▼                        ▼                  ▼
           ┌───────────────────────── Microcontrôleur (toujours alimenté, veille µA) ─┐
           │ lit les commandes, garde l'heure, pilote l'alim du Pi, mesure batterie   │
@@ -131,8 +131,9 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 - Raison : retirer la carte microSD, qui contient aussi le système, expose à des messages « formater ce disque » sous Windows et à des manipulations hasardeuses. La trappe SD reste une solution de secours, pas le moyen normal.
 
 **Commandes**
-- **Molette vitesse :** A, 1/1000, 1/500, 1/250, 1/125, 1/60, 1/30, 1/15, 1/8, 1/4. Prévoir un commutateur 12 positions ; les positions libres peuvent servir à 1/2 et 1 s.
+- **Molette vitesse (16 positions) :** A, B, 4 s, 2 s, 1 s, 1/2, 1/4, 1/8, 1/15, 1/30, 1/60, 1/125, 1/250, 1/500, 1/1000 (15 crans utilisés, 1 libre). Commutateur 16 positions à axe, par exemple un commutateur codé en binaire (4 fils) lu par le microcontrôleur ; prix probable 20 à 40 €, à vérifier. **B (pose longue)** : l'exposition dure tant que le déclencheur est maintenu (déclencheur souple à câble possible grâce au filetage), avec un plafond à fixer par le constructeur selon les limites du capteur.
 - **Molette ISO :** A, 100, 200, 400, 800, 1600, 3200, 6400.
+- **Molette de correction d'exposition :** −2, −1,5, −1, −0,5, 0, +0,5, +1, +1,5, +2 (9 crans, commutateur 12 positions avec butée). Agit dès que la vitesse ou les ISO sont sur A ; sans effet en tout manuel.
 - **Sélecteur couleur / N&B :** 2 positions. Molette ou petit levier, selon l'esthétique (à décider avec elle).
 - **Déclencheur :** une seule course (pas de mi-course en v1), microrupteur à clic franc sous un poussoir. Le dessus du poussoir est taraudé au filetage standard des déclencheurs souples, pour y visser un bouton décoratif du commerce.
 - **Levier d'allumage :** mécanique, deux positions.
@@ -169,6 +170,8 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
   - Vitesse sur A : vitesse automatique selon la mesure.
   - ISO sur A : ISO automatique.
   - Les deux sur A : tout automatique.
+  - Correction d'exposition : décale la cible de l'automatisme du nombre de crans choisi (ex. −1 = un cran plus sombre que la mesure), dès qu'au moins une des deux molettes est sur A.
+  - Pose B : l'exposition commence à l'appui et se termine au relâchement (capture en mode pose longue du capteur, pas depuis le flux continu).
   - L'ouverture est mécanique sur l'objectif ; l'appareil ne la connaît pas.
   - Mesure par défaut : pondérée centrale avec protection des hautes lumières (scènes de nuit avec sources lumineuses). Le choix fin revient au constructeur.
 - Données EXIF : date et heure (fournies par le microcontrôleur), vitesse, ISO. La focale et l'ouverture sont inconnues et laissées vides.
@@ -202,14 +205,14 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 | Caméra HQ + nappe | ~60 € |
 | 2 objectifs CS | 60–100 € |
 | Batterie, charge USB-C, alimentation 5 V, microcontrôleur | ~35 € |
-| 3 commutateurs rotatifs + molettes métal | ~60 € |
+| 4 commutateurs rotatifs (dont un 16 positions) + molettes métal | ~100–120 € |
 | Viseur récupéré | 20–30 € |
 | Déclencheur, levier, LED, microSD, visserie, fils, inserts | ~30 € |
 | Impressions d'essai (2 à 4) | 40–80 € |
 | Impression finale MJF + simili-cuir | 50–70 € |
-| **Total estimé** | **~405–515 €** |
+| **Total estimé** | **~445–575 €** |
 
-Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fablab pour les essais, des molettes plus simples.
+Le budget dépasse probablement le plafond de 500 € depuis l'ajout de la molette de correction et du commutateur 16 positions (estimation). Marges de manœuvre : un seul objectif au départ, le fablab pour les essais, des molettes plus simples, ou des molettes métal achetées sans gravure (valeurs gravées sur le capot imprimé).
 
 ## 8. Ordre de réalisation (risques d'abord)
 
@@ -229,6 +232,10 @@ Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fabla
 - Fabrication option A (impression 3D en ligne).
 - Budget 400 à 500 € maximum.
 - Pas de flash intégré : griffe pour flash externe uniquement.
+- Molette de correction d'exposition (−2 à +2) en v1.
+- Molette de vitesse 16 positions, avec 2 s, 4 s et pose B.
+- Pas de compteur de vues, de retardateur, de faux levier d'armement ni de mode « 36 vues ».
+- Repères d'exposition dans le viseur (LED −/ok/+) : possible en v2 si le besoin se fait sentir.
 
 **Choix faits par Claude (à contester si besoin)**
 - Raspberry Pi Zero 2 W + caméra HQ ; abandon du Luckfox, de l'ESP32 et du capteur 1 pouce.
@@ -237,6 +244,7 @@ Le budget est tendu. Marges de manœuvre : un seul objectif au départ, le fabla
 - Application en C++ sur libcamera, système Linux minimal sur mesure.
 - Courbe N&B qui se durcit avec les ISO (désactivable).
 - Valeurs des crans de vitesse et d'ISO.
+- Crans de la correction d'exposition par demi-valeur (−2 à +2).
 - Pas de Wi-Fi, de flash ni de simulations de pellicule en v1.
 - Autonomie visée (3 h allumé, 300 photos) et extinction automatique après 10 min d'inactivité.
 - Transfert des photos par USB-C, l'appareil apparaissant comme une clé USB.
