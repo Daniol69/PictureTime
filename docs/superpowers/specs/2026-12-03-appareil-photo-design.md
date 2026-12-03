@@ -110,7 +110,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 - **Point clé : les objectifs CS de vidéosurveillance n'ont en général ni échelle de distances ni valeurs d'ouverture gravées.** Or la mise au point à l'estime en dépend. Il faut étalonner chaque objectif (distance réelle selon la position de la bague, ouverture selon la position) puis ajouter une **bague-échelle imprimée ou gravée** clipsée sur chaque objectif, avec des repères de profondeur de champ. Ordre de grandeur : à 6 mm et f/2, tout est net d'environ 1,8 m à l'infini quand on règle sur l'hyperfocale (environ 3,6 m).
 
 **Alimentation et gestion**
-- Batterie LiPo 1 cellule en sachet plat, environ 2 000 à 3 000 mAh, avec protection. Elle se loge dans la poignée.
+- Batterie LiPo 1 cellule en sachet plat, environ 2 000 à 3 000 mAh, avec protection. Elle se loge **dans le corps, debout derrière la poignée** (la poignée galbée n'offre qu'environ 8 cm³ ; une 2 500 mAh fait ~24 cm³). La profondeur intérieure (~31 mm pour un boîtier de 35 mm) impose une cellule de 30 mm de large au plus, sinon le boîtier passe à 37–38 mm d'épaisseur : à trancher avec la cellule choisie.
 - Module de charge USB-C avec convertisseur élévateur 5 V (ou un module « UPS » pour Pi Zero si l'encombrement convient). Le choix revient au constructeur ; critère : courant de sortie suffisant pour le Pi et la caméra en pointe (≥ 1,5 A sous 5 V).
 - Microcontrôleur toujours alimenté en veille basse consommation (par exemple un RP2040 en petit format, un ATtiny ou un STM32 ; au choix du constructeur). Il a quatre rôles :
   1. **Alimentation.** Levier sur ON : il alimente le Pi. Levier sur OFF : il prévient le Pi, attend qu'il confirme la fin des écritures (délai maximal d'environ 10 s), puis coupe le courant.
@@ -139,7 +139,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 **Commandes**
 - **Molette vitesse (16 positions) :** A, B, 4 s, 2 s, 1 s, 1/2, 1/4, 1/8, 1/15, 1/30, 1/60, 1/125, 1/250, 1/500, 1/1000 (15 crans utilisés, 1 libre). Commutateur 16 positions à axe, par exemple un commutateur codé en binaire (4 fils) lu par le microcontrôleur ; prix probable 20 à 40 €, à vérifier. **B (pose longue)** : l'exposition dure tant que le déclencheur est maintenu (déclencheur souple à câble possible grâce au filetage), avec un plafond à fixer par le constructeur selon les limites du capteur.
 - **Molette ISO :** A, 100, 200, 400, 800, 1600, 3200, 6400.
-- **Disposition (décidée par le porteur : molettes séparées, pas de molettes empilées en v1) :** vitesse et ISO sur le capot côté droit, espacées d'environ 6 mm ; griffe flash au-dessus du viseur ; LED d'état au dos, au centre-gauche (décidé par le porteur) ; appui-pouce en relief (≈ 2,5 mm) juste sous la roue de correction, pour que le pouce au repos ne la tourne pas ; correction d'exposition en **roue horizontale** (axe vertical) dans l'angle supérieur arrière droit, dépassant du dos d'environ 2,5 mm, défilée latéralement par le pouce comme la molette arrière de la plupart des appareils (décidé par le porteur ; valeurs gravées sur la tranche, lisibles par-dessus ; commutateur 12 positions axe vertical sous le capot ; levier à secteur et inverseur 3 positions envisagés puis écartés par le porteur au profit de la roue, pour garder 9 demi-crans) ; levier ON/OFF en collier du déclencheur ; sélecteur couleur/N&B en petit levier à l'arrière ou sur le côté. Placement exact fixé sur la maquette imprimée.
+- **Disposition (décidée par le porteur : molettes séparées, pas de molettes empilées en v1) :** vitesse (Ø 23 × 7 mm, moletage gros) et ISO (Ø 17 × 4 mm, moletage fin, cran plus dur, décalée vers la griffe) sur le capot côté droit, pour les distinguer au toucher, 5 à 8 mm entre commandes ; griffe flash au-dessus du viseur ; LED d'état au dos, au centre-gauche (décidé par le porteur) ; appui-pouce en rampe (16 × 10 mm, 3 mm de relief, centre ~20 mm sous le capot) sous la roue de correction, pour que le pouce au repos ne la tourne pas ; correction d'exposition en **roue horizontale** (axe vertical, Ø 15 mm) **affleurant le capot** dans l'angle supérieur arrière droit, dépassant du dos d'environ 2,5 mm, à ≥ 3 mm du collier, défilée latéralement par le pouce comme la molette arrière de la plupart des appareils (décidé par le porteur ; valeurs gravées **sur le dessus** de la roue, repère fixe sur le capot, lisibles par-dessus ; cran plus marqué à 0 EV, butées à −2 et +2 ; commutateur 12 positions axe vertical sous le capot ; levier à secteur et inverseur 3 positions envisagés puis écartés par le porteur au profit de la roue, pour garder 9 demi-crans) ; collier du déclencheur à 3 positions (OFF · COULEUR · N&B) avec une languette nervurée de 5 mm dont le bout est à ~13–14 mm de l'axe, 30° entre positions, cran plus ferme sur OFF ; attaches de dragonne en barrettes encastrées, avancées (~13 mm de l'avant) ; oculaire avec rebord arrondi de 1,5–2 mm ; USB-C sur la tranche côté poignée, en bas ; trappe SD sous l'appareil. Placement exact fixé sur la maquette imprimée.
 - **Molette de correction d'exposition :** −2, −1,5, −1, −0,5, 0, +0,5, +1, +1,5, +2 (9 crans, commutateur 12 positions avec butée). Agit dès que la vitesse ou les ISO sont sur A ; sans effet en tout manuel.
 - **Sélecteur couleur / N&B :** intégré au collier du déclencheur, qui a 3 positions : OFF · COULEUR · N&B (proposé par Claude, le porteur a laissé la main ; un commutateur à glissière 3 positions ou rotatif 3 positions sous le collier).
 - **Déclencheur :** une seule course (pas de mi-course en v1), microrupteur à clic franc sous un poussoir. Le dessus du poussoir est taraudé au filetage standard des déclencheurs souples, pour y visser un bouton décoratif du commerce.
@@ -265,7 +265,7 @@ Le budget dépasse probablement le plafond de 500 € depuis l'ajout de la molet
 
 **À décider plus tard avec elle**
 - Style visuel du boîtier (maquettes à l'appui).
-- Molette ou levier pour couleur / N&B.
+- Ordre des positions du collier : OFF · COULEUR · N&B, ou OFF · N&B · COULEUR (son mode préféré à un cran).
 
 ## 10. Réponses du porteur et points en suspens
 
@@ -275,3 +275,21 @@ Le budget dépasse probablement le plafond de 500 € depuis l'ajout de la molet
 - **Logiciel RAW :** probablement Lightroom, **à confirmer**. Les DNG sont validés dans Lightroom, avec darktable en contrôle secondaire.
 - **Prise en main :** pas de lunettes, œil droit, droitière. La disposition télémétrique classique convient : viseur en haut à gauche vu de l'arrière, poignée à droite. Le nez se retrouve à côté du boîtier, pas contre l'arrière.
 - **Focale principale :** inconnue, **à confirmer**. Astuce : dans Lightroom, le filtre « Métadonnées > Focale » de la Bibliothèque montre les focales qu'elle utilise le plus avec son boîtier actuel. Cela ne bloque pas l'étape 1, qui se fait avec un seul objectif de test (le 6 mm, le moins cher). Le viseur à récupérer doit cadrer selon cette focale principale. **Il faut donc la connaître avant l'achat du viseur (étape 4).**
+
+## 11. Revue de conception indépendante (2026-12-03)
+
+Un relecteur indépendant (regard de designer d'appareils photo) a revu le concept et la maquette. Suites données :
+
+**Appliqué à la maquette** : roue de correction affleurant le capot (valeurs lisibles par-dessus) et à ≥ 3 mm du collier ; languette du collier agrandie ; molettes vitesse et ISO différenciées et mieux espacées ; appui-pouce remonté et en rampe ; ergot de mise au point sur l'objectif ; attaches de dragonne encastrées et avancées ; rebord d'oculaire ; emplacements USB-C et trappe SD ; 4 mm d'air entre la fenêtre du viseur et la ligne du gainage ; planche à l'échelle mise à jour.
+
+**Exigences notées pour la conception finale** :
+- Molette de vitesse avec **butées mécaniques** : A à une extrémité, B à l'autre, pour qu'un cran de travers ne fasse jamais passer de A à B, et pour régler « à fond » dans le noir. 16ᵉ position : butée ou 1/2000. Beaucoup de commutateurs codés 16 positions tournent sans fin : vérifier, ou cran sur mesure.
+- Objectif : bague d'arrêt serrée sur chaque objectif, pour qu'il s'arrête toujours au même angle (échelle de distances en haut), et **ergot de mise au point** (~6 mm, en bas = hyperfocale).
+- Déclencheur : 1 à 1,5 mm de pré-course sur ressort, puis déclenchement sous ≤ 2 N (pas un microrupteur sec), pour ne pas bouger au 1/8 s.
+- Objectif et viseur : le coin du champ du viseur passe à ~2 mm du fût. Pas de pare-soleil (ou ≤ 5 mm), et ne pas rapprocher l'objectif du viseur. À tester avec un tube de carton sur la maquette.
+- Gravures ≥ 2 mm remplies de blanc ; dans le noir, les butées et les crans comptés font le travail.
+- ISO 3200 et 6400 dépassent le gain analogique du capteur (~ISO 2 200) : ce sont des ISO « poussés », c'est-à-dire un éclaircissement numérique (le DNG est le même, seule la balise d'exposition change). À marquer en couleur sur la molette, ou à supprimer.
+- Cadrage du 8 mm : le viseur LeBox n'a pas de cadre ; un viseur externe 40 mm dans la griffe est la solution simple.
+- Bouchon d'objectif emboîtable fin, attaché par un cordon.
+
+**En attente d'une décision du porteur** : ordre du collier ; LED logée dans un chanfrein de l'arête arrière du capot (même position horizontale, mais visible de dessus) ; style rétro ou cel-shading (le relecteur juge le rétro noir plus cohérent avec l'authenticité et plus discret la nuit) ; épaisseur du boîtier selon la batterie.

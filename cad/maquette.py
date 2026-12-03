@@ -36,8 +36,8 @@ def body():
          .edges(">Z or <Z").fillet(4.0))
     # Shallow groove marking the top-plate / leatherette boundary.
     groove = (cq.Workplane("XY").box(W + 2, D + 2, 0.6, centered=False)
-              .translate((-1, -1, 52.0)))
-    shell = cq.Workplane("XY").box(W - 1.2, D - 1.2, 0.6, centered=False).translate((0.6, 0.6, 52.0))
+              .translate((-1, -1, 50.0)))
+    shell = cq.Workplane("XY").box(W - 1.2, D - 1.2, 0.6, centered=False).translate((0.6, 0.6, 50.0))
     b = b.cut(groove.cut(shell))
     # Grip footprint engraved on the front (photographer's right): the separate grip is
     # stuck here with double-sided tape.
@@ -74,13 +74,19 @@ def lens():
         rib = cq.Workplane("XZ").workplane(offset=14).center(x, z).circle(0.6).extrude(8)
         ring = rib if ring is None else ring.union(rib)
     glass = cq.Workplane("XZ").workplane(offset=29.4).center(LENS_X, LENS_Z).circle(9).extrude(0.6)
-    return mount.union(barrel).union(ring).cut(glass)
+    # Focus tab (Leica style), set by feel: pointing down = hyperfocal.
+    tab = (cq.Workplane("XZ").workplane(offset=16).center(LENS_X, LENS_Z - 15 - 3).rect(5, 7).extrude(4)
+           .edges("|Y").fillet(1.5))
+    return mount.union(barrel).union(ring).union(tab).cut(glass)
 
 
 def viewfinder_windows(b):
     front = cq.Workplane("XZ").center(98, 59).rect(16, 10).extrude(-1.2)          # into the body from the front
     back = cq.Workplane("XZ").workplane(offset=-D).center(98, 59).rect(13, 9).extrude(1.2)
-    return b.cut(front).cut(back)
+    rim = (cq.Workplane("XZ").workplane(offset=-D).center(98, 59).rect(19, 15).extrude(-1.8)
+           .cut(cq.Workplane("XZ").workplane(offset=-D).center(98, 59).rect(13, 9).extrude(-1.8))
+           .edges("|Y").fillet(2.0))
+    return b.cut(front).cut(back).union(rim)
 
 
 def top_controls():
@@ -90,12 +96,14 @@ def top_controls():
     SX, SY = 17, 11
     collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
     # Collar tab: OFF / COLOUR / B&W (3 positions). Points to the front corner, away from the speed dial.
-    tab = cq.Workplane("XY").workplane(offset=H).center(SX + 6, SY - 7).rect(6, 4).extrude(2.2)
+    # Bigger, ribbed tab: tip ~13.5 mm from the axis, findable blind.
+    tab = (cq.Workplane("XY").workplane(offset=H).center(SX + 6.5, SY - 8.5).rect(5, 9).extrude(2.4)
+           .edges("|Z").fillet(1.5))
     button = cq.Workplane("XY").workplane(offset=H + 2.2).center(SX, SY).circle(5).extrude(4).faces(">Z").fillet(1.5)
     parts += [collar.union(tab), button]
     # Speed dial (largest) and ISO dial.
-    parts.append(knurled_disc(21, 7).translate((43, 16, H)))   # speed
-    parts.append(knurled_disc(17, 6).translate((68, 17, H)))   # ISO
+    parts.append(knurled_disc(23, 7, ribs=24, depth=0.8).translate((43, 16, H)))   # speed: big, coarse knurl
+    parts.append(knurled_disc(17, 4, ribs=48, depth=0.4).translate((71, 17, H)))   # ISO: low, fine knurl
     # Hot shoe, right above the viewfinder (as on many rangefinders).
     shoe = cq.Workplane("XY").workplane(offset=H).center(96, 17).rect(18.6, 18).extrude(3)
     shoe = shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(96, 17).rect(12.5, 20).extrude(2))
@@ -106,14 +114,14 @@ def top_controls():
 # Exposure compensation: horizontal thumb dial (axis vertical) at the top-back corner on the
 # photographer's right, like the rear command dial of most cameras. Its rim sticks out of the
 # back by ~2.5 mm; values engraved on the rim are read from above. Thumb swipes sideways.
-WHEEL_X, WHEEL_D, WHEEL_T = 12.0, 16.0, 5.0
-WHEEL_Z0 = 61.5  # underside; top surface of the body is at H = 70
+WHEEL_X, WHEEL_D, WHEEL_T = 10.0, 15.0, 5.0
+WHEEL_Z0 = H - WHEEL_T  # flush with the top plate: values engraved on its top face read from above
 
 
 def thumbwheel(b):
     yc = D + 2.5 - WHEEL_D / 2
     slot = (cq.Workplane("XY").workplane(offset=WHEEL_Z0 - 0.4)
-            .center(WHEEL_X, yc + 2).rect(WHEEL_D + 1, WHEEL_D + 4).extrude(WHEEL_T + 0.8))
+            .center(WHEEL_X, yc + 2).rect(WHEEL_D + 1, WHEEL_D + 4).extrude(WHEEL_T + 1.0))
     wheel = knurled_disc(WHEEL_D, WHEEL_T, ribs=30, depth=0.5).translate((WHEEL_X, yc, WHEEL_Z0))
     return b.cut(slot).union(wheel)
 
@@ -123,17 +131,24 @@ def back_details(b):
     # Colour / B&W is no longer a back switch: it is part of the shutter collar (OFF / COLOUR / B&W).
     # Thumb rest just below the compensation wheel: the thumb parks here, so the wheel is only
     # turned on purpose.
-    rest = (cq.Workplane("XZ").workplane(offset=-D).center(22, 44).rect(14, 8).extrude(-2.5)
-            .edges("|Y").fillet(3.0).faces(">Y").edges().fillet(1.0))
+    rest = (cq.Workplane("XZ").workplane(offset=-D).center(24, 50).rect(16, 10).extrude(-3.0)
+            .edges("|Y").fillet(3.5).faces(">Y").edges().fillet(1.2))
     return b.cut(led).union(rest)
 
 
 def lugs_and_tripod(b):
-    for x, d in ((0, -4), (W, 4)):
-        lug = cq.Workplane("YZ").workplane(offset=x).center(17.5, 60).circle(2.6).extrude(d)
-        b = b.union(lug)
+    # Recessed strap bars (nothing sticks out to snag in a bag), slightly forward
+    # because the lens makes the camera nose-heavy.
+    for x0, x1 in ((-1, 4), (W - 4, W + 1)):
+        pocket = cq.Workplane("XY").box(x1 - x0, 7, 10, centered=False).translate((x0, 13 - 3.5, 55))
+        bar = cq.Workplane("XY").workplane(offset=55).center((x0 + x1) / 2 + (0.5 if x0 < 0 else -0.5), 13).circle(1.1).extrude(10)
+        b = b.cut(pocket).union(bar)
     tripod = cq.Workplane("XY").center(LENS_X, 17.5).circle(3.2).extrude(4)
-    return b.cut(tripod)
+    # Engraved outlines: USB-C on the grip-side end (low, near the battery), SD hatch underneath.
+    usb = cq.Workplane("YZ").workplane(offset=-0.1).center(17.5, 12).rect(10, 4).extrude(0.5)
+    sd = (cq.Workplane("XY").workplane(offset=-0.1).center(92, 17.5).rect(18, 14).extrude(0.5)
+          .cut(cq.Workplane("XY").workplane(offset=-0.1).center(92, 17.5).rect(17, 13).extrude(0.5)))
+    return b.cut(tripod).cut(usb).cut(sd)
 
 
 def build(grip_depth=10.0):
