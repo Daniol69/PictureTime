@@ -33,16 +33,33 @@ def knurled_disc(diameter, height, ribs=36, depth=0.6):
 def body():
     b = (cq.Workplane("XY").box(W, D, H, centered=False)
          .edges("|Z").fillet(7.0)
-         .edges(">Z or <Z").fillet(2.0))
+         .edges(">Z or <Z").fillet(4.0))
     # Shallow groove marking the top-plate / leatherette boundary.
     groove = (cq.Workplane("XY").box(W + 2, D + 2, 0.6, centered=False)
               .translate((-1, -1, 52.0)))
     shell = cq.Workplane("XY").box(W - 1.2, D - 1.2, 0.6, centered=False).translate((0.6, 0.6, 52.0))
     b = b.cut(groove.cut(shell))
-    # Grip bulge on the front-left (photographer's right).
-    grip = (cq.Workplane("XZ").center(13, 31).rect(20, 46).extrude(6)   # extrudes towards -Y
-            .edges("|Y").fillet(6).faces("<Y").edges().fillet(2.5))
-    return b.union(grip)
+    # Grip footprint engraved on the front (photographer's right): the separate grip is
+    # stuck here with double-sided tape.
+    outer = cq.Workplane("XZ").center(GRIP_X, GRIP_Z0 + GRIP_H / 2).rect(GRIP_W + 1.0, GRIP_H + 1.0).extrude(0.4)
+    inner = cq.Workplane("XZ").center(GRIP_X, GRIP_Z0 + GRIP_H / 2).rect(GRIP_W, GRIP_H).extrude(0.4)
+    return b.cut(outer.cut(inner).translate((0, 0.4, 0)))
+
+
+# Separate, swappable grip: a half-ellipse section bulging forward, almost full height,
+# with a shallow groove for the middle finger. Its flat back sits on the front face (Y=0).
+GRIP_X, GRIP_W, GRIP_Z0, GRIP_H = 16.0, 18.0, 6.0, 58.0
+FINGER_Z = 52.0
+
+
+def grip(depth):
+    g = (cq.Workplane("XY").workplane(offset=GRIP_Z0)
+         .center(GRIP_X, 0).ellipseArc(GRIP_W / 2, depth, 180, 360, startAtCurrent=False).close()
+         .extrude(GRIP_H))
+    g = g.faces(">Z or <Z").edges().fillet(min(3.0, depth - 1.0))
+    groove = (cq.Workplane("YZ").workplane(offset=GRIP_X - GRIP_W)
+              .center(-depth - 8.0 + 1.5, FINGER_Z).circle(8.0).extrude(2 * GRIP_W))
+    return g.cut(groove)
 
 
 def lens():
@@ -119,7 +136,7 @@ def lugs_and_tripod(b):
     return b.cut(tripod)
 
 
-def build():
+def build(grip_depth=10.0):
     b = body()
     b = viewfinder_windows(b)
     b = b.union(lens())
@@ -128,14 +145,23 @@ def build():
     b = back_details(b)
     b = thumbwheel(b)
     b = lugs_and_tripod(b)
+    if grip_depth:
+        b = b.union(grip(grip_depth))
     return b
+
+
+def build_parts():
+    """Printable parts: body without grip, and the two grip variants."""
+    return {"maquette-boitier": build(grip_depth=0), "poignee-6mm": grip(6.0), "poignee-10mm": grip(10.0)}
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    model = build()
+    model = build()  # assembled with the 10 mm grip, for views and the 3D page
     cq.exporters.export(model, str(OUT / "maquette.step"))
     cq.exporters.export(model, str(OUT / "maquette.stl"), tolerance=0.05, angularTolerance=0.1)
+    for name, part in build_parts().items():
+        cq.exporters.export(part, str(OUT / f"{name}.stl"), tolerance=0.05, angularTolerance=0.1)
     views = {
         "face": (0, -1, 0), "dessus": (0, 0, 1), "dos": (0, 1, 0),
         "trois-quarts": (-1.0, -1.6, 0.9), "trois-quarts-dos": (1.2, 1.6, 0.9),

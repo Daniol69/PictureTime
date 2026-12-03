@@ -2,7 +2,12 @@
 
 Un boîtier **factice**, en une seule pièce pleine, aux dimensions prévues pour l'appareil. Il sert à ce que ta femme le tienne en main et dise ce qui va ou ne va pas (taille, poignée, place des molettes, du déclencheur, du viseur), **avant** de dessiner le vrai boîtier. Les molettes ne tournent pas, rien ne fonctionne.
 
-- `maquette.stl` : le fichier à faire imprimer.
+- **À faire imprimer (3 pièces) :**
+  - `maquette-boitier.stl` : le boîtier, sans poignée (l'emplacement de la poignée est gravé en façade) ;
+  - `poignee-6mm.stl` : poignée fine (6 mm de relief) ;
+  - `poignee-10mm.stl` : poignée épaisse (10 mm de relief).
+  Les poignées se fixent sur l'emplacement gravé avec de l'adhésif double face (type mousse de montage) : on compare les deux en main, puis on garde la préférée.
+- `maquette.stl` : l'ensemble monté avec la poignée de 10 mm (pour les vues, pas besoin de l'imprimer).
 - `maquette.step` : le même modèle, pour le modifier dans un logiciel de CAO.
 - `planche.png` et `rendu-*.png` : les vues.
 - Source : `cad/maquette.py` (CadQuery). Pour régénérer : `python3 -I cad/maquette.py docs/concepts/maquette`, puis `python3 -I cad/render.py docs/concepts/maquette/maquette.stl docs/concepts/maquette`.
@@ -13,6 +18,8 @@ Un boîtier **factice**, en une seule pièce pleine, aux dimensions prévues pou
 |---|---|
 | Boîtier | 115 × 70 × 35 mm |
 | Avec objectif, déclencheur et attaches | environ 123 × 67 × 77 mm |
+
+Poignée : galbée (section en demi-ellipse), sur presque toute la hauteur, avec un léger creux pour le majeur en haut ; environ 17 mm de place pour les doigts entre la poignée et l'objectif. Arêtes du dessus et du dessous arrondies à 4 mm.
 
 Disposition, vue de derrière (côté photographe) :
 - viseur en haut à gauche ;
@@ -42,7 +49,8 @@ Plein à 100 %, la maquette pèserait environ 390 g en PLA, trop lourd. Demande 
 ## Faire imprimer
 
 - **Le plus simple :** un fablab, ou un service en ligne en FDM PLA (par exemple JLC3DP, rubrique FDM ; ou Craftcloud, qui compare plusieurs imprimeurs). Matière PLA noir ou gris, remplissage 40 %, couches de 0,2 mm. Prix probable : 15 à 30 € port compris (estimation, le devis en ligne donne le vrai prix).
-- **Orientation conseillée :** posée sur le dos, l'objectif vers le haut, pour limiter les supports sous les molettes. L'imprimeur s'en charge en général.
+- **Poignées :** à imprimer posées sur leur dos plat, sans support.
+- **Orientation conseillée pour le boîtier :** posée sur le dos, l'objectif vers le haut, pour limiter les supports sous les molettes. L'imprimeur s'en charge en général.
 - **Délai typique :** une semaine.
 
 ## Ce que j'attends en retour
