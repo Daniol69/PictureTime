@@ -1,0 +1,1 @@
+# Colle ici la clé publique SSH (une ligne qui commence par ssh-ed25519 ...).

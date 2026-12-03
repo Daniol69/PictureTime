@@ -1,0 +1,6 @@
+# Workshop ("atelier") variant: Wi-Fi + SSH, started after the camera is ready.
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_PICTURETIME_PATH)/board/picturetime/rootfs-overlay $(BR2_EXTERNAL_PICTURETIME_PATH)/board/picturetime/rootfs-overlay-atelier"
+BR2_PACKAGE_BRCMFMAC_SDIO_FIRMWARE_RPI=y
+BR2_PACKAGE_BRCMFMAC_SDIO_FIRMWARE_RPI_WIFI=y
+BR2_PACKAGE_WPA_SUPPLICANT=y
+BR2_PACKAGE_DROPBEAR=y

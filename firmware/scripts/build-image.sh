@@ -7,7 +7,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BR_VERSION="$(cat "$ROOT/firmware/scripts/buildroot-version")"
 BR_DIR="$ROOT/build/buildroot-$BR_VERSION"
+VARIANT="${VARIANT:-mesure}"   # mesure (no network) | atelier (Wi-Fi + SSH)
 OUT_DIR="$ROOT/build/output-zero2w"
+[ "$VARIANT" = atelier ] && OUT_DIR="$ROOT/build/output-zero2w-atelier"
 DL_DIR="$ROOT/build/dl"
 EXTERNAL="$ROOT/firmware/buildroot-external"
 DEFCONFIG="${DEFCONFIG:-picturetime_zero2w_defconfig}"
@@ -39,7 +41,14 @@ if [ ! -s "$KTAR" ]; then
 fi
 
 echo "== Configuring ($DEFCONFIG)"
-make -C "$BR_DIR" O="$OUT_DIR" BR2_EXTERNAL="$EXTERNAL" BR2_DL_DIR="$DL_DIR" "$DEFCONFIG" >/dev/null
+if [ "$VARIANT" = atelier ]; then
+  mkdir -p "$OUT_DIR"
+  cat "$EXTERNAL/configs/$DEFCONFIG" "$EXTERNAL/board/picturetime/atelier.fragment" > "$OUT_DIR/atelier_defconfig"
+  make -C "$BR_DIR" O="$OUT_DIR" BR2_EXTERNAL="$EXTERNAL" BR2_DL_DIR="$DL_DIR" \
+    BR2_DEFCONFIG="$OUT_DIR/atelier_defconfig" defconfig >/dev/null
+else
+  make -C "$BR_DIR" O="$OUT_DIR" BR2_EXTERNAL="$EXTERNAL" BR2_DL_DIR="$DL_DIR" "$DEFCONFIG" >/dev/null
+fi
 
 echo "== Building (first build: 1 to 3 hours)"
 # Local-source app and board config files: force Buildroot to pick up their changes.
@@ -49,6 +58,7 @@ fi
 make -C "$BR_DIR" O="$OUT_DIR" BR2_DL_DIR="$DL_DIR"
 
 echo "== Compressing"
-xz -T0 -9 -c "$OUT_DIR/images/sdcard.img" > "$ROOT/output/picturetime-zero2w.img.xz"
-ls -lh "$ROOT/output/picturetime-zero2w.img.xz"
-sha256sum "$ROOT/output/picturetime-zero2w.img.xz"
+NAME="picturetime-zero2w"; [ "$VARIANT" = atelier ] && NAME="picturetime-zero2w-atelier"
+xz -T0 -9 -c "$OUT_DIR/images/sdcard.img" > "$ROOT/output/$NAME.img.xz"
+ls -lh "$ROOT/output/$NAME.img.xz"
+sha256sum "$ROOT/output/$NAME.img.xz"

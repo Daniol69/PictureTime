@@ -1,0 +1,45 @@
+#!/bin/sh
+# Workshop image only: Wi-Fi + SSH, started AFTER the camera is ready so the
+# boot-time measurement is not slowed down. Settings come from two text files
+# on the boot partition (bootfs), edited on the PC:
+#   wifi.txt                 ssid=... / password=...
+#   ssh_authorized_keys.txt  one public key per line
+case "$1" in
+  start) ;;
+  *) exit 0 ;;
+esac
+(
+  i=0; while [ ! -e /run/picturetime.ready ] && [ $i -lt 300 ]; do sleep 0.1; i=$((i+1)); done
+
+  mkdir -p /boot && mount -t vfat -o ro /dev/mmcblk0p1 /boot 2>/dev/null
+  clean() { sed -e 's/\r$//' -e '1s/^\xEF\xBB\xBF//' "$1"; }   # Windows line endings / BOM
+
+  if [ -r /boot/ssh_authorized_keys.txt ]; then
+    mkdir -p /run/rootssh && chmod 700 /run/rootssh
+    clean /boot/ssh_authorized_keys.txt | grep -E '^(ssh-|ecdsa-)' > /run/rootssh/authorized_keys
+    chmod 600 /run/rootssh/authorized_keys
+  fi
+
+  if [ -r /boot/wifi.txt ]; then
+    SSID=$(clean /boot/wifi.txt | sed -n 's/^ssid=//p' | head -1)
+    PASS=$(clean /boot/wifi.txt | sed -n 's/^password=//p' | head -1)
+    if [ -n "$SSID" ]; then
+      modprobe brcmfmac 2>/dev/null
+      j=0; while [ ! -e /sys/class/net/wlan0 ] && [ $j -lt 50 ]; do sleep 0.1; j=$((j+1)); done
+      umask 077
+      { echo "ctrl_interface=/run/wpa_supplicant"; echo "network={"; echo "  ssid=\"$SSID\"";
+        if [ -n "$PASS" ]; then echo "  psk=\"$PASS\""; else echo "  key_mgmt=NONE"; fi; echo "}"; } > /run/wpa.conf
+      wpa_supplicant -B -i wlan0 -c /run/wpa.conf >/dev/null 2>&1
+      udhcpc -i wlan0 -b -q -t 20 -x hostname:picturetime >/dev/null 2>&1
+      ipof() { ifconfig wlan0 2>/dev/null | sed -n 's/.*inet addr:\([0-9.]*\).*/\1/p'; }
+      k=0; while [ -z "$(ipof)" ] && [ $k -lt 300 ]; do sleep 0.1; k=$((k+1)); done
+      IP=$(ipof)
+      echo "atelier: wlan0 ${IP:-pas d'adresse}" > /dev/console
+      mountpoint -q /data && echo "$(date '+%F %T') wlan0 ${IP:-pas d'adresse}" >> /data/reseau.log && sync
+    fi
+  fi
+
+  mkdir -p /var/run/dropbear
+  dropbear -R -s -p 22 2>/dev/null
+) &
+exit 0

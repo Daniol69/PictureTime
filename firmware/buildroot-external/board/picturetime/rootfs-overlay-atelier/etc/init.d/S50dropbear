@@ -1,0 +1,3 @@
+#!/bin/sh
+# Disabled on purpose: SSH is started by S90atelier once the camera is ready.
+exit 0

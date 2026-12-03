@@ -1,0 +1,4 @@
+# Wi-Fi de l'image atelier. Remplace les deux valeurs, enregistre, éjecte la carte.
+# Pas d'espace autour du signe =, pas de guillemets.
+ssid=NOM_DU_WIFI
+password=MOT_DE_PASSE

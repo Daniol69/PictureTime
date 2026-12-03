@@ -139,6 +139,7 @@ int main() {
     led.set(pt::LedState::Ready);
     const double ready = boottime_s();
     append_line(data / "boot.log", pt::boot_line(app_start, ready));
+    { std::ofstream flag("/run/picturetime.ready"); }  // lets the workshop image start Wi-Fi/SSH after us
     std::cerr << pt::boot_line(app_start, ready) << '\n';
 
     int next_index = pt::next_photo_index(list_names(dcim));
