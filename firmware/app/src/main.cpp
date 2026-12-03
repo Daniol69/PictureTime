@@ -35,6 +35,7 @@ const char* kGpioChip = "/dev/gpiochip0";
 constexpr unsigned kShutterLine = 17;
 constexpr unsigned kLedLine = 27;
 constexpr size_t kQueueCapacity = 3;
+const char* kRemoteTrigger = "/run/picturetime.shoot";
 
 std::atomic<bool> g_stop{false};
 void on_signal(int) { g_stop = true; }
@@ -160,6 +161,12 @@ int main() {
       if (queue.pending() == 0) led.set(pt::LedState::Ready);
 
       auto press = button.wait_press(milliseconds(200));
+      if (!press && fs::remove(kRemoteTrigger, ec)) {
+        // Remote shot (workshop image, over SSH): `touch /run/picturetime.shoot`.
+        timespec ts{};
+        clock_gettime(CLOCK_MONOTONIC, &ts);
+        press = static_cast<uint64_t>(ts.tv_sec) * 1'000'000'000ull + static_cast<uint64_t>(ts.tv_nsec);
+      }
       if (!press) continue;
 
       if (!pt::enough_space(free_bytes(data), queue.pending())) {

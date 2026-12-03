@@ -53,6 +53,7 @@ class StatusLed {
   gpiod_chip* chip_ = nullptr;
   gpiod_line_request* req_ = nullptr;
   unsigned line_;
+  int board_led_fd_ = -1;  // the Pi's own green LED (sysfs), mirrors the status LED
   std::mutex mu_;
   LedLogic logic_;
   std::atomic<bool> stop_{false};

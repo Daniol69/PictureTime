@@ -2,6 +2,9 @@
 
 #include <gpiod.h>
 
+#include <fcntl.h>
+#include <unistd.h>
+
 #include <cerrno>
 #include <stdexcept>
 #include <string>
@@ -77,6 +80,17 @@ std::optional<uint64_t> ShutterButton::wait_press(std::chrono::milliseconds time
 
 StatusLed::StatusLed(const char* chip, unsigned line) : chip_(open_chip(chip)), line_(line) {
   req_ = request_line(chip_, line, true);
+  // Also drive the board's own green LED, so a status light works with nothing soldered.
+  for (const char* name : {"ACT", "led0"}) {
+    const std::string dir = std::string("/sys/class/leds/") + name;
+    const int trig = ::open((dir + "/trigger").c_str(), O_WRONLY);
+    if (trig < 0) continue;
+    ssize_t ignored = ::write(trig, "none", 4);
+    (void)ignored;
+    ::close(trig);
+    board_led_fd_ = ::open((dir + "/brightness").c_str(), O_WRONLY);
+    if (board_led_fd_ >= 0) break;
+  }
   blinker_ = std::thread([this] { run(); });
 }
 
@@ -84,6 +98,7 @@ StatusLed::~StatusLed() {
   stop_ = true;
   blinker_.join();
   write(false);
+  if (board_led_fd_ >= 0) ::close(board_led_fd_);
   gpiod_line_request_release(req_);
   gpiod_chip_close(chip_);
 }
@@ -95,6 +110,11 @@ void StatusLed::set(LedState state) {
 
 void StatusLed::write(bool on) {
   gpiod_line_request_set_value(req_, line_, on ? GPIOD_LINE_VALUE_ACTIVE : GPIOD_LINE_VALUE_INACTIVE);
+  if (board_led_fd_ >= 0) {
+    ::lseek(board_led_fd_, 0, SEEK_SET);
+    ssize_t ignored = ::write(board_led_fd_, on ? "1" : "0", 1);
+    (void)ignored;
+  }
 }
 
 void StatusLed::run() {
