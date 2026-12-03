@@ -1,0 +1,44 @@
+#include <gtest/gtest.h>
+#include "settings.h"
+
+TEST(Settings, EmptyTextGivesDefaults) {
+  auto r = pt::parse_settings("");
+  EXPECT_FALSE(r.settings.shutter_us);
+  EXPECT_FALSE(r.settings.iso);
+  EXPECT_EQ(r.settings.mode, pt::ColorMode::Color);
+  EXPECT_TRUE(r.settings.bw_push);
+  EXPECT_TRUE(r.warnings.empty());
+}
+
+TEST(Settings, ParsesAllKeys) {
+  auto r = pt::parse_settings("# c\nshutter = 1/125\niso=1600\nmode=bw\nbw_push=off\n");
+  ASSERT_TRUE(r.settings.shutter_us);
+  EXPECT_EQ(*r.settings.shutter_us, 8000);
+  ASSERT_TRUE(r.settings.iso);
+  EXPECT_EQ(*r.settings.iso, 1600);
+  EXPECT_EQ(r.settings.mode, pt::ColorMode::BW);
+  EXPECT_FALSE(r.settings.bw_push);
+  EXPECT_TRUE(r.warnings.empty());
+}
+
+TEST(Settings, AutoValuesAreNullopt) {
+  auto r = pt::parse_settings("shutter=auto\niso=AUTO\nmode=color\nbw_push=on\n");
+  EXPECT_FALSE(r.settings.shutter_us);
+  EXPECT_FALSE(r.settings.iso);
+  EXPECT_EQ(r.settings.mode, pt::ColorMode::Color);
+  EXPECT_TRUE(r.settings.bw_push);
+  EXPECT_TRUE(r.warnings.empty());
+}
+
+TEST(Settings, InvalidValueWarnsAndKeepsDefault) {
+  auto r = pt::parse_settings("iso=250\nfoo=bar\n");
+  EXPECT_FALSE(r.settings.iso);
+  EXPECT_EQ(r.warnings.size(), 2u);
+}
+
+TEST(Settings, WindowsLineEndingsAndMissingEquals) {
+  auto r = pt::parse_settings("iso=400\r\njunkline\r\n");
+  ASSERT_TRUE(r.settings.iso);
+  EXPECT_EQ(*r.settings.iso, 400);
+  EXPECT_EQ(r.warnings.size(), 1u);
+}

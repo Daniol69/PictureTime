@@ -1,0 +1,28 @@
+#pragma once
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace pt {
+
+enum class ColorMode { Color, BW };
+
+// nullopt means "auto" for shutter_us and iso.
+struct Settings {
+  std::optional<int> shutter_us;
+  std::optional<int> iso;
+  ColorMode mode = ColorMode::Color;
+  bool bw_push = true;
+};
+
+struct ParseResult {
+  Settings settings;
+  std::vector<std::string> warnings;
+};
+
+// Parses "key = value" lines; '#' starts a comment. Unknown keys and invalid
+// values produce a warning and keep the default.
+ParseResult parse_settings(std::string_view text);
+
+}  // namespace pt
