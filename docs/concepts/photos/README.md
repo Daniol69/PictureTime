@@ -1,0 +1,17 @@
+# Photos concept (images générées)
+
+Ce ne sont **pas** de vraies photos : ce sont des images générées par IA (Leonardo, modèle automatique), à partir du rendu 3D `docs/concepts/produit/produit-trois-quarts.png` donné comme référence, plus une description du produit. Elles servent à se projeter, pas de plan.
+
+| Fichier | Scène |
+|---|---|
+| `studio.jpg` | Photo produit en studio, sur ardoise |
+| `terrasse-nuit.jpg` | Sur une table de café, rue mouillée la nuit |
+| `rue-nb.jpg` | En main, la nuit, noir et blanc contrasté |
+| `dessus-table.jpg` | Vue de dessus avec dragonne, carte SD et câble USB-C |
+
+Écarts avec le vrai modèle, à garder en tête :
+
+- les graduations gravées des molettes sont du faux texte ;
+- la poignée change de forme d'une image à l'autre (bloc plat, plus ou moins large) ;
+- la finition est celle d'un produit industriel : une première version faite main (corps imprimé, gainage collé, capot en tôle) aura des arêtes moins parfaites ;
+- sur `terrasse-nuit.jpg`, l'enseigne lumineuse porte un faux mot.
