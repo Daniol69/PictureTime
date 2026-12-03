@@ -1,7 +1,7 @@
 # PictureTime — appareil photo numérique « esprit argentique » — conception
 
 Date : 2026-12-03
-Statut : en attente de validation
+Statut : validé le 2026-12-03 (à confirmer plus tard : logiciel RAW, focale principale)
 
 ## 1. Intention
 
