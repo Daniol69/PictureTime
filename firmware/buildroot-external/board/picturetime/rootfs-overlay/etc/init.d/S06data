@@ -2,6 +2,7 @@
 # Mount the PHOTOS partition on /data.
 case "$1" in
   start)
+    modprobe exfat 2>/dev/null
     mount -t exfat -o noatime /dev/mmcblk0p3 /data || { echo "data: mount failed"; exit 1; }
     mkdir -p /data/DCIM
     ;;
