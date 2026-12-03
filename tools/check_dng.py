@@ -26,6 +26,8 @@ def main():
     ap.add_argument("--baseline-exposure", type=float)
     ap.add_argument("--exposure-time", type=float, help="seconds")
     ap.add_argument("--iso", type=int)
+    ap.add_argument("--bits", type=int, help="BitsPerSample of the raw image")
+    ap.add_argument("--max-bytes", type=int, help="upper bound for the file size")
     ap.add_argument("--pixel", action="append", default=[], help="x,y,value")
     a = ap.parse_args()
 
@@ -63,6 +65,16 @@ def main():
         v = exif(a.path, "ISO")
         if v != str(a.iso):
             errors.append(f"ISO {v!r} != {a.iso}")
+
+    if a.bits is not None:
+        v = exif(a.path, "BitsPerSample")
+        if v != str(a.bits):
+            errors.append(f"BitsPerSample {v!r} != {a.bits}")
+    if a.max_bytes is not None:
+        import os
+        size = os.path.getsize(a.path)
+        if size > a.max_bytes:
+            errors.append(f"file size {size} > {a.max_bytes}")
 
     for e in errors:
         print("MISMATCH:", e)

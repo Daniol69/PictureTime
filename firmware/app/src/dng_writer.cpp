@@ -58,6 +58,19 @@ void unpack_line(const RawImage& img, uint32_t y, std::vector<uint16_t>& out) {
   }
 }
 
+// TIFF/DNG packing for 12-bit samples: big-endian bit order, two pixels in three bytes,
+// each row starting on a byte boundary.
+void pack12(const std::vector<uint16_t>& px, uint32_t width, std::vector<uint8_t>& out) {
+  size_t o = 0;
+  for (uint32_t x = 0; x < width; x += 2) {
+    const uint16_t a = px[x] & 0x0FFF;
+    const uint16_t b = (x + 1 < width) ? (px[x + 1] & 0x0FFF) : 0;
+    out[o++] = static_cast<uint8_t>(a >> 4);
+    out[o++] = static_cast<uint8_t>(((a & 0x0F) << 4) | (b >> 8));
+    if (x + 1 < width) out[o++] = static_cast<uint8_t>(b & 0xFF);
+  }
+}
+
 void fsync_path(const std::string& path, int flags) {
   const int fd = ::open(path.c_str(), flags);
   if (fd < 0) throw std::runtime_error("open for fsync failed: " + path + ": " + std::strerror(errno));
@@ -116,7 +129,7 @@ void write_tiff(const std::string& path, const RawImage& img, const DngMetadata&
   TIFFSetField(tif, TIFFTAG_SUBFILETYPE, 0);
   TIFFSetField(tif, TIFFTAG_IMAGEWIDTH, img.width);
   TIFFSetField(tif, TIFFTAG_IMAGELENGTH, img.height);
-  TIFFSetField(tif, TIFFTAG_BITSPERSAMPLE, 16);
+  TIFFSetField(tif, TIFFTAG_BITSPERSAMPLE, 12);  // packed: 25 % smaller than 16-bit, lossless
   TIFFSetField(tif, TIFFTAG_COMPRESSION, COMPRESSION_NONE);
   TIFFSetField(tif, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_CFA);
   TIFFSetField(tif, TIFFTAG_SAMPLESPERPIXEL, 1);
@@ -140,9 +153,11 @@ void write_tiff(const std::string& path, const RawImage& img, const DngMetadata&
   TIFFSetField(tif, TIFFTAG_EXIFIFD, static_cast<uint64_t>(0));
 
   std::vector<uint16_t> row(img.width + 1);
+  std::vector<uint8_t> packed((static_cast<size_t>(img.width) * 12 + 7) / 8);
   for (uint32_t y = 0; y < img.height; ++y) {
     unpack_line(img, y, row);
-    if (TIFFWriteScanline(tif, row.data(), y, 0) < 0) throw std::runtime_error("write failed: " + path);
+    pack12(row, img.width, packed);
+    if (TIFFWriteScanline(tif, packed.data(), y, 0) < 0) throw std::runtime_error("write failed: " + path);
   }
   if (!TIFFWriteDirectory(tif)) throw std::runtime_error("directory write failed: " + path);
 

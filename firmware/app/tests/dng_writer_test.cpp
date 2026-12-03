@@ -67,7 +67,8 @@ TEST(DngWriter, WritesReadableFileAtomically) {
   EXPECT_FALSE(fs::exists(out.string() + ".tmp"));
   EXPECT_EQ(check(out.string() +
                   " --width 64 --height 48 --cfa RGGB --black 256 --baseline-exposure 1.0"
-                  " --exposure-time 0.008 --iso 800 --pixel 0,0,256 --pixel 10,3,759"),
+                  " --exposure-time 0.008 --iso 800 --pixel 0,0,256 --pixel 10,3,759"
+                  " --bits 12 --max-bytes 9000"),  // 64*48*1.5 = 4608 bytes of pixels + tags
             0);
 }
 
@@ -93,7 +94,7 @@ TEST(DngWriter, UnpacksCsi2Packed12Bit) {
   pt::write_dng(out.string(), img, base_md());
   EXPECT_EQ(check(out.string() +
                   " --width 32 --height 24 --cfa BGGR --pixel 0,0,0 --pixel 3,0,291"
-                  " --pixel 1,1,128 --pixel 2,1,225 --pixel 5,2,4095 --pixel 31,23,3720"),
+                  " --pixel 1,1,128 --pixel 2,1,225 --pixel 5,2,4095 --pixel 31,23,3720 --bits 12"),
             0);
 }
 
