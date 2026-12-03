@@ -85,7 +85,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
  Levier ON/OFF ─┐   Molettes vitesse, ISO, correction   Sélecteur couleur/N&B   Déclencheur
                 ▼            ▼                        ▼                  ▼
           ┌───────────────────────── Microcontrôleur (toujours alimenté, veille µA) ─┐
-          │ lit les commandes, garde l'heure, pilote l'alim du Pi, mesure batterie   │
+          │ lit les commandes, pilote l'alim du Pi, mesure la batterie              │
           └───────────────┬───────────────────────────────┬──────────────────────────┘
                           │ liaison série (UART) + GPIO   │ commande d'alimentation
                           ▼                               ▼
@@ -115,9 +115,15 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 - Microcontrôleur toujours alimenté en veille basse consommation (par exemple un RP2040 en petit format, un ATtiny ou un STM32 ; au choix du constructeur). Il a quatre rôles :
   1. **Alimentation.** Levier sur ON : il alimente le Pi. Levier sur OFF : il prévient le Pi, attend qu'il confirme la fin des écritures (délai maximal d'environ 10 s), puis coupe le courant.
   2. **Commandes.** Il lit les molettes (commutateurs rotatifs câblés en échelle de résistances sur ses entrées analogiques), le sélecteur et le déclencheur, avec anti-rebond, puis transmet l'état au Pi par liaison série.
-  3. **Heure.** Il garde l'heure (le Pi n'a pas d'horloge sauvegardée) et la donne au Pi au démarrage pour dater les photos.
+  3. *(L'heure n'est plus gardée par le microcontrôleur : voir « Horloge » ci-dessous.)*
   4. **Batterie.** Il mesure la tension et signale une batterie faible.
 - Le déclencheur peut aussi être câblé directement sur une broche du Pi si cela réduit la latence. Le constructeur tranche après mesure.
+
+**Horloge (décidé par le porteur)**
+- Module horloge temps réel DS3231 avec pile bouton CR1220, sur le bus I2C du Pi (GPIO2/GPIO3, overlay `i2c-rtc,ds3231`). Il garde l'heure même batterie principale vide, pendant des années ; dérive de l'ordre d'une minute par an. Au démarrage, l'horloge système est réglée depuis le module.
+- Fuseau horaire : réglable dans le fichier de configuration (par défaut `Europe/Paris`), heure d'été gérée automatiquement. Le module stocke l'heure UTC.
+- **Réglage de l'heure par fichier :** quand l'appareil est branché à un ordinateur (mode clé USB), on crée un fichier nommé `HEURE` (vide, n'importe quelle extension tolérée) à la racine de PHOTOS. Au démarrage suivant, l'appareil lit la date de modification de ce fichier (écrite par l'ordinateur), la convertit en UTC, règle le module horloge et l'horloge système, puis supprime le fichier. Précision : quelques secondes. À faire à la mise en service et après un changement de pile.
+- Le constructeur vérifie la façon dont macOS et Windows écrivent l'heure des fichiers exFAT (champ de décalage UTC) pour que la conversion soit juste sur les deux.
 
 **Autonomie et usage (choix de Claude, à valider)**
 - Usage visé : elle allume l'appareil pour une scène ou une balade, pas en permanence. Il peut rester allumé pendant une sortie de nuit de 2 à 3 h.
@@ -175,7 +181,7 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
   - Pose B : l'exposition commence à l'appui et se termine au relâchement (capture en mode pose longue du capteur, pas depuis le flux continu).
   - L'ouverture est mécanique sur l'objectif ; l'appareil ne la connaît pas.
   - Mesure par défaut : pondérée centrale avec protection des hautes lumières (scènes de nuit avec sources lumineuses). Le choix fin revient au constructeur.
-- Données EXIF : date et heure (fournies par le microcontrôleur), vitesse, ISO. La focale et l'ouverture sont inconnues et laissées vides.
+- Données EXIF : date et heure (horloge système, réglée au démarrage depuis le module horloge), vitesse, ISO. La focale et l'ouverture sont inconnues et laissées vides.
 - **Extinction :** sur demande du microcontrôleur, on termine l'écriture en cours, on synchronise, on confirme, puis on s'arrête.
 - **Cadence :** au moins une photo par seconde en rafale manuelle. Une file d'écriture en mémoire évite de bloquer le déclencheur pendant l'écriture du DNG (~24 Mo).
 
@@ -209,16 +215,17 @@ Le fait de le fabriquer fait partie de la valeur du projet. Un appareil du comme
 | 4 commutateurs rotatifs (dont un 16 positions) + molettes métal | ~100–120 € |
 | Viseur récupéré | 20–30 € |
 | Déclencheur, levier, LED, microSD, visserie, fils, inserts | ~30 € |
+| Module horloge DS3231 + pile CR1220 | ~5 € |
 | Impressions d'essai (2 à 4) | 40–80 € |
 | Impression finale MJF + simili-cuir | 50–70 € |
-| **Total estimé** | **~445–575 €** |
+| **Total estimé** | **~450–580 €** |
 
 Le budget dépasse probablement le plafond de 500 € depuis l'ajout de la molette de correction et du commutateur 16 positions (estimation). Marges de manœuvre : un seul objectif au départ, le fablab pour les essais, des molettes plus simples, ou des molettes métal achetées sans gravure (valeurs gravées sur le capot imprimé).
 
 ## 8. Ordre de réalisation (risques d'abord)
 
 1. **Prouver le démarrage rapide et la capture.** Acheter seulement le Pi, la caméra HQ et un objectif. Construire l'image minimale, mesurer le démarrage et la latence de déclenchement, produire un DNG correct. Si on n'atteint pas 5 s, revoir l'approche avant d'acheter le reste.
-2. Microcontrôleur et alimentation : extinction propre, lecture des molettes, heure.
+2. Microcontrôleur et alimentation : extinction propre, lecture des molettes ; module horloge et réglage de l'heure par fichier.
 3. Rendu JPEG couleur et N&B ; étalonnage des objectifs et bagues-échelles.
 4. Achat du viseur, puis maquette de boîtier en impression d'essai (vérifier que tout rentre et que la prise en main convient).
 5. Maquettes visuelles du style avec elle, puis version finale du boîtier, gainage et molettes.
