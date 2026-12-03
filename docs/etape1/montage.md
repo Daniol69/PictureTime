@@ -58,7 +58,7 @@ Le câblage :
    - RX de l'adaptateur → broche **8** (TX du Pi)
    - TX de l'adaptateur → broche **10** (RX du Pi)
    - Les fils sont **croisés** : ce que l'un émet (TX), l'autre le reçoit (RX).
-3. Le plus pratique : souder une petite barrette de 3 broches sur 6, 8 et 10, puis brancher les fils dupont dessus.
+3. **D'abord**, souder un morceau de barrette mâle de 3 broches dans les trous 6, 8 et 10 (alignés sur la rangée du bord de la carte) : le Pi sans connecteurs n'a que des trous, et les fils dupont femelle-femelle ont besoin de broches mâles des deux côtés. L'adaptateur a en général déjà ses broches mâles.
 
 ## 5. Préparer le PC (Windows)
 

@@ -40,7 +40,7 @@ Les prix sont indicatifs (décembre 2026). Kubii, Gotron, Letmeknow et GoTronic 
 | **LED 3 mm** (verte ou blanche) | 2 | Le voyant « prêt ». | ~0,50 € | GoTronic |
 | **Résistance 330 Ω** ¼ W | 2 | Limite le courant de la LED. | ~0,20 € | GoTronic |
 | Fil souple fin (AWG 26 à 30), gaine thermorétractable | — | Pour souder le bouton et la LED. Tu as sûrement déjà de quoi faire avec ton matériel de guitare. | ~5 € | — |
-| Barrette mâle sécable 2,54 mm (3 broches suffisent) | 1 | Optionnel : à souder sur les broches série (8, 10, 6) pour brancher et débrancher l'adaptateur facilement. | ~1 € | GoTronic |
+| **Barrette mâle sécable 2,54 mm** (un morceau de 3 broches suffit) | 1 | **Nécessaire** : à souder sur les trous 6, 8 et 10 du Pi (sans connecteurs, il n'a que des trous) pour y enficher les fils dupont femelle-femelle de l'adaptateur série. | ~1 € | GoTronic, Amazon |
 
 ## Total
 
