@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PictureTime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE occasion, hushed: a gift presented like the leaflet in a fine camera's box
+   IDEA the black printed card that comes in the box of a rangefinder, specs set like an engraving
+   PICTURE the camera drawn front-on, black anodised with its thin polished edges, then its top plate with numbered controls
+   COLOUR anodised black ground in both themes, warm white ink, polished silver lines, one red (the soft release)
+   TYPE Jost (engraved-camera geometric) + Inter
+   LAYOUT laptop: name top-left, drawing full width under it, key figures row; phone: same order, stacked */
+:root{color-scheme:dark;--bg:#0d0d0e;--panel:#161618;--ink:#ecebe7;--soft:#a9a8a3;--line:#2a2a2d;--silver:#d6d8db;--red:#d23a2e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,76px);font-weight:500}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px;text-wrap:balance}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink);margin-top:14px;max-width:46ch}
+.hero{display:grid;gap:clamp(16px,3vw,32px)}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tag{color:var(--soft);font-size:15px;max-width:34ch}
+.cam{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:16px 18px}
+.figs b{display:block;font-family:Jost,sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.1;white-space:nowrap}
+.figs span{color:var(--soft);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px;margin-top:8px}
+.steps div{border-top:1px solid var(--silver);padding-top:14px}
+.steps p{color:var(--soft);font-size:15px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ctrl ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.ctrl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
+.n{width:26px;height:26px;border-radius:50%;border:1px solid var(--silver);display:grid;place-items:center;font:500 13px Jost,sans-serif}
+.ctrl li p{color:var(--soft);font-size:15px;margin:2px 0 0}
+.panel{background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--soft);width:32%}
+td small{color:var(--soft)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(22em,1fr));gap:0 clamp(24px,4vw,56px)}
+.specs h3{margin-top:22px}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:16px}
+.limits div{background:var(--panel);padding:18px;border-left:2px solid var(--red)}
+.limits p{color:var(--soft);font-size:15px;margin:0}
+.note{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:28px;max-width:none}
+.red{color:var(--red)}
+@media(max-width:760px){.ctrl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){th{width:42%}th,td{padding:9px 8px 9px 0}}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap hero">
+  <div class="hero-top">
+   <div>
+    <h1>PictureTime</h1>
+    <p class="lede">Un appareil photo numérique sans écran, qui se règle comme un argentique.</p>
+   </div>
+   <p class="tag">Fait à la main, pour une seule personne. Pour la rue, le jour comme la nuit, en couleur ou en noir et blanc.</p>
+  </div>
+
+  <svg class="cam" viewBox="0 0 160 96" role="img" aria-label="L'appareil vu de face : boîtier noir, fine arête polie autour du capot, objectif au centre cerclé d'une bague polie, fenêtre du viseur en haut à droite, poignée gainée à gauche, molettes et déclencheur rouge sur le dessus.">
+   <defs>
+    <pattern id="peb" width="1.6" height="1.6" patternUnits="userSpaceOnUse">
+     <rect width="1.6" height="1.6" fill="#141415"/><circle cx=".5" cy=".5" r=".38" fill="#1b1b1d"/><circle cx="1.25" cy="1.2" r=".3" fill="#19191b"/>
+    </pattern>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242427"/><stop offset="1" stop-color="#161618"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".08" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0b0c"/><stop offset=".45" stop-color="#232326"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <linearGradient id="knurl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9094"/><stop offset=".35" stop-color="#e4e6e8"/><stop offset=".7" stop-color="#a7aaae"/><stop offset="1" stop-color="#6f7276"/></linearGradient>
+    <radialGradient id="glass" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#3a4a66"/><stop offset=".45" stop-color="#141c2b"/><stop offset="1" stop-color="#05070b"/></radialGradient>
+    <radialGradient id="barrel" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#202023"/><stop offset="1" stop-color="#09090a"/></radialGradient>
+   </defs>
+   <!-- ground shadow -->
+   <ellipse cx="80" cy="90.5" rx="62" ry="2.2" fill="#000" opacity=".6"/>
+   <!-- top controls (behind the plate edge) -->
+   <g>
+    <rect x="30.5" y="17.8" width="18" height="2.4" rx=".6" fill="#111"/>
+    <rect x="44" y="18.2" width="7" height="2" rx=".8" fill="#1a1a1c"/>
+    <rect x="34.5" y="13.9" width="10" height="4" rx="1.2" fill="url(#knurl)"/>
+    <rect x="35.5" y="12.2" width="8" height="1.9" rx=".9" fill="var(--red)"/>
+    <rect x="57" y="19" width="16" height="1.2" fill="#0f0f10"/>
+    <rect x="53.5" y="13" width="23" height="6" rx=".6" fill="url(#knurl)"/>
+    <g stroke="#55585c" stroke-width=".25">
+     <path d="M55 13.4v5.2M57 13.4v5.2M59 13.4v5.2M61 13.4v5.2M63 13.4v5.2M65 13.4v5.2M67 13.4v5.2M69 13.4v5.2M71 13.4v5.2M73 13.4v5.2M75 13.4v5.2"/>
+    </g>
+    <rect x="87.5" y="19" width="11" height="1.2" fill="#0f0f10"/>
+    <rect x="84.5" y="15.4" width="17" height="3.6" rx=".5" fill="url(#knurl)"/>
+    <g stroke="#6a6d71" stroke-width=".18">
+     <path d="M85.6 15.8v2.8M86.8 15.8v2.8M88 15.8v2.8M89.2 15.8v2.8M90.4 15.8v2.8M91.6 15.8v2.8M92.8 15.8v2.8M94 15.8v2.8M95.2 15.8v2.8M96.4 15.8v2.8M97.6 15.8v2.8M98.8 15.8v2.8M100 15.8v2.8"/>
+    </g>
+    <path d="M109.2 20v-3h18.6v3h-2.2v-1.6h-14.2V20z" fill="#5c5f63"/>
+   </g>
+   <!-- body -->
+   <g transform="translate(22.5 0)">
+    <rect x="0" y="20" width="115" height="66" rx="2.6" fill="url(#peb)"/>
+    <path d="M2.6 20h109.8a2.6 2.6 0 0 1 2.6 2.6V35.5H0V22.6A2.6 2.6 0 0 1 2.6 20z" fill="url(#plate)"/>
+    <rect x="0" y="83" width="115" height="3" rx="1.2" fill="#1d1d20"/>
+    <rect x="0" y="20" width="115" height="66" rx="2.6" fill="url(#side)"/>
+    <!-- polished chamfer and seams -->
+    <path d="M1.2 21.2Q1.6 20.2 3 20.2H112Q113.4 20.2 113.8 21.2" fill="none" stroke="var(--silver)" stroke-width=".55" stroke-linecap="round"/>
+    <path d="M.4 35.6H114.6" stroke="#050505" stroke-width=".5"/>
+    <path d="M.6 83H114.4" stroke="#3a3b3e" stroke-width=".3"/>
+    <!-- grip -->
+    <rect x="7" y="36.5" width="18" height="46" rx="7.5" fill="url(#grip)"/>
+    <rect x="7" y="36.5" width="18" height="46" rx="7.5" fill="url(#peb)" opacity=".55"/>
+    <!-- viewfinder window with bright frame -->
+    <rect x="87.5" y="22.75" width="17" height="11.5" rx=".8" fill="none" stroke="var(--silver)" stroke-width=".6"/>
+    <rect x="88.5" y="23.75" width="15" height="9.5" rx=".5" fill="url(#glass)"/>
+    <path d="M89.5 25.2l4.5-0.9v1.2l-4.5.9z" fill="#fff" opacity=".18"/>
+    <!-- lens -->
+    <circle cx="60" cy="55.5" r="18.4" fill="#0a0a0b"/>
+    <circle cx="60" cy="55.5" r="17.8" fill="none" stroke="var(--silver)" stroke-width="1.1"/>
+    <circle cx="60" cy="55.5" r="15.2" fill="url(#barrel)"/>
+    <circle cx="60" cy="55.5" r="14.2" fill="none" stroke="#2c2c30" stroke-width="1.6" stroke-dasharray=".55 .55"/>
+    <circle cx="60" cy="55.5" r="12.4" fill="#0c0c0d" stroke="#232326" stroke-width=".4"/>
+    <circle cx="60" cy="55.5" r="9" fill="url(#glass)"/>
+    <circle cx="60" cy="55.5" r="5.2" fill="none" stroke="#5d7aa8" stroke-width=".25" opacity=".5"/>
+    <ellipse cx="56.6" cy="52.2" rx="2.2" ry="1.3" fill="#fff" opacity=".22" transform="rotate(-30 56.6 52.2)"/>
+    <rect x="57.5" y="70" width="5" height="6.5" rx="1.5" fill="#141416" stroke="#2a2a2e" stroke-width=".3"/>
+    <!-- status LED is on the back; strap bars at the ends -->
+    <rect x="-1.2" y="25" width="1.6" height="6" rx=".6" fill="#3b3c40"/>
+    <rect x="114.6" y="25" width="1.6" height="6" rx=".6" fill="#3b3c40"/>
+   </g>
+  </svg>
+
+  <div class="figs">
+   <div><b>12,3 Mpx</b><span>RAW (DNG) à chaque photo</span></div>
+   <div><b>Aucun écran</b><span>un viseur optique, c'est tout</span></div>
+   <div><b>≈ 340 g</b><span>115 × 66 × 35 mm</span></div>
+   <div><b>≈ 3 s</b><span>pour s'allumer (objectif)</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>On le prend, on vise, on déclenche</h2>
+  <div class="steps">
+   <div><h3>Allumer</h3><p>Le collier autour du déclencheur a trois positions : OFF, COULEUR, N&amp;B. On choisit la couleur ou le noir et blanc en l'allumant.</p></div>
+   <div><h3>Viser</h3><p>On cadre dans le viseur. On fait la mise au point « à l'estime » avec l'ergot sous l'objectif, comme sur un télémètre.</p></div>
+   <div><h3>Régler, ou pas</h3><p>Vitesse et ISO sur A : l'appareil s'occupe de tout. Sinon, chaque réglage a sa molette, lisible d'un coup d'œil.</p></div>
+   <div><h3>Découvrir plus tard</h3><p>Aucune photo à regarder sur place. On les découvre en branchant l'appareil à un ordinateur, comme une clé USB.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Toutes les commandes sont sur le dessus</h2>
+  <div class="ctrl">
+   <svg class="cam" viewBox="0 0 150 82" role="img" aria-label="Le dessus de l'appareil, avant en bas, avec les commandes numérotées de 1 à 5.">
+    <rect x="62.5" y="43" width="30" height="31" rx="2" fill="#141416" stroke="#2c2c30" stroke-width=".4"/>
+    <g transform="translate(17.5 9)">
+     <rect x="0" y="0" width="115" height="35" rx="9" fill="#1b1b1e" stroke="var(--silver)" stroke-width=".55"/>
+     <!-- 5 compensation wheel at the back corner (back = top here) -->
+     <circle cx="10" cy="5" r="7.5" fill="url(#knurl)"/>
+     <circle cx="10" cy="5" r="5.8" fill="#9ea1a5"/>
+     <!-- 1 shutter + collar (front = bottom) -->
+     <circle cx="17" cy="24" r="9" fill="#0f0f10" stroke="#2c2c30" stroke-width=".4"/>
+     <rect x="20.5" y="27" width="5" height="9" rx="1.5" fill="#0f0f10" transform="rotate(-35 23 31.5)"/>
+     <circle cx="17" cy="24" r="5" fill="url(#knurl)"/>
+     <circle cx="17" cy="24" r="4" fill="var(--red)"/>
+     <!-- 2 speed -->
+     <circle cx="43" cy="19" r="11.5" fill="url(#knurl)"/>
+     <circle cx="43" cy="19" r="9.2" fill="#b9bcbf"/>
+     <!-- 3 ISO -->
+     <circle cx="71" cy="18" r="8.5" fill="url(#knurl)"/>
+     <circle cx="71" cy="18" r="6.8" fill="#b9bcbf"/>
+     <!-- 4 hot shoe -->
+     <rect x="86.7" y="9" width="18.6" height="18" rx=".6" fill="#55585c"/>
+     <rect x="89.75" y="9" width="12.5" height="18" fill="#3a3c3f"/>
+     <!-- numbers -->
+     <g font-family="Jost,sans-serif" font-size="5" font-weight="500" text-anchor="middle" fill="#0d0d0e">
+      <text x="43" y="20.8">2</text><text x="71" y="19.8">3</text>
+     </g>
+    </g>
+    <g font-family="Jost,sans-serif" font-size="4.4" font-weight="500" text-anchor="middle" fill="var(--ink)">
+     <circle cx="34.5" cy="70" r="3.6" fill="none" stroke="var(--silver)" stroke-width=".4"/><text x="34.5" y="71.6">1</text>
+     <path d="M34.5 66.4V45" stroke="var(--silver)" stroke-width=".3"/>
+     <circle cx="113" cy="70" r="3.6" fill="none" stroke="var(--silver)" stroke-width=".4"/><text x="113" y="71.6">4</text>
+     <path d="M113 66.4V36" stroke="var(--silver)" stroke-width=".3"/>
+     <circle cx="9" cy="14" r="3.6" fill="none" stroke="var(--silver)" stroke-width=".4"/><text x="9" y="15.6">5</text>
+     <path d="M12.6 14H20" stroke="var(--silver)" stroke-width=".3"/>
+     <text x="77.5" y="80.5" font-size="3.6" fill="var(--soft)" font-weight="400">objectif (avant)</text>
+    </g>
+   </svg>
+   <ol>
+    <li><span class="n">1</span><div><b>Déclencheur et collier</b><p>Collier OFF · COULEUR · N&amp;B. Le bouton rouge est un bouton souple vissé, interchangeable.</p></div></li>
+    <li><span class="n">2</span><div><b>Molette des vitesses</b><p>A (automatique), B (pose longue tant qu'on appuie), puis de 4 s à 1/1000 s.</p></div></li>
+    <li><span class="n">3</span><div><b>Molette ISO</b><p>A, puis 100 à 6400. Plus basse et plus fine que celle des vitesses, pour ne pas les confondre au toucher.</p></div></li>
+    <li><span class="n">4</span><div><b>Griffe flash</b><p>Pour un petit flash. Le viseur est juste dessous.</p></div></li>
+    <li><span class="n">5</span><div><b>Roue de correction</b><p>Au dos, sous le pouce : de −2 à +2 par demi-valeur, quand une des deux molettes est sur A.</p></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>Caractéristiques</h2>
+  <div class="specs">
+   <div>
+    <h3>Image</h3>
+    <table><tbody>
+     <tr><th>Capteur</th><td>Sony IMX477, 12,3 Mpx, 1/2,3"</td></tr>
+     <tr><th>Fichiers</th><td>RAW DNG 12 bits + JPEG, à chaque photo</td></tr>
+     <tr><th>Noir et blanc</th><td>Courbe contrastée qui se durcit quand les ISO montent, comme une pellicule poussée <small>(désactivable)</small></td></tr>
+     <tr><th>Obturateur</th><td>Électronique, totalement silencieux</td></tr>
+     <tr><th>Délai au déclenchement</th><td>Moins de 150 ms <small>(objectif)</small></td></tr>
+    </tbody></table>
+    <h3>Optique</h3>
+    <table><tbody>
+     <tr><th>Objectif</th><td>6 mm, cadrage d'un 33 mm en argentique</td></tr>
+     <tr><th>Monture</th><td>CS, objectifs interchangeables ; un 8 mm (≈ 44 mm) est prévu</td></tr>
+     <tr><th>Mise au point</th><td>Manuelle, avec ergot et repères de distance</td></tr>
+     <tr><th>Viseur</th><td>Optique, sans électronique</td></tr>
+    </tbody></table>
+   </div>
+   <div>
+    <h3>Au quotidien</h3>
+    <table><tbody>
+     <tr><th>Démarrage</th><td>≈ 3 s <small>(objectif)</small></td></tr>
+     <tr><th>Autonomie</th><td>≥ 3 h allumé, ≈ 300 photos <small>(objectif)</small></td></tr>
+     <tr><th>Batterie</th><td>≈ 2 500 mAh, recharge par USB-C ; s'éteint seul après 10 min sans action</td></tr>
+     <tr><th>Transfert</th><td>USB-C : l'appareil apparaît comme une clé USB, sur Mac et Windows</td></tr>
+     <tr><th>Stockage</th><td>Carte microSD, ≈ 2 500 photos sur 64 Go <small>(estimation)</small></td></tr>
+     <tr><th>Heure</th><td>Horloge à pile, garde l'heure même batterie vide</td></tr>
+     <tr><th>Voyant</th><td>Une LED au dos : prêt, écriture, batterie faible</td></tr>
+    </tbody></table>
+    <h3>Boîtier</h3>
+    <table><tbody>
+     <tr><th>Dimensions</th><td>115 × 66 × 35 mm, objectif ≈ 30 mm en plus</td></tr>
+     <tr><th>Poids</th><td>≈ 340 g <small>(estimation)</small></td></tr>
+     <tr><th>Matières</th><td>Capot et semelle en aluminium anodisé noir, arêtes polies ; corps en nylon ; gainage simili-cuir ; molettes en aluminium</td></tr>
+     <tr><th>Divers</th><td>Attaches de dragonne encastrées, écrou de trépied</td></tr>
+    </tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Ce qu'il ne fait pas, et c'est voulu ou assumé</h2>
+  <div class="limits">
+   <div><h3>Pas d'écran</h3><p>Impossible de revoir une photo sur l'appareil. On garde la surprise jusqu'à l'ordinateur.</p></div>
+   <div><h3>Un petit capteur</h3><p>Plus de grain la nuit et peu de flou d'arrière-plan qu'un appareil expert. Le noir et blanc contrasté en fait un style.</p></div>
+   <div><h3>Pas pour l'action</h3><p>Le capteur se lit de haut en bas : une voiture rapide ou un mouvement brusque déforment les verticales.</p></div>
+   <div><h3>Flash en pose lente</h3><p>Le flash n'éclaire toute l'image qu'à partir d'environ 1/8 s.</p></div>
+   <div><h3>Ni Wi-Fi ni appli</h3><p>Rien à installer, rien à connecter : la carte et le câble suffisent.</p></div>
+  </div>
+  <p class="note">Prototype en cours de fabrication. Les valeurs marquées « objectif » ou « estimation » sont visées ou calculées, pas encore mesurées : elles seront vérifiées sur le premier exemplaire. Dessin d'après le modèle 3D, ce n'est pas une photo.</p>
+ </div>
+</section>
+
+</body>
+</html>
