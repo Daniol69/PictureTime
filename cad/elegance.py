@@ -1,0 +1,274 @@
+"""Design study: a more refined version (v2) of the finished product, to compare with produit.py.
+
+Changes from the current model (cad/maquette.py, cad/produit.py), each one a known way to make a
+small object look finer without adding features:
+- proportions 115 x 66 mm instead of 115 x 70 (ratio 1.74, close to compact classics ~1.8);
+- larger end radius in top view (R11 instead of R7): the ends read as round, not boxy;
+- a bright 1.2 mm chamfer around the top plate: a thin line of light outlines the camera;
+- leatherette inset 0.5 mm below the metal plates: the metal frames the leather, with a shadow line;
+- lower, thinner top plate (15 mm) and bottom plate (3 mm); lens axis 2 mm lower so its ring clears the seam;
+- grip tapered top and bottom, ending under the top plate instead of crossing the seam;
+- polished ring around the lens mount and bright frame around the viewfinder window;
+- dials raised on a thin base, so they look set on the plate rather than stuck on it.
+
+Usage: python3 -I cad/elegance.py <output_dir>
+Writes elegance-<variant>-<view>.png and the comparison sheet elegance-planche.png.
+"""
+import importlib.util
+import math
+import sys
+from pathlib import Path
+
+import cadquery as cq
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    argv, sys.argv = sys.argv, [name]
+    spec.loader.exec_module(mod)
+    sys.argv = argv
+    return mod
+
+
+m = _load("maquette")
+p = _load("produit")
+
+W, D = 115.0, 35.0
+H = 66.0
+SEAM = H - 15.0          # top plate from here up
+BOTTOM = 3.0             # bottom plate thickness
+R_END = 11.0             # vertical edge radius
+CHAMFER = 1.2            # bright chamfer on the top plate
+INSET = 0.5              # leatherette sits this much below the metal
+LENS_X, LENS_Z = 60.0, 31.0   # 2 mm lower: the mount ring clears the top plate seam
+VF_X, VF_Z = 98.0, H - 10.0
+
+
+def slab(z0, z1):
+    return cq.Workplane("XY").box(W + 40, D + 80, z1 - z0, centered=False).translate((-20, -40, z0))
+
+
+def outline(inset=0.0):
+    b = (cq.Workplane("XY").box(W - 2 * inset, D - 2 * inset, H, centered=False)
+         .translate((inset, inset, 0))
+         .edges("|Z").fillet(R_END - inset))
+    return b
+
+
+def outer_body():
+    return outline().edges(">Z").chamfer(CHAMFER).edges("<Z").fillet(2.0)
+
+
+def grip():
+    """Tapered grip: elliptic sections lofted, thin at both ends, cut to the front half."""
+    gx, half_w = 16.0, 9.0
+    levels = [(BOTTOM + 0.5, 6.5, 2.5), (BOTTOM + 10, 9.0, 8.0), (SEAM - 12, 9.0, 8.5), (SEAM - 1.0, 7.0, 3.0)]
+    wp = None
+    for i, (z, a, b) in enumerate(levels):
+        if i == 0:
+            wp = cq.Workplane("XY").workplane(offset=z).center(gx, 0).ellipse(a, b)
+        else:
+            wp = wp.workplane(offset=z - levels[i - 1][0]).ellipse(a, b)
+    g = wp.loft(ruled=False)
+    keep = cq.Workplane("XY").box(40, 20, H, centered=False).translate((gx - 20, -20 + INSET + 0.05, 0))
+    return g.intersect(keep)
+
+
+def lens():
+    lz = LENS_Z
+    mount = cq.Workplane("XZ").center(LENS_X, lz).circle(17).extrude(8)
+    barrel = (cq.Workplane("XZ").workplane(offset=8).center(LENS_X, lz).circle(15).extrude(21.4)
+              .faces("<Y").edges().chamfer(1.0))
+    ring = None
+    for i in range(30):
+        a = 2 * math.pi * i / 30
+        rib = (cq.Workplane("XZ").workplane(offset=14)
+               .center(LENS_X + 15.2 * math.cos(a), lz + 15.2 * math.sin(a)).circle(0.6).extrude(8))
+        ring = rib if ring is None else ring.union(rib)
+    tab = (cq.Workplane("XZ").workplane(offset=16).center(LENS_X, lz - 17.5).rect(5, 7).extrude(4)
+           .edges("|Y").fillet(1.5))
+    glass = cq.Workplane("XZ").workplane(offset=28.8).center(LENS_X, lz).circle(9).extrude(0.6)
+    return mount.union(barrel).union(ring).union(tab).cut(glass)
+
+
+def parts(finish="argent"):
+    plate = "aluminium" if finish == "argent" else "alu-noir"
+    body = outer_body()
+    # Viewfinder windows, wheel slot, strap pockets, tripod: cut in the outer body before splitting.
+    front_win = cq.Workplane("XZ").center(VF_X, VF_Z).rect(16, 10).extrude(-1.2)
+    back_win = cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(13, 9).extrude(1.2)
+    yc = D + 2.5 - m.WHEEL_D / 2
+    wz0 = H - m.WHEEL_T
+    slot = (cq.Workplane("XY").workplane(offset=wz0 - 0.4).center(m.WHEEL_X, yc + 2)
+            .rect(m.WHEEL_D + 1, m.WHEEL_D + 4).extrude(m.WHEEL_T + 1.0))
+    body = body.cut(front_win).cut(back_win).cut(slot)
+    for x0, x1 in ((-1, 4), (W - 4, W + 1)):
+        body = body.cut(cq.Workplane("XY").box(x1 - x0, 7, 10, centered=False).translate((x0, 13 - 3.5, H - 15)))
+    body = body.cut(cq.Workplane("XY").center(LENS_X, 17.5).circle(3.2).extrude(4))
+
+    leather = outline(INSET).intersect(slab(BOTTOM, SEAM))
+    leather = leather.cut(cq.Workplane("XZ").center(LENS_X, LENS_Z).circle(17.2).extrude(-2))
+
+    out = {
+        "plaque-dessus": (plate, body.intersect(slab(SEAM, H + 1))),
+        "gainage": ("gainage", leather),
+        "plaque-dessous": (plate, body.intersect(slab(-1, BOTTOM))),
+        "poignee": ("gainage", grip()),
+        "objectif": ("anodise-noir", lens()),
+    }
+    # Polished ring around the lens mount, bright frame around the viewfinder window.
+    out["bague-monture"] = ("chrome", cq.Workplane("XZ").center(LENS_X, LENS_Z).circle(18.4).circle(17.2)
+                            .extrude(1.0).translate((0, INSET, 0)))
+    out["cadre-viseur"] = ("chrome", cq.Workplane("XZ").center(VF_X, VF_Z).rect(18, 12).rect(16, 10)
+                           .extrude(0.5))
+    out["verre-viseur"] = ("verre", cq.Workplane("XZ").workplane(offset=-0.4).center(VF_X, VF_Z)
+                           .rect(15.6, 9.6).extrude(-0.6))
+    out["verre-objectif"] = ("verre", cq.Workplane("XZ").workplane(offset=28.6).center(LENS_X, LENS_Z)
+                             .circle(9).extrude(0.4))
+    rim = (cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(19, 15).extrude(-1.8)
+           .cut(cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(13, 9).extrude(-1.8))
+           .edges("|Y").fillet(2.0))
+    out["oeilleton"] = ("anodise-noir", rim)
+    # Thumb rest under the compensation wheel, kept below the top plate (leather, not metal).
+    out["appui-pouce"] = ("gainage", cq.Workplane("XZ").workplane(offset=-D + INSET).center(24, SEAM - 6)
+                          .rect(16, 9).extrude(-3.0).edges("|Y").fillet(3.5).faces(">Y").edges().fillet(1.2))
+    # Top controls: same places as the current model, dials raised on a thin base.
+    SX, SY = 17, 11
+    collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
+    tab = (cq.Workplane("XY").workplane(offset=H).center(SX + 6.5, SY - 8.5).rect(5, 9).extrude(2.4)
+           .edges("|Z").fillet(1.5))
+    out["collier"] = ("anodise-noir", collar.union(tab))
+    out["declencheur"] = ("chrome", cq.Workplane("XY").workplane(offset=H + 2.2).center(SX, SY)
+                          .circle(5).extrude(4).faces(">Z").fillet(1.5))
+    out["bouton-souple"] = ("rouge", cq.Workplane("XY").workplane(offset=H + 6.2).center(SX, SY)
+                            .circle(4).extrude(1.6).faces(">Z").fillet(1.2))
+    for name, (x, y, d, h, ribs, depth) in {"vitesse": (43, 16, 23, 6, 24, 0.8),
+                                            "iso": (71, 17, 17, 3.6, 48, 0.4)}.items():
+        base = cq.Workplane("XY").workplane(offset=H).center(x, y).circle(d / 2 - 2).extrude(1.0)
+        out[f"socle-{name}"] = ("anodise-noir", base)
+        out[f"molette-{name}"] = ("aluminium", m.knurled_disc(d, h, ribs=ribs, depth=depth)
+                                  .translate((x, y, H + 1.0)))
+    shoe = cq.Workplane("XY").workplane(offset=H).center(96, 17).rect(18.6, 18).extrude(3)
+    out["griffe"] = ("acier", shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(96, 17)
+                                       .rect(12.5, 20).extrude(2)))
+    out["roue-correction"] = ("aluminium", m.knurled_disc(m.WHEEL_D, m.WHEEL_T, ribs=30, depth=0.5)
+                              .translate((m.WHEEL_X, yc, wz0)))
+    out["led"] = ("verre", cq.Workplane("XZ").workplane(offset=-D + 0.1).center(70, H - 8).circle(1.5).extrude(0.3))
+    return out
+
+
+COLORS = dict(p.COLORS)
+COLORS.update({"alu-noir": (0.10, 0.10, 0.11), "poli": (0.86, 0.87, 0.88)})
+VIEWS = (("trois-quarts", 18, -125), ("trois-quarts-dos", 22, 55), ("face", 0.1, -90))
+
+
+def meshes_of(part_dict):
+    import numpy as np
+    out = []
+    for name, (mat, shape) in part_dict.items():
+        verts, tris = shape.val().tessellate(0.05, 0.12)
+        pts = np.array([(v.x, v.y, v.z) for v in verts])
+        out.append((name, mat, pts, np.array(tris)))
+    return out
+
+
+def render(meshes, path, elev, azim, lim=None):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    allp = np.vstack([pt for _, _, pt, _ in meshes])
+    mins, maxs = allp.min(0), allp.max(0)
+    c = (mins + maxs) / 2
+    r = lim or (maxs - mins).max() / 2
+    fig = plt.figure(figsize=(6, 4.5), dpi=300)
+    ax = fig.add_subplot(111, projection="3d", proj_type="ortho")
+    e, a = np.radians(elev), np.radians(azim)
+    view = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+    light = view + np.array([-0.4, -0.2, 0.8])
+    light /= np.linalg.norm(light)
+    half = (light + view) / np.linalg.norm(light + view)
+    polys, cols = [], []
+    for name, mat, pts, tris in meshes:
+        tri = pts[tris]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+        base = np.tile(np.array(COLORS[mat]), (len(tri), 1))
+        metal = np.full(len(tri), mat in ("aluminium", "chrome", "acier", "alu-noir"))
+        if name == "plaque-dessus":
+            # The 45 degree chamfer band is cut bright (diamond cut through the anodising).
+            ch = (n[:, 2] > 0.45) & (n[:, 2] < 0.9)
+            base[ch] = COLORS["poli"]
+        diff = np.clip(n @ light, 0, 1)
+        spec = np.clip(n @ half, 0, 1) ** 24
+        shade = base * (0.35 + 0.6 * diff[:, None]) + np.where(metal, 0.5, 0.12)[:, None] * spec[:, None]
+        polys.append(tri)
+        cols.append(np.clip(np.hstack([shade, np.ones((len(tri), 1))]), 0, 1))
+    fc = np.vstack(cols)
+    ax.add_collection3d(Poly3DCollection(np.vstack(polys), facecolors=fc, edgecolors=fc, linewidths=0.15))
+    ax.set_xlim(c[0] - r, c[0] + r); ax.set_ylim(c[1] - r, c[1] + r); ax.set_zlim(c[2] - r, c[2] + r)
+    ax.set_box_aspect((1, 1, 1))
+    ax.view_init(elev=elev, azim=azim)
+    ax.set_axis_off()
+    ax.set_facecolor("#efede8")
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.02, facecolor="#efede8")
+    plt.close(fig)
+
+
+def main():
+    from PIL import Image, ImageDraw, ImageFont
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "build/elegance")
+    out.mkdir(parents=True, exist_ok=True)
+    variants = {
+        "actuel": meshes_of(p.parts()),
+        "v2-argent": meshes_of(parts("argent")),
+        "v2-noir": meshes_of(parts("noir")),
+    }
+    lim = 68.0  # same scale for every image, so the size difference shows
+    files = {}
+    for vname, meshes in variants.items():
+        for view, elev, azim in VIEWS:
+            f = out / f"elegance-{vname}-{view}.png"
+            render(meshes, f, elev, azim, lim)
+            files[(vname, view)] = f
+    # Comparison sheet: one column per variant, one row per view.
+    import numpy as np
+    imgs = {k: Image.open(v).convert("RGB") for k, v in files.items()}
+    for view, _, _ in VIEWS:
+        boxes = []
+        for vname in variants:
+            a = np.asarray(imgs[(vname, view)]).astype(int)
+            mask = (np.abs(a - np.array([0xef, 0xed, 0xe8])).sum(2) > 30) & (a.sum(2) < 740)
+            ys, xs = np.nonzero(mask)
+            boxes.append((xs.min(), ys.min(), xs.max(), ys.max()))
+        box = (min(b[0] for b in boxes) - 25, min(b[1] for b in boxes) - 25,
+               max(b[2] for b in boxes) + 25, max(b[3] for b in boxes) + 25)
+        for vname in variants:
+            im = imgs[(vname, view)].crop(box)
+            im.save(files[(vname, view)])
+            imgs[(vname, view)] = im
+    cw = max(i.width for i in imgs.values())
+    ch = max(i.height for i in imgs.values())
+    titles = {"actuel": "Actuel 115 x 70", "v2-argent": "V2 argent 115 x 66", "v2-noir": "V2 noir"}
+    sheet = Image.new("RGB", (cw * 3, ch * len(VIEWS) + 90), "#efede8")
+    draw = ImageDraw.Draw(sheet)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 56)
+    except OSError:
+        font = ImageFont.load_default()
+    for col, vname in enumerate(variants):
+        draw.text((col * cw + 20, 10), titles[vname], fill="#222", font=font)
+        for row, (view, _, _) in enumerate(VIEWS):
+            im = imgs[(vname, view)]
+            sheet.paste(im, (col * cw + (cw - im.width) // 2, 90 + row * ch + (ch - im.height) // 2))
+    sheet.save(out / "elegance-planche.png")
+    print("ok", len(files))
+
+
+if __name__ == "__main__":
+    main()
