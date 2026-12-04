@@ -81,6 +81,15 @@ Après la série D : vérifie que tu as bien 10 nouvelles photos (aucune perdue)
 
 **À m'envoyer :** les valeurs du wattmètre et `picturetime.log`.
 
+## Procédure 6 — Obturateur électronique : déformation et bandes sous les lampes
+
+Le capteur n'a pas d'obturateur mécanique : il lit l'image ligne par ligne, de haut en bas (« obturateur déroulant »). Deux effets à mesurer :
+
+1. **Déformation des sujets rapides.** Réglages `shutter = 1/1000`, `iso = auto`. Photographie un ventilateur qui tourne, de face, puis une voiture qui passe à 20–30 km/h, appareil immobile, 3 photos de chaque. Les pales ou les verticales de la voiture paraîtront penchées : plus elles penchent, plus la lecture est lente.
+2. **Bandes sous les éclairages artificiels.** Le soir, sous un éclairage LED ou une enseigne au néon, avec `shutter = 1/1000`, puis `1/250`, puis `1/100`, puis `1/50`, même cadrage, 2 photos par réglage. Des bandes horizontales claires et sombres peuvent apparaître aux vitesses rapides et disparaître à 1/100 et 1/50.
+
+**À m'envoyer :** les DNG de ces photos (ou au moins 2 de chaque série).
+
 ## Résultats (je remplis ce tableau avec ce que tu m'envoies)
 
 | Mesure | Critère | Résultat | OK ? |
@@ -94,6 +103,8 @@ Après la série D : vérifie que tu as bien 10 nouvelles photos (aucune perdue)
 | Consommation au repos | relevée (1 à 1,5 W attendus, estimation) | | |
 | Consommation en rafale | relevée | | |
 | Température après 15 min | relevée | | |
+| Durée de lecture du capteur (déformation) | relevée (~90 ms attendus en pleine définition, estimation) | | |
+| Bandes sous LED / néon | vitesses touchées relevées | | |
 
 ### Paliers d'optimisation du démarrage
 

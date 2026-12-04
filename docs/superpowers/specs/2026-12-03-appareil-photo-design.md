@@ -304,3 +304,12 @@ Un relecteur indépendant (regard de designer d'appareils photo) a revu le conce
   - conditions : bloc viseur ≤ ~20 × 11 mm de section, batterie au format 104050 au plus, module de charge ≤ ~22 × 19 mm.
 - Les fixations détaillées se dessinent une fois les pièces reçues et mesurées.
 - **Poignée (confirmé par le porteur) :** dans l'appareil final, elle fait partie du corps imprimé en MJF (une seule pièce, pas de pièce collée). Séparée seulement sur les maquettes, pour l'essayer et l'imprimer sans support. Gainage de la poignée : une pièce à part découpée à son contour, car le simili-cuir adhésif épouse mal les formes bombées dans deux directions.
+
+### 11.2 Obturateur électronique (2026-12-04)
+
+Le capteur IMX477 n'a pas d'obturateur mécanique : obturateur électronique déroulant, lecture ligne par ligne en ~90 ms environ en pleine définition (estimation, mesurée par la procédure 6 de l'étape 1). Conséquences et réponses :
+- **Sujets rapides et filé** : verticales penchées. Accepté en v1 ; un mode rapide en définition réduite (capteur en 2 × 2, ~3 Mpx, lecture ~3 fois plus rapide) est une option logicielle à évaluer après mesure.
+- **Bandes sous les éclairages LED et néon** (fréquent la nuit en ville) : en mode automatique, l'exposition automatique choisit de préférence des durées multiples de 1/100 s (anti-scintillement de libcamera, période 10 ms en Europe). En vitesse manuelle rapide, les bandes restent possibles : c'est à documenter dans la notice.
+- **Flash** : il n'éclaire toute l'image que si la pose dure plus longtemps que la lecture, donc vers 1/8 s ou plus lent (déjà noté en section 4). Le Pi déclenche le flash au moment où toutes les lignes sont en pose.
+- **Silence total** au déclenchement : un atout pour la photo de rue. Le clic du microrupteur du déclencheur donne le retour au doigt.
+- Ajouter un vrai obturateur mécanique (obturateur central récupéré, placé entre l'objectif et le capteur) est écarté pour la v1 : place très réduite (12,5 mm de tirage en monture CS), commande électrique à concevoir, risque élevé. La caméra Raspberry Pi à obturateur global (1,6 Mpx) a une définition trop faible.
