@@ -290,3 +290,20 @@ def export_mockup(out):
     cq.exporters.export(body.union(grip_shape), str(out / "maquette-v2.step"))
     bb = body.union(grip_shape).val().BoundingBox()
     print(f"maquette v2 : {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm hors tout")
+
+
+def export_mockup_ballast(out):
+    """Same mockup with a pocket open underneath, to print at low infill and fill with steel washers.
+
+    Cheaper and about twice as fast to print than a solid body; the pocket (82 x 25 x 35 mm, ~72 cm3)
+    takes ~250 g of washers to reach the weight of the finished camera.
+    """
+    from functools import reduce
+    ps = parts("noir")
+    ps.pop("poignee")
+    for k in ("verre-viseur", "verre-objectif", "led"):
+        ps.pop(k)
+    body = reduce(lambda a, b: a.union(b), (s for _, s in ps.values()))
+    pocket = cq.Workplane("XY").box(82, 25, 35, centered=False).translate((18, 5, -1))
+    body = body.cut(pocket)
+    cq.exporters.export(body, str(out / "maquette-v2-boitier-lest.stl"), tolerance=0.05, angularTolerance=0.1)
