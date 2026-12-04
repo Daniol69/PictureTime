@@ -8,6 +8,7 @@ Ce ne sont **pas** de vraies photos : ce sont des images générées par IA (Leo
 | `terrasse-nuit.jpg` | Sur une table de café, rue mouillée la nuit |
 | `rue-nb.jpg` | En main, la nuit, noir et blanc contrasté |
 | `dessus-table.jpg` | Vue de dessus avec dragonne, carte SD et câble USB-C |
+| `cel-studio.jpg` | Version cel-shading : objet réel peint façon dessin encré (contours noirs, aplats, hachures) |
 | `echelle-objets.jpg` | À côté d'un smartphone, d'une carte bancaire et d'une tasse à espresso |
 
 Écarts avec le vrai modèle, à garder en tête :
