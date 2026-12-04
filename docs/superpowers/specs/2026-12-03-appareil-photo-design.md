@@ -303,3 +303,4 @@ Un relecteur indépendant (regard de designer d'appareils photo) a revu le conce
   - carte microSD accessible par une fente sur la tranche côté viseur (au lieu d'une trappe dessous) ; USB-C en bas de la tranche côté poignée ;
   - conditions : bloc viseur ≤ ~20 × 11 mm de section, batterie au format 104050 au plus, module de charge ≤ ~22 × 19 mm.
 - Les fixations détaillées se dessinent une fois les pièces reçues et mesurées.
+- **Poignée (confirmé par le porteur) :** dans l'appareil final, elle fait partie du corps imprimé en MJF (une seule pièce, pas de pièce collée). Séparée seulement sur les maquettes, pour l'essayer et l'imprimer sans support. Gainage de la poignée : une pièce à part découpée à son contour, car le simili-cuir adhésif épouse mal les formes bombées dans deux directions.
