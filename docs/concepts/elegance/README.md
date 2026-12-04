@@ -1,5 +1,7 @@
 # Étude « élégance » : version v2 du design
 
+**Retenue le 2026-12-04 en version noire** (capot et semelle anodisés noirs, chanfreins polis). Maquette à imprimer : `docs/concepts/maquette-v2/`.
+
 Le modèle actuel paraît un peu « bloc ». Cette étude cherche ce qui donne de la finesse aux compacts réputés élégants, et l'applique à notre modèle **sans ajouter de fonction ni de faux détail**.
 
 Planche comparative : `elegance-planche.png` (actuel, v2 argent, v2 noir ; mêmes vues, même échelle).
@@ -25,12 +27,12 @@ Constats :
 ## Les changements de la v2
 
 1. **Hauteur 66 mm au lieu de 70.** Rapport 1,74. *À confirmer* : il faut que la batterie (debout, au plus ~58 mm de haut) et le bloc viseur récupéré tiennent dedans. On le saura une fois la batterie choisie et le viseur mesuré.
-2. **Bouts plus arrondis** (rayon 11 mm au lieu de 7) : vu de dessus, l'appareil a des extrémités rondes au lieu de coins de boîte.
+2. **Bouts plus arrondis** (rayon 9 mm au lieu de 7) : vu de dessus, l'appareil a des extrémités rondes au lieu de coins de boîte. Un rayon de 11 mm a été essayé : il ne laisse plus la place pour la batterie et le viseur (voir `docs/concepts/interieur/`).
 3. **Chanfrein poli de 1,2 mm** tout autour du dessus du capot. Sur un capot noir, la coupe à travers l'anodisation laisse un fin trait d'aluminium brillant qui dessine le contour. C'est le changement le plus visible pour le moins d'effort. **Limite :** ce n'est possible qu'avec un capot usiné CNC ; un capot en tôle pliée a des arêtes arrondies par le pliage.
 4. **Gainage en retrait de 0,5 mm** sous le métal : le capot et la semelle encadrent le cuir, avec une fine ligne d'ombre. Ça donne l'impression de pièces ajustées plutôt que collées.
-5. **Capot moins haut (15 mm) et semelle plus fine (3 mm).**
+5. **Capot moins haut (15,5 mm) et semelle plus fine (3 mm).** La fenêtre du viseur et son cadre restent entièrement dans la bande du capot.
 6. **Poignée effilée** en haut et en bas, qui s'arrête sous le capot au lieu de déborder sur le métal. *Compromis :* elle est plus courte (~46 mm au lieu de 58). Le majeur vient se caler sous son épaulement haut, comme sur certains compacts. À valider en main sur la maquette.
-7. **Bague polie autour de l'objectif** et **cadre brillant autour de la fenêtre du viseur** : deux points de lumière fins en façade. L'axe de l'objectif descend de 2 mm pour que la bague ne touche pas la jointure du capot.
+7. **Bague polie autour de l'objectif** et **cadre brillant autour de la fenêtre du viseur** : deux points de lumière fins en façade. L'axe de l'objectif descend de 2,5 mm pour que la bague ne touche pas la jointure du capot.
 8. **Molettes posées sur un petit socle** de 1 mm : elles paraissent posées sur le capot et non collées dessus.
 
 ## Autres pistes, non modélisées

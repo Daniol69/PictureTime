@@ -1,5 +1,7 @@
 # Maquette de prise en main
 
+> **Remplacée par la maquette v2** (`docs/concepts/maquette-v2/`), au design retenu le 2026-12-04. Les fichiers ci-dessous restent pour mémoire.
+
 Un boîtier **factice**, en une seule pièce pleine, aux dimensions prévues pour l'appareil. Il sert à ce que ta femme le tienne en main et dise ce qui va ou ne va pas (taille, poignée, place des molettes, du déclencheur, du viseur), **avant** de dessiner le vrai boîtier. Les molettes ne tournent pas, rien ne fonctionne.
 
 - **À faire imprimer (3 pièces) :**

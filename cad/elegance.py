@@ -3,10 +3,12 @@
 Changes from the current model (cad/maquette.py, cad/produit.py), each one a known way to make a
 small object look finer without adding features:
 - proportions 115 x 66 mm instead of 115 x 70 (ratio 1.74, close to compact classics ~1.8);
-- larger end radius in top view (R11 instead of R7): the ends read as round, not boxy;
+- larger end radius in top view (R9 instead of R7): the ends read as round, not boxy
+  (R11 was tried: it leaves no room for the battery and the viewfinder in the corners);
 - a bright 1.2 mm chamfer around the top plate: a thin line of light outlines the camera;
 - leatherette inset 0.5 mm below the metal plates: the metal frames the leather, with a shadow line;
-- lower, thinner top plate (15 mm) and bottom plate (3 mm); lens axis 2 mm lower so its ring clears the seam;
+- lower, thinner top plate (15.5 mm) and bottom plate (3 mm); lens axis 2.5 mm lower so its ring clears the seam;
+- viewfinder window and its frame kept entirely inside the top plate band;
 - grip tapered top and bottom, ending under the top plate instead of crossing the seam;
 - polished ring around the lens mount and bright frame around the viewfinder window;
 - dials raised on a thin base, so they look set on the plate rather than stuck on it.
@@ -38,13 +40,13 @@ p = _load("produit")
 
 W, D = 115.0, 35.0
 H = 66.0
-SEAM = H - 15.0          # top plate from here up
+SEAM = H - 15.5          # top plate from here up
 BOTTOM = 3.0             # bottom plate thickness
-R_END = 11.0             # vertical edge radius
+R_END = 9.0              # vertical edge radius (11 looked better but ate the interior corners)
 CHAMFER = 1.2            # bright chamfer on the top plate
 INSET = 0.5              # leatherette sits this much below the metal
-LENS_X, LENS_Z = 60.0, 31.0   # 2 mm lower: the mount ring clears the top plate seam
-VF_X, VF_Z = 98.0, H - 10.0
+LENS_X, LENS_Z = 60.0, 30.5   # 2.5 mm lower: the mount ring clears the top plate seam
+VF_X, VF_Z = 96.0, H - 8.5   # window and its frame stay inside the top plate band
 
 
 def slab(z0, z1):
@@ -98,15 +100,15 @@ def parts(finish="argent"):
     plate = "aluminium" if finish == "argent" else "alu-noir"
     body = outer_body()
     # Viewfinder windows, wheel slot, strap pockets, tripod: cut in the outer body before splitting.
-    front_win = cq.Workplane("XZ").center(VF_X, VF_Z).rect(16, 10).extrude(-1.2)
-    back_win = cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(13, 9).extrude(1.2)
+    front_win = cq.Workplane("XZ").center(VF_X, VF_Z).rect(15, 9.5).extrude(-1.2)
+    back_win = cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(12, 8).extrude(1.2)
     yc = D + 2.5 - m.WHEEL_D / 2
     wz0 = H - m.WHEEL_T
     slot = (cq.Workplane("XY").workplane(offset=wz0 - 0.4).center(m.WHEEL_X, yc + 2)
             .rect(m.WHEEL_D + 1, m.WHEEL_D + 4).extrude(m.WHEEL_T + 1.0))
     body = body.cut(front_win).cut(back_win).cut(slot)
     for x0, x1 in ((-1, 4), (W - 4, W + 1)):
-        body = body.cut(cq.Workplane("XY").box(x1 - x0, 7, 10, centered=False).translate((x0, 13 - 3.5, H - 15)))
+        body = body.cut(cq.Workplane("XY").box(x1 - x0, 7, 10, centered=False).translate((x0, 14 - 3.5, H - 15)))
     body = body.cut(cq.Workplane("XY").center(LENS_X, 17.5).circle(3.2).extrude(4))
 
     leather = outline(INSET).intersect(slab(BOTTOM, SEAM))
@@ -122,14 +124,14 @@ def parts(finish="argent"):
     # Polished ring around the lens mount, bright frame around the viewfinder window.
     out["bague-monture"] = ("chrome", cq.Workplane("XZ").center(LENS_X, LENS_Z).circle(18.4).circle(17.2)
                             .extrude(1.0).translate((0, INSET, 0)))
-    out["cadre-viseur"] = ("chrome", cq.Workplane("XZ").center(VF_X, VF_Z).rect(18, 12).rect(16, 10)
+    out["cadre-viseur"] = ("chrome", cq.Workplane("XZ").center(VF_X, VF_Z).rect(17, 11.5).rect(15, 9.5)
                            .extrude(0.5))
     out["verre-viseur"] = ("verre", cq.Workplane("XZ").workplane(offset=-0.4).center(VF_X, VF_Z)
-                           .rect(15.6, 9.6).extrude(-0.6))
+                           .rect(14.6, 9.1).extrude(-0.6))
     out["verre-objectif"] = ("verre", cq.Workplane("XZ").workplane(offset=28.6).center(LENS_X, LENS_Z)
                              .circle(9).extrude(0.4))
-    rim = (cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(19, 15).extrude(-1.8)
-           .cut(cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(13, 9).extrude(-1.8))
+    rim = (cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(17, 12.5).extrude(-1.8)
+           .cut(cq.Workplane("XZ").workplane(offset=-D).center(VF_X, VF_Z).rect(12, 8).extrude(-1.8))
            .edges("|Y").fillet(2.0))
     out["oeilleton"] = ("anodise-noir", rim)
     # Thumb rest under the compensation wheel, kept below the top plate (leather, not metal).
@@ -272,3 +274,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def export_mockup(out):
+    """Hand-feel mockup of the v2: one body (everything but the grip) and the grip, to print in FDM."""
+    from functools import reduce
+    ps = parts("noir")
+    grip_shape = ps.pop("poignee")[1]
+    for k in ("verre-viseur", "verre-objectif", "led"):
+        ps.pop(k)
+    body = reduce(lambda a, b: a.union(b), (s for _, s in ps.values()))
+    out.mkdir(parents=True, exist_ok=True)
+    cq.exporters.export(body, str(out / "maquette-v2-boitier.stl"), tolerance=0.05, angularTolerance=0.1)
+    cq.exporters.export(grip_shape, str(out / "maquette-v2-poignee.stl"), tolerance=0.05, angularTolerance=0.1)
+    cq.exporters.export(body.union(grip_shape), str(out / "maquette-v2.step"))
+    bb = body.union(grip_shape).val().BoundingBox()
+    print(f"maquette v2 : {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm hors tout")

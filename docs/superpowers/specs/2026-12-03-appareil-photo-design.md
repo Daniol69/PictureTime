@@ -293,3 +293,13 @@ Un relecteur indépendant (regard de designer d'appareils photo) a revu le conce
 - Bouchon d'objectif emboîtable fin, attaché par un cordon.
 
 **En attente d'une décision du porteur** : ordre du collier ; LED logée dans un chanfrein de l'arête arrière du capot (même position horizontale, mais visible de dessus) ; style rétro ou cel-shading (le relecteur juge le rétro noir plus cohérent avec l'authenticité et plus discret la nuit) ; épaisseur du boîtier selon la batterie.
+
+### 11.1 Design v2 et implantation intérieure (2026-12-04)
+
+- **Décidé par le porteur :** design v2 « élégance », version noire (capot et semelle aluminium anodisé noir avec chanfreins polis, gainage en retrait, poignée effilée). Boîtier 115 × 66 × 35 mm, bouts arrondis R9. Voir `docs/concepts/elegance/`. Conséquence : le capot doit être usiné CNC (un chanfrein poli n'est pas possible sur de la tôle pliée).
+- **Étude d'implantation** (`docs/concepts/interieur/`, script `cad/interieur.py`) : tout le matériel prévu tient, avec ~1 mm de marge aux points serrés. Changements qui en découlent :
+  - molettes lues par **capteurs magnétiques AS5600** et crans à bille (les commutateurs rotatifs repérés sont trop gros) ;
+  - Pi debout contre le dos, batterie 104050 debout derrière la poignée, électronique d'alimentation devant elle ;
+  - carte microSD accessible par une fente sur la tranche côté viseur (au lieu d'une trappe dessous) ; USB-C en bas de la tranche côté poignée ;
+  - conditions : bloc viseur ≤ ~20 × 11 mm de section, batterie au format 104050 au plus, module de charge ≤ ~22 × 19 mm.
+- Les fixations détaillées se dessinent une fois les pièces reçues et mesurées.

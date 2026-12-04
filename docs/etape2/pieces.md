@@ -27,8 +27,7 @@ Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une li
 
 | Pièce | Référence repérée | Prix | Remarque |
 |---|---|---|---|
-| Commutateur 12 positions × 2 (ISO, correction) | Lorlin CK1049 / CKF1049 (RS) | ~3–5 € pièce | Cran franc, axe 6 mm, butée réglable (pour limiter la correction à 9 crans). |
-| Commutateur 16 positions (vitesse) | **Choix ouvert**, voir plus bas | 5–20 € | Pas de pièce « évidente » : c'est le point délicat. |
+| Lecture des 3 molettes (vitesse, ISO, correction) | **Capteur magnétique AS5600** + petit aimant dans l'axe, cran par bille à ressort | ~3 € + ~1 € par molette | Décidé par l'étude d'implantation du 2026-12-04 (`docs/concepts/interieur/`) : les commutateurs Lorlin CK1049 (Ø 27,5 mm) et TE MRJE (34 mm de long) ne tiennent pas sous les molettes. |
 | Molettes métal moletées × 4, axe 6 mm | Ex. Cliff FC7254, Kilo International (Farnell, DigiKey) | ~3–15 € pièce | Modèles simples ; des molettes usinées « appareil photo » sur mesure coûteraient plus. |
 | Bouton de déclencheur | Microrupteur à clic franc + douille filetée pour bouton souple standard ; boutons souples du commerce (JJC, Artisan Obscura…) | ~2 € + 5–15 € | Le filetage standard des déclencheurs souples est à confirmer sur la pièce choisie. |
 | Levier ON/OFF | Micro-interrupteur à levier, monté en collier du déclencheur (pièce imprimée) | ~2 € | |
@@ -78,7 +77,7 @@ Quatre possibilités, de la plus sûre à la plus artisanale :
 
 ## Choix ouverts (à trancher après l'étape 1)
 
-1. **Molette de vitesse 16 positions.** Il n'existe pas de commutateur 16 positions « appareil photo » courant :
+1. **Molette de vitesse 16 positions.** *(Tranché le 2026-12-04 : capteurs magnétiques pour les trois molettes, voir `docs/concepts/interieur/`. Le texte ci-dessous reste pour mémoire.)* Il n'existe pas de commutateur 16 positions « appareil photo » courant :
    - *Commutateur codé hexadécimal avec petit axe* (Grayhill 94HBB16RAT, ~5 €) : bon marché, mais le cran est probablement léger, façon roue codeuse, et l'axe est court. À tester en main.
    - *Codeur absolu Grayhill 25L* (~19 €) : 16 positions avec axe, mais délai de livraison annoncé de 12 semaines, et le toucher est à vérifier.
    - *Molette sur mesure* : un capteur magnétique (AS5600, ~3 €) lit la position d'un aimant, et le cran vient d'une bille à ressort dans une roue crantée imprimée. Toucher entièrement maîtrisé, n'importe quel nombre de crans, mais c'est de la mise au point mécanique.
