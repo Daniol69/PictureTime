@@ -99,3 +99,22 @@ Quatre possibilités, de la plus sûre à la plus artisanale :
 - [Boutons de déclencheur souples (B&H)](https://www.bhphotovideo.com/c/product/1942303-REG/jjc_srb_c11dr_srb_c11_soft_release_button.html)
 - [PiSugar 3 (CNX Software)](https://www.cnx-software.com/2025/01/06/pisugar3-is-a-low-cost-raspberry-pi-ups-module-with-rtc-hardware-battery-protection-and-power-management-features/)
 - [JLC3DP PA12 MJF](https://jlc3dp.com/help/article/PA12-HP-Nylon)
+
+## Objectifs plus nets (piste du 2026-12-04, à trancher après l'étape 1)
+
+L'objectif 6 mm du kit est un objectif de vidéosurveillance donné pour 3 Mpx : les essais publiés le décrivent net au centre seulement, mou dans les coins. Pistes, toutes en monture C (il faut la bague C-CS de 5 mm, fournie avec la caméra IMX477) :
+
+| Objectif | Focale, ouverture | Donné pour | Taille, poids | Prix |
+|---|---|---|---|---|
+| Commonlands CIL561 | 6 mm, f/2,4 | 12 Mpx, 1/1,7", pixels 1,85 µm | non publiés | ~149 $ |
+| Commonlands CIL562 | 8 mm | 12 Mpx, 1/1,7" | non publiés | ~149 $ |
+| VA Imaging VA-LCM-12MP-06MM | 6 mm, f/2,4 | 12 Mpx, 1/1,7" | non relevés | ~175 $ |
+| Tamron M117FM06 / M117FM08 | 6 mm / 8 mm (f/2,4 pour le 8 mm) | 1/1,7" (6 Mpx d'après une annonce) | Ø 29 mm, ~39 mm de long, ~50 g | ~250 $ (le 6 mm) |
+| *À éviter :* Fujinon HF6XA-5M | 6 mm, f/1,9 | 5 Mpx, 2/3", pixels 3,45 µm | Ø 39 × 51 mm, 100 g | ~400 $ |
+
+Points d'attention :
+- **Ouverture :** ces objectifs ouvrent à f/2,4, l'objectif du kit à f/1,2 : environ 2 diaphragmes de lumière en moins, donc des ISO plus hauts la nuit. Plus net, mais moins lumineux.
+- **Pixels :** le capteur a des pixels de 1,55 µm. Un objectif industriel donné pour des pixels plus gros (3,45 µm) n'est pas forcément plus net ici ; viser « 12 Mpx » et la plus petite taille de pixel annoncée.
+- **Encombrement :** avec la bague de 5 mm, un objectif C dépasse d'environ 10 à 15 mm de plus que l'objectif actuel (estimation) : à reprendre dans la CAO.
+
+Sources : [Commonlands 6 mm](https://commonlands.com/products/6mm-c-mount-lens-12mp-cil561), [Commonlands 8 mm](https://commonlands.com/products/8mm-c-mount-lens-12mp-cil562), [VA Imaging 6 mm](https://va-imaging.com/en-us/products/va-lcm-12mp-06mm-f2-4-017-v2-lens-c-mount-12mp-6mm-f2-4-1-1-7-inch-non-distortion), [Tamron M117FM (catalogue)](https://cdn.shopify.com/s/files/1/0621/0564/9328/files/Machine_Vision_catalog_Tamron.pdf), [Tamron M117FM08](https://tamron-usa.com/IO/IndOp/prod/m117fm08.html), [Fujinon HF6XA-5M](https://thinklucid.com/product/fujinon-c-mount-2-3-6mm-f-1-9/), [avis sur le 6 mm officiel (forum Raspberry Pi)](https://forums.raspberrypi.com/viewtopic.php?t=323926), [bague C-CS (Arducam)](https://docs.arducam.com/Optics-and-Lenses/Types-of-Lenses/C-CS-Mount-Lens/).
