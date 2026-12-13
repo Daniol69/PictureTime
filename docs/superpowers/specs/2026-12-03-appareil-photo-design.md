@@ -328,3 +328,16 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
 - **Témoin de netteté dans le viseur (proposé)** : une petite LED visible au bord du champ du viseur s'allume quand le centre de l'image est net. Le Pi calcule la netteté sur le flux 640 × 480 qui tourne déjà. Coût de quelques euros, consommation négligeable, pas d'écran. À prototyper à l'étape 1 avec la LED de la carte.
 - **Viseur électronique** (micro-écran OLED 0,39" et lentille d'oculaire, dans le viseur central de la v3) : montre l'image réelle, agrandissement possible pour la mise au point, plus lumineux la nuit. Contre : c'est un écran, environ 85 à 220 $ le module avec sa carte (annonces, non vérifié), place et consommation à vérifier, charge de calcul en plus pour le Pi. Option si le témoin ne suffit pas.
 - **Viseur reflex à miroir : impossible ici.** Le tirage de la monture CS (12,5 mm) ne laisse pas la place d'un miroir, et l'image du capteur (6 × 5 mm) serait minuscule et sombre dans un viseur.
+
+### 11.5 Viseur électronique (décision de principe du porteur, 2026-12-13)
+
+- Le témoin de netteté est écarté. Le porteur accepte un écran **dans l'oculaire** (viseur électronique), pour voir la netteté et la profondeur de champ. Pas d'écran au dos : l'appareil reste « sans écran » de l'extérieur.
+- Pièce repérée : micro-écran OLED 0,39" 1024 × 768 avec oculaire déjà monté et carte d'entrée HDMI (par exemple YX Microdisplay HMX039). Module ~50 × 16 × 2 mm, carte HDMI ~37,5 × 15 mm, consommation de 0,15 à 0,8 W selon les sources (à mesurer). Prix des annonces : environ 85 à 220 $ (non vérifié).
+- Il remplace le viseur optique récupéré : plus de parallaxe du tout, image plus lumineuse que la réalité la nuit.
+- Fonctions visées : image en direct, loupe ×4 à ×8 au centre (recadrage du flux d'aperçu, la photo reste en pleine définition), surlignage des zones nettes (« focus peaking »). Revoir les photos : non par défaut, pour garder la surprise (à confirmer avec elle).
+- Points à mesurer avant de l'adopter :
+  1. **Fluidité contre réactivité.** Le capteur ne lit l'image complète qu'environ 10 fois par seconde : l'aperçu serait saccadé. Un mode réduit (2 × 2) monte vers 40 images/s mais il faut rebasculer en pleine définition à l'appui, ce qui ajoute du délai. Piste : un déclencheur sensible au toucher qui rebascule dès que le doigt se pose.
+  2. **Autonomie** : quelques dixièmes de watt en plus sur ~1,5 W ; un capteur de proximité à l'oculaire peut éteindre l'écran quand l'œil n'y est pas.
+  3. **Démarrage** : l'initialisation de l'affichage peut ajouter du temps.
+  4. **Place** : un oculaire est plus volumineux que le bloc du LeBox ; sa position (milieu ou coin) se décide avec la pièce réelle.
+- Premier test sans rien acheter de spécial : afficher l'aperçu sur une télé par la sortie mini-HDMI du Pi (adaptateur mini-HDMI vers HDMI nécessaire), et mesurer fluidité, délai et consommation.
