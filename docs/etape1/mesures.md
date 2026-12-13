@@ -24,7 +24,7 @@ iso = auto
 mode = color
 ```
 
-Valeurs possibles : `shutter` = `auto`, `1/1000`, `1/500`, `1/250`, `1/125`, `1/60`, `1/30`, `1/15`, `1/8`, `1/4`, `1/2`, `1` ; `iso` = `auto`, `100`, `200`, `400`, `800`, `1600`, `3200`, `6400`. Le fichier est lu à chaque démarrage.
+Valeurs possibles : `shutter` = `auto`, `1/1000`, `1/500`, `1/250`, `1/125`, `1/60`, `1/30`, `1/15`, `1/8`, `1/4`, `1/2`, `1` ; `iso` = `auto`, `100`, `200`, `400`, `800`, `1600`, `3200`, `6400` ; `preview` = `auto` (aperçu si un écran est branché) ou `off`. Le fichier est lu à chaque démarrage.
 
 > Rappel : quand tu mets la carte dans le PC, Windows propose de formater un disque. **Toujours Annuler.**
 > Avant de retirer la carte de l'appareil : coupe le courant **quand la LED est fixe** (pas pendant qu'elle clignote).
@@ -90,6 +90,22 @@ Le capteur n'a pas d'obturateur mécanique : il lit l'image ligne par ligne, de 
 
 **À m'envoyer :** les DNG de ces photos (ou au moins 2 de chaque série).
 
+## Procédure 7 — Aperçu en direct sur une télé (avant d'acheter le viseur électronique)
+
+Le programme affiche l'image de la caméra en direct sur un écran branché sur la sortie mini-HDMI du Pi, comme le fera plus tard le micro-écran de l'oculaire.
+
+**Il faut :** un adaptateur ou câble **mini-HDMI vers HDMI** (absent du panier, quelques euros) et une télé ou un écran HDMI.
+
+1. Branche l'écran **avant** d'allumer : l'appareil ne cherche l'écran qu'au démarrage.
+2. Allume. L'image doit apparaître en direct, à peu près quand la LED passe à « prête ». Dans `picturetime.log`, une ligne dit `preview: 1920x1080 on /dev/dri/card0` (taille selon l'écran), ou `preview: off (...)` avec la raison.
+3. **Fluidité** : passe la main devant l'objectif. Note si c'est fluide, un peu saccadé ou très saccadé.
+4. **Retard de l'image** : fais filmer par la caméra un chronomètre au centième sur ton téléphone, puis prends avec un autre téléphone une photo où l'on voit à la fois le téléphone-chronomètre et la télé. L'écart entre les deux chiffres est le retard de l'aperçu. Trois fois.
+5. Refais la **procédure 3** (délai au déclenchement, séries A et B) avec l'écran branché, pour voir si l'aperçu ralentit le déclenchement.
+6. **Consommation** : note le wattmètre écran branché, puis écran débranché (redémarrer entre les deux).
+7. Pour couper l'aperçu sans débrancher : ajoute `preview = off` dans `picturetime.conf`.
+
+**À m'envoyer :** `picturetime.log`, `latency.csv`, `boot.log`, les photos du chronomètre, les valeurs du wattmètre et ton impression de fluidité.
+
 ## Résultats (je remplis ce tableau avec ce que tu m'envoies)
 
 | Mesure | Critère | Résultat | OK ? |
@@ -105,6 +121,9 @@ Le capteur n'a pas d'obturateur mécanique : il lit l'image ligne par ligne, de 
 | Température après 15 min | relevée | | |
 | Durée de lecture du capteur (déformation) | relevée (~90 ms attendus en pleine définition, estimation) | | |
 | Bandes sous LED / néon | vitesses touchées relevées | | |
+| Aperçu : fluidité | impression notée | | |
+| Aperçu : retard de l'image | relevé (≤ 100 ms souhaité, estimation) | | |
+| Aperçu : effet sur le délai au déclenchement et la consommation | relevé | | |
 
 ### Paliers d'optimisation du démarrage
 

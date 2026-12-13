@@ -42,3 +42,14 @@ TEST(Settings, WindowsLineEndingsAndMissingEquals) {
   EXPECT_EQ(*r.settings.iso, 400);
   EXPECT_EQ(r.warnings.size(), 1u);
 }
+
+TEST(Settings, PreviewDefaultsToAutoAndCanBeTurnedOff) {
+  EXPECT_TRUE(pt::parse_settings("").settings.preview);
+  auto off = pt::parse_settings("preview = off\n");
+  EXPECT_FALSE(off.settings.preview);
+  EXPECT_TRUE(off.warnings.empty());
+  EXPECT_TRUE(pt::parse_settings("preview=auto\n").settings.preview);
+  auto bad = pt::parse_settings("preview=maybe\n");
+  EXPECT_TRUE(bad.settings.preview);
+  EXPECT_EQ(bad.warnings.size(), 1u);
+}

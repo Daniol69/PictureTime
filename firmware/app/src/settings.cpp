@@ -77,6 +77,10 @@ ParseResult parse_settings(std::string_view text) {
       if (value == "on") r.settings.bw_push = true;
       else if (value == "off") r.settings.bw_push = false;
       else r.warnings.push_back(where + "invalid bw_push '" + value + "'");
+    } else if (key == "preview") {
+      if (value == "auto") r.settings.preview = true;
+      else if (value == "off") r.settings.preview = false;
+      else r.warnings.push_back(where + "invalid preview '" + value + "'");
     } else {
       r.warnings.push_back(where + "unknown key '" + key + "'");
     }

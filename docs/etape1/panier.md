@@ -12,6 +12,8 @@ https://www.amazon.fr/gp/aws/cart/add.html?ASIN.1=B09KLVX4RT&Quantity.1=1&ASIN.2
 
 - **Kit caméra Arducam IMX477 avec objectif 6 mm CS** (~95,90 €), depuis la page que tu as trouvée : je n'ai pas réussi à retrouver son identifiant Amazon. Vérifie qu'il contient bien la nappe 22→22 broches et qu'il s'agit de la version avec filtre infrarouge (pas « NoIR », pas « IR-Cut auto »).
 
+- **Adaptateur ou câble mini-HDMI vers HDMI** (quelques euros, ajouté le 2026-12-13) : pour tester l'aperçu en direct sur une télé (procédure 7 de `mesures.md`). N'importe quel modèle « mini HDMI mâle vers HDMI femelle » convient.
+
 ## Détail
 
 | Article | Qté | Prix indicatif |

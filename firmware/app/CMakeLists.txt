@@ -19,6 +19,7 @@ add_library(pt_core STATIC
   src/dng_writer.cpp
   src/led_logic.cpp
   src/press_queue.cpp
+  src/preview_layout.cpp
 )
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -29,8 +30,9 @@ target_include_directories(pt_core PUBLIC src)
 if(NOT PT_HOST_ONLY)
   pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
   pkg_check_modules(GPIOD REQUIRED IMPORTED_TARGET libgpiod>=2)
-  add_executable(picturetime src/main.cpp src/hw/capture.cpp src/hw/gpio.cpp)
-  target_link_libraries(picturetime PRIVATE pt_core PkgConfig::LIBCAMERA PkgConfig::GPIOD)
+  pkg_check_modules(DRM REQUIRED IMPORTED_TARGET libdrm)
+  add_executable(picturetime src/main.cpp src/hw/capture.cpp src/hw/gpio.cpp src/hw/drm_preview.cpp)
+  target_link_libraries(picturetime PRIVATE pt_core PkgConfig::LIBCAMERA PkgConfig::GPIOD PkgConfig::DRM)
   install(TARGETS picturetime RUNTIME DESTINATION bin)
 endif()
 
@@ -53,6 +55,7 @@ if(PT_HOST_ONLY)
     tests/dng_writer_test.cpp
     tests/led_logic_test.cpp
     tests/press_queue_test.cpp
+    tests/preview_layout_test.cpp
   )
   target_compile_definitions(pt_tests PRIVATE
     PT_CHECK_DNG_SCRIPT="${CMAKE_CURRENT_SOURCE_DIR}/../../tools/check_dng.py")

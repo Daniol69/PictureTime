@@ -14,6 +14,8 @@ struct Settings {
   std::optional<int> iso;
   ColorMode mode = ColorMode::Color;
   bool bw_push = true;
+  // Live preview on a connected screen (HDMI today, the eyepiece micro-display later). "auto" = on.
+  bool preview = true;
 };
 
 struct ParseResult {

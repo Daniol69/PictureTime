@@ -5,5 +5,6 @@ config BR2_PACKAGE_PICTURETIME_APP
 	select BR2_PACKAGE_LIBCAMERA
 	select BR2_PACKAGE_LIBGPIOD2
 	select BR2_PACKAGE_TIFF
+	select BR2_PACKAGE_LIBDRM # live preview on a screen
 	help
 	  PictureTime camera application.

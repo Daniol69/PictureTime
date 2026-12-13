@@ -73,6 +73,7 @@ CaptureSession::CaptureSession(const Settings& settings) : settings_(settings) {
   order_ = fmt->order;
   packed_ = fmt->packed;
   raw_stream_ = raw.stream();
+  vf_stream_ = vf.stream();
   std::cerr << "raw stream: " << raw.toString() << " stride " << raw.stride << '\n';
 
   allocator_ = std::make_unique<FrameBufferAllocator>(camera_);
@@ -158,6 +159,7 @@ void CaptureSession::stop() {
   running_ = false;
   camera_->stop();
   camera_->requestCompleted.disconnect(this);
+  on_screen_ = nullptr;
 }
 
 CapturedFrame CaptureSession::copy_frame(Request* request, const FrameInfo& info) {
@@ -211,8 +213,27 @@ void CaptureSession::on_request_completed(Request* request) {
   cv_.notify_all();
 
   if (!running_) return;
+  if (preview_ && show_preview(request)) {
+    // The new frame is on screen: the one it replaced can go back to the camera.
+    std::swap(request, on_screen_);
+    if (!request) return;
+  }
   request->reuse(Request::ReuseBuffers);
   camera_->queueRequest(request);
+}
+
+bool CaptureSession::show_preview(Request* request) {
+  const StreamConfiguration& cfg = config_->at(1);
+  FrameBuffer* buffer = request->findBuffer(vf_stream_);
+  if (!buffer || buffer->planes().size() < 3) return false;
+  YuvPlane planes[3];
+  for (int i = 0; i < 3; ++i) {
+    const FrameBuffer::Plane& p = buffer->planes()[i];
+    planes[i].fd = p.fd.get();
+    planes[i].offset = p.offset;
+    planes[i].pitch = i == 0 ? cfg.stride : cfg.stride / 2;
+  }
+  return preview_->show(planes, cfg.size.width, cfg.size.height);
 }
 
 }  // namespace pt

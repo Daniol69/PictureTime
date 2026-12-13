@@ -13,6 +13,7 @@
 
 #include "dng_writer.h"
 #include "exposure.h"
+#include "hw/drm_preview.h"
 #include "settings.h"
 
 namespace pt {
@@ -33,6 +34,10 @@ class CaptureSession {
   CaptureSession(const CaptureSession&) = delete;
   CaptureSession& operator=(const CaptureSession&) = delete;
 
+  // Shows the small processed stream live on this screen (call before start()). The frame on
+  // screen keeps its buffers until the next one replaces it.
+  void set_preview(DrmPreview* preview) { preview_ = preview; }
+
   void start();
   // Blocks until `count` requests have completed since start(); false on timeout.
   bool wait_completed(int count, std::chrono::milliseconds timeout);
@@ -43,6 +48,7 @@ class CaptureSession {
  private:
   void on_request_completed(libcamera::Request* request);
   CapturedFrame copy_frame(libcamera::Request* request, const FrameInfo& info);
+  bool show_preview(libcamera::Request* request);
 
   Settings settings_;
   std::unique_ptr<libcamera::CameraManager> manager_;
@@ -52,6 +58,9 @@ class CaptureSession {
   std::vector<std::unique_ptr<libcamera::Request>> requests_;
   std::map<int, std::pair<uint8_t*, size_t>> mapped_;  // dmabuf fd -> mapping
   libcamera::Stream* raw_stream_ = nullptr;
+  libcamera::Stream* vf_stream_ = nullptr;
+  DrmPreview* preview_ = nullptr;
+  libcamera::Request* on_screen_ = nullptr;  // completion thread only
   BayerOrder order_ = BayerOrder::RGGB;
   bool packed_ = true;
   std::atomic<bool> running_{false};

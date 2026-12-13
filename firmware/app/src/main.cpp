@@ -11,6 +11,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -19,6 +20,7 @@
 #include "dng_writer.h"
 #include "exposure.h"
 #include "hw/capture.h"
+#include "hw/drm_preview.h"
 #include "hw/gpio.h"
 #include "settings.h"
 #include "shot_log.h"
@@ -132,7 +134,19 @@ int main() {
     for (const auto& name : pt::stale_temp_files(list_names(dcim))) fs::remove(dcim / name, ec);
 
     pt::ShutterButton button(kGpioChip, kShutterLine);
+    // Declared before the camera so that it outlives it: the camera's last frames may still be on screen.
+    std::unique_ptr<pt::DrmPreview> preview;
+    if (settings.preview) {
+      std::string why;
+      preview = pt::DrmPreview::open(why);
+      if (preview)
+        std::cerr << "preview: " << preview->screen_width() << 'x' << preview->screen_height() << " on "
+                  << preview->device() << '\n';
+      else
+        std::cerr << "preview: off (" << why << ")\n";
+    }
     pt::CaptureSession camera(settings);
+    camera.set_preview(preview.get());
     camera.start();
     if (!camera.wait_completed(3, seconds(5)))  // let auto-exposure settle
       throw std::runtime_error("camera delivers no frames");
