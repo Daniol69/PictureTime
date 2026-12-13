@@ -320,3 +320,11 @@ Le capteur IMX477 n'a pas d'obturateur mécanique : obturateur électronique dé
 - Pas de dragonne. Poignée et appui-pouce : à trancher sur la maquette v3, où ils sont amovibles.
 - Finition préférée : argent (aluminium anodisé incolore, pour garder la teinte sans traces d'oxydation).
 - Voir `docs/concepts/v3/`. L'implantation intérieure reste valide.
+
+### 11.4 Mise au point sans voir l'image (question du 2026-12-13, à trancher)
+
+Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple à la plus lourde :
+- **Repères de distance et de profondeur de champ** sur la bague (déjà prévu). Objectif 6 mm, cercle de confusion 0,005 mm : hyperfocale 2,6 m à f/2,8 (net de 1,3 m à l'infini), 3,6 m à f/2 (1,8 m à l'infini), 6 m à f/1,2 (3 m à l'infini). La mise au point à l'estime suffit pour la rue ; le point faible est le sujet proche, la nuit, à pleine ouverture.
+- **Témoin de netteté dans le viseur (proposé)** : une petite LED visible au bord du champ du viseur s'allume quand le centre de l'image est net. Le Pi calcule la netteté sur le flux 640 × 480 qui tourne déjà. Coût de quelques euros, consommation négligeable, pas d'écran. À prototyper à l'étape 1 avec la LED de la carte.
+- **Viseur électronique** (micro-écran OLED 0,39" et lentille d'oculaire, dans le viseur central de la v3) : montre l'image réelle, agrandissement possible pour la mise au point, plus lumineux la nuit. Contre : c'est un écran, environ 85 à 220 $ le module avec sa carte (annonces, non vérifié), place et consommation à vérifier, charge de calcul en plus pour le Pi. Option si le témoin ne suffit pas.
+- **Viseur reflex à miroir : impossible ici.** Le tirage de la monture CS (12,5 mm) ne laisse pas la place d'un miroir, et l'image du capteur (6 × 5 mm) serait minuscule et sombre dans un viseur.
