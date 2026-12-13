@@ -18,3 +18,18 @@ Ce ne sont **pas** de vraies photos : ce sont des images générées par IA (Leo
 - la finition est celle d'un produit industriel : une première version faite main (corps imprimé, gainage collé, capot en tôle) aura des arêtes moins parfaites ;
 - sur `terrasse-nuit.jpg`, l'enseigne lumineuse porte un faux mot.
 - sur `echelle-objets.jpg`, l'appareil est environ 30 % trop grand par rapport au smartphone (il devrait être à peine moins haut que le téléphone n'est large) ; la carte bancaire est à peu près à la bonne taille. Pour l'échelle exacte, voir `docs/concepts/echelle.png`.
+
+## Version 2 (design retenu), générées le 2026-12-13
+
+À partir des rendus 3D de la v2 (`docs/concepts/elegance/`) :
+
+| Fichier | Scène |
+|---|---|
+| `v2-studio.jpg` | Noir, de face, sur ardoise |
+| `v2-terrasse-nuit.jpg` | Noir, sur une table de café la nuit |
+| `v2-rue-nb.jpg` | Noir, en main, la nuit, noir et blanc |
+| `v2-dessus-table.jpg` | Noir, vu de dessus avec ses accessoires |
+| `v2-argent-studio.jpg` | Argent, de face |
+| `v2-argent-rue.jpg` | Argent, à la main dans une rue (l'appareil y paraît trop grand) |
+
+Les photos plus haut montrent l'ancien dessin (115 × 70, capot argent sans chanfrein).

@@ -50,7 +50,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   <div class="bar">
     <div class="grp" role="group" aria-label="Modèle">
       <span>Modèle</span>
-      <button id="mProd" aria-pressed="true">Produit fini</button>
+      <button id="mProd" aria-pressed="true">Noir</button>
+      <button id="mArg" aria-pressed="false">Argent</button>
       <button id="mMaq" aria-pressed="false">Maquette</button>
     </div>
     <div class="grp" role="group" aria-label="Style">
@@ -71,12 +72,12 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   </div>
 
   <div class="specs">
-    <div class="card"><b>115 × 70 × 35 mm</b><small>boîtier seul (35 à 38 mm d'épaisseur selon la batterie)</small></div>
-    <div class="card"><b>≈ 123 × 68 × 77 mm</b><small>avec objectif 6 mm, poignée et déclencheur</small></div>
+    <div class="card"><b>115 × 66 × 35 mm</b><small>boîtier seul</small></div>
+    <div class="card"><b>≈ 115 × 74 × 67 mm</b><small>hors tout (largeur × hauteur × profondeur), objectif 6 mm et molettes compris</small></div>
     <div class="card"><b>~340 g</b><small>poids estimé de l'appareil fini, entre 290 et 390 g (non mesuré)</small></div>
     <div class="card"><b>147 × 72 × 8 mm</b><small>smartphone de référence affiché à côté</small></div>
   </div>
-  <p class="note"><b>Produit fini (approximatif)</b> : capot et dessous en aluminium usiné, flancs gainés de simili-cuir, poignée galbée gainée, objectif noir avec ergot de mise au point, molettes métal, déclencheur chromé avec bouton souple rouge, griffe flash au-dessus du viseur intégré. Les matières et couleurs sont indicatives. <b>Maquette</b> : la pièce pleine à imprimer pour la prise en main.</p>
+  <p class="note"><b>Produit fini, design v2</b>, en deux finitions : <b>noir</b> (capot et semelle en aluminium anodisé noir avec un fin chanfrein poli) ou <b>argent</b> (aluminium brut brossé). Commun aux deux : gainage en simili-cuir posé en retrait du métal, poignée effilée (d'une seule pièce avec le corps dans l'appareil final), bague polie autour de l'objectif, cadre poli autour du viseur, molettes métal, déclencheur chromé avec bouton souple rouge. <b>Maquette</b> : la maquette v2 à imprimer pour la prise en main.</p>
   <p class="note">Disposition vue de derrière : viseur en haut à gauche, poignée à droite, déclencheur avec collier OFF · COULEUR · N&amp;B, molettes vitesse puis ISO, griffe ; roue de correction d’exposition à plat dans l’angle arrière droit, appui-pouce en dessous.</p>
 </div>
 
@@ -128,8 +129,8 @@ const CENTER = {x: 57.5, z: 35};
 // Materials per style: [retro, cel].
 const MATS = {
   'aluminium':    [{color: 0xc9ccce, metalness: 0.9, roughness: 0.35}, 0x9aa0a6],
-  'gainage':      [{color: 0x1b1b1b, metalness: 0.0, roughness: 0.9},  0xefe8d8],
-  'anodise-noir': [{color: 0x161617, metalness: 0.5, roughness: 0.45}, 0x3a3d42],
+  'gainage':      [{color: 0x070707, metalness: 0.0, roughness: 0.85},  0xefe8d8],
+  'anodise-noir': [{color: 0x060607, metalness: 0.6, roughness: 0.38}, 0x3a3d42],
   'chrome':       [{color: 0xe8e8e8, metalness: 1.0, roughness: 0.15}, 0xc9ccd0],
   'rouge':        [{color: 0xb3261e, metalness: 0.1, roughness: 0.5},  0xc8371e],
   'verre':        [{color: 0x1d2633, metalness: 0.2, roughness: 0.05}, 0x2a3440],
@@ -192,6 +193,7 @@ function show(name) {
   for (const [k, g] of Object.entries(models)) g.visible = k === name;
   document.getElementById('mProd').setAttribute('aria-pressed', name === 'prod');
   document.getElementById('mMaq').setAttribute('aria-pressed', name === 'maq');
+  document.getElementById('mArg').setAttribute('aria-pressed', name === 'arg');
   applyStyle();
 }
 
@@ -230,8 +232,10 @@ async function getJSON(url) {
   return res.json();
 }
 
-Promise.all([getJSON('produit.json'), getJSON('maquette.json')]).then(([prod, maq]) => {
+Promise.all([getJSON('produit.json'), getJSON('maquette.json'), getJSON('produit-argent.json')]).then(([prod, maq, arg]) => {
   models.prod = makeModel(prod.parts, prod.scale);
+  models.arg = makeModel(arg.parts, arg.scale);
+  scene.add(models.arg);
   models.maq = makeModel([{mat: 'maquette', positions: maq.positions}], maq.scale);
   scene.add(models.prod, models.maq);
   phone = makePhone();
@@ -251,6 +255,7 @@ document.getElementById('sRetro').addEventListener('click', () => setStyle(0));
 document.getElementById('sCel').addEventListener('click', () => setStyle(1));
 document.getElementById('mProd').addEventListener('click', () => show('prod'));
 document.getElementById('mMaq').addEventListener('click', () => show('maq'));
+document.getElementById('mArg').addEventListener('click', () => show('arg'));
 document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => models.prod && view(b.dataset.v)));
 document.getElementById('phone').addEventListener('click', e => {
   if (!phone) return;

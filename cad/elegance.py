@@ -307,3 +307,43 @@ def export_mockup_ballast(out):
     pocket = cq.Workplane("XY").box(82, 25, 35, centered=False).translate((18, 5, -1))
     body = body.cut(pocket)
     cq.exporters.export(body, str(out / "maquette-v2-boitier-lest.stl"), tolerance=0.05, angularTolerance=0.1)
+
+
+def export_viewer_json(out):
+    """produit.json (v2 black, with the polished chamfer as its own part) and maquette.json (v2 mockup)
+    for the 3D page docs/concepts/maquette/viewer/."""
+    import base64
+    import json
+    import numpy as np
+    from functools import reduce
+
+    def quant(shape):
+        verts, tris = shape.val().tessellate(0.08, 0.2)
+        arr = np.array([(verts[i].x, verts[i].y, verts[i].z) for t in tris for i in t], dtype=float)
+        return base64.b64encode(np.round(arr * 20).astype("<i2").tobytes()).decode(), len(tris)
+
+    ps = parts("noir")
+    # Polished chamfer ring: the top plate's outer 1.3 mm band at the very top edge.
+    ring = ps["plaque-dessus"][1].intersect(slab(H - CHAMFER - 0.05, H + 1)).cut(
+        outline(CHAMFER + 0.1))
+    ps["plaque-dessus"] = ("anodise-noir", ps["plaque-dessus"][1].cut(ring))
+    ps["chanfrein-poli"] = ("chrome", ring)
+    data = []
+    for name, (mat, shape) in ps.items():
+        mat = {"alu-noir": "anodise-noir"}.get(mat, mat)
+        pos, _ = quant(shape)
+        data.append({"name": name, "mat": mat, "positions": pos})
+    (out / "produit.json").write_text(json.dumps({"scale": 0.05, "parts": data}))
+
+    data = []
+    for name, (mat, shape) in parts("argent").items():
+        pos, _ = quant(shape)
+        data.append({"name": name, "mat": mat, "positions": pos})
+    (out / "produit-argent.json").write_text(json.dumps({"scale": 0.05, "parts": data}))
+
+    mq = parts("noir")
+    for k in ("verre-viseur", "verre-objectif", "led"):
+        mq.pop(k)
+    body = reduce(lambda a, b: a.union(b), (s for _, s in mq.values()))
+    pos, n = quant(body)
+    (out / "maquette.json").write_text(json.dumps({"scale": 0.05, "count": n * 3, "positions": pos}))

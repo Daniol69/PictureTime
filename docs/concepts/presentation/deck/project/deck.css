@@ -1,0 +1,155 @@
+section {
+  padding: 128px;
+  background: #121214;
+  color: #F3F1EC;
+  font-family: 'Inter', Arial, sans-serif;
+  --soft: #C9C6BF;
+  --accent: #E8705F;
+  --line: #34343A;
+  --panel: #1C1C20;
+}
+section.clair {
+  background: #F3F1EC;
+  color: #121214;
+  --soft: #55555B;
+  --accent: #B8322A;
+  --line: #D3CFC6;
+  --panel: #E7E4DD;
+}
+section.clair2 {
+  background: #E7E4DD;
+  color: #121214;
+  --soft: #4F4F55;
+  --accent: #B8322A;
+  --line: #C9C4BA;
+  --panel: #F3F1EC;
+}
+section.rouge {
+  background: #A82E26;
+  color: #F7F4EE;
+  --soft: #F1DCD6;
+  --accent: #F7F4EE;
+  --line: #C4524A;
+  --panel: #952821;
+}
+h1 {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 120px;
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: -2px;
+}
+h2 {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 48px;
+}
+h3 {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+p {
+  font-size: 28px;
+  line-height: 1.4;
+}
+.lead {
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.note {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.row {
+  display: flex;
+  gap: 32px;
+}
+.photo {
+  object-fit: cover;
+  border-radius: 8px;
+}
+.plan {
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FBFAF7;
+}
+.card {
+  flex: 1;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 32px;
+}
+.card .txt {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.num {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.big {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.cap {
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--soft);
+  margin-top: 16px;
+}
+.list {
+  font-size: 28px;
+  line-height: 1.5;
+  padding-left: 36px;
+}
+.list li {
+  margin-bottom: 10px;
+}
+.ctrl {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.ctrl .n {
+  font-family: 'Jost', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--accent);
+  width: 40px;
+  min-width: 40px;
+}
+.ctrl .txt {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.specs {
+  font-size: 26px;
+}
+.fade {
+  animation: monte 600ms ease-out both;
+}
+@keyframes monte {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
