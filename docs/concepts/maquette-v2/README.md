@@ -1,5 +1,7 @@
 # Maquette de prise en main, v2 (design « élégance », tout noir)
 
+> **Remplacée par la maquette v3** (`docs/concepts/maquette-v3/`), disposition retenue le 2026-12-13.
+
 Remplace la maquette de `docs/concepts/maquette/` (ancien design 115 × 70). Même usage : sentir la forme, la taille et le poids en main, rien ne fonctionne.
 
 | Fichier | Contenu |

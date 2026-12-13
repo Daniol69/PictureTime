@@ -313,3 +313,10 @@ Le capteur IMX477 n'a pas d'obturateur mécanique : obturateur électronique dé
 - **Flash** : il n'éclaire toute l'image que si la pose dure plus longtemps que la lecture, donc vers 1/8 s ou plus lent (déjà noté en section 4). Le Pi déclenche le flash au moment où toutes les lignes sont en pose.
 - **Silence total** au déclenchement : un atout pour la photo de rue. Le clic du microrupteur du déclencheur donne le retour au doigt.
 - Ajouter un vrai obturateur mécanique (obturateur central récupéré, placé entre l'objectif et le capteur) est écarté pour la v1 : place très réduite (12,5 mm de tirage en monture CS), commande électrique à concevoir, risque élevé. La caméra Raspberry Pi à obturateur global (1,6 Mpx) a une définition trop faible.
+
+### 11.3 Disposition v3 (retours de la porteuse, 2026-12-13)
+
+- Viseur et griffe au milieu, au-dessus de l'objectif ; molettes vitesse (Ø 21) et ISO (Ø 14) à gauche vu de derrière ; roue de correction et déclencheur inchangés à droite.
+- Pas de dragonne. Poignée et appui-pouce : à trancher sur la maquette v3, où ils sont amovibles.
+- Finition préférée : argent (aluminium anodisé incolore, pour garder la teinte sans traces d'oxydation).
+- Voir `docs/concepts/v3/`. L'implantation intérieure reste valide.

@@ -96,7 +96,20 @@ def lens():
     return mount.union(barrel).union(ring).union(tab).cut(glass)
 
 
-def parts(finish="argent"):
+# Top layouts. v2: viewfinder at the end (rangefinder style), dials next to the shutter.
+# v3 (2026-12-13, her feedback): viewfinder in the middle, above the lens; speed and ISO dials on the left
+# (seen from the back); compensation wheel unchanged; no strap lugs; grip and thumb rest optional.
+LAYOUTS = {
+    "v2": dict(vf_x=96.0, dials={"vitesse": (43, 16, 23, 6, 24, 0.8), "iso": (71, 17, 17, 3.6, 48, 0.4)},
+               grip=True, rest=True, lugs=True, led_x=70),
+    "v3": dict(vf_x=58.0, dials={"vitesse": (81, 12, 21, 6, 24, 0.8), "iso": (99, 22, 14, 3.6, 40, 0.4)},
+               grip=False, rest=False, lugs=False, led_x=78),
+}
+
+
+def parts(finish="argent", layout="v2", **over):
+    L = dict(LAYOUTS[layout], **over)
+    VF_X = L["vf_x"]
     plate = "aluminium" if finish == "argent" else "alu-noir"
     body = outer_body()
     # Viewfinder windows, wheel slot, strap pockets, tripod: cut in the outer body before splitting.
@@ -107,7 +120,7 @@ def parts(finish="argent"):
     slot = (cq.Workplane("XY").workplane(offset=wz0 - 0.4).center(m.WHEEL_X, yc + 2)
             .rect(m.WHEEL_D + 1, m.WHEEL_D + 4).extrude(m.WHEEL_T + 1.0))
     body = body.cut(front_win).cut(back_win).cut(slot)
-    for x0, x1 in ((-1, 4), (W - 4, W + 1)):
+    for x0, x1 in ((-1, 4), (W - 4, W + 1)) if L["lugs"] else ():
         body = body.cut(cq.Workplane("XY").box(x1 - x0, 7, 10, centered=False).translate((x0, 14 - 3.5, H - 15)))
     body = body.cut(cq.Workplane("XY").center(LENS_X, 17.5).circle(3.2).extrude(4))
 
@@ -118,9 +131,10 @@ def parts(finish="argent"):
         "plaque-dessus": (plate, body.intersect(slab(SEAM, H + 1))),
         "gainage": ("gainage", leather),
         "plaque-dessous": (plate, body.intersect(slab(-1, BOTTOM))),
-        "poignee": ("gainage", grip()),
         "objectif": ("anodise-noir", lens()),
     }
+    if L["grip"]:
+        out["poignee"] = ("gainage", grip())
     # Polished ring around the lens mount, bright frame around the viewfinder window.
     out["bague-monture"] = ("chrome", cq.Workplane("XZ").center(LENS_X, LENS_Z).circle(18.4).circle(17.2)
                             .extrude(1.0).translate((0, INSET, 0)))
@@ -135,8 +149,9 @@ def parts(finish="argent"):
            .edges("|Y").fillet(2.0))
     out["oeilleton"] = ("anodise-noir", rim)
     # Thumb rest under the compensation wheel, kept below the top plate (leather, not metal).
-    out["appui-pouce"] = ("gainage", cq.Workplane("XZ").workplane(offset=-D + INSET).center(24, SEAM - 6)
-                          .rect(16, 9).extrude(-3.0).edges("|Y").fillet(3.5).faces(">Y").edges().fillet(1.2))
+    if L["rest"]:
+        out["appui-pouce"] = ("gainage", cq.Workplane("XZ").workplane(offset=-D + INSET).center(24, SEAM - 6)
+                              .rect(16, 9).extrude(-3.0).edges("|Y").fillet(3.5).faces(">Y").edges().fillet(1.2))
     # Top controls: same places as the current model, dials raised on a thin base.
     SX, SY = 17, 11
     collar = cq.Workplane("XY").workplane(offset=H).center(SX, SY).circle(9).extrude(2.2)
@@ -147,18 +162,17 @@ def parts(finish="argent"):
                           .circle(5).extrude(4).faces(">Z").fillet(1.5))
     out["bouton-souple"] = ("rouge", cq.Workplane("XY").workplane(offset=H + 6.2).center(SX, SY)
                             .circle(4).extrude(1.6).faces(">Z").fillet(1.2))
-    for name, (x, y, d, h, ribs, depth) in {"vitesse": (43, 16, 23, 6, 24, 0.8),
-                                            "iso": (71, 17, 17, 3.6, 48, 0.4)}.items():
+    for name, (x, y, d, h, ribs, depth) in L["dials"].items():
         base = cq.Workplane("XY").workplane(offset=H).center(x, y).circle(d / 2 - 2).extrude(1.0)
         out[f"socle-{name}"] = ("anodise-noir", base)
         out[f"molette-{name}"] = ("aluminium", m.knurled_disc(d, h, ribs=ribs, depth=depth)
                                   .translate((x, y, H + 1.0)))
-    shoe = cq.Workplane("XY").workplane(offset=H).center(96, 17).rect(18.6, 18).extrude(3)
-    out["griffe"] = ("acier", shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(96, 17)
+    shoe = cq.Workplane("XY").workplane(offset=H).center(VF_X, 17).rect(18.6, 18).extrude(3)
+    out["griffe"] = ("acier", shoe.cut(cq.Workplane("XY").workplane(offset=H + 1).center(VF_X, 17)
                                        .rect(12.5, 20).extrude(2)))
     out["roue-correction"] = ("aluminium", m.knurled_disc(m.WHEEL_D, m.WHEEL_T, ribs=30, depth=0.5)
                               .translate((m.WHEEL_X, yc, wz0)))
-    out["led"] = ("verre", cq.Workplane("XZ").workplane(offset=-D + 0.1).center(70, H - 8).circle(1.5).extrude(0.3))
+    out["led"] = ("verre", cq.Workplane("XZ").workplane(offset=-D + 0.1).center(L["led_x"], H - 8).circle(1.5).extrude(0.3))
     return out
 
 

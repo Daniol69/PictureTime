@@ -31,7 +31,10 @@ X0, X1 = e.INSET + WALL, W - e.INSET - WALL          # 2.5 .. 112.5
 Y0, Y1 = e.INSET + WALL, D - e.INSET - WALL          # 2.5 .. 32.5
 Z0, Z1 = e.BOTTOM, H - 2.0                            # floor = bottom plate, ceiling = top plate underside
 LX, LZ = e.LENS_X, e.LENS_Z
-VX, VZ = e.VF_X, e.VF_Z
+LAYOUT = sys.argv[2] if len(sys.argv) > 2 else "v2"      # top layout from elegance.LAYOUTS
+LAY = e.LAYOUTS[LAYOUT]
+VX, VZ = LAY["vf_x"], e.VF_Z
+(SPX, SPY, SPD, *_), (ISX, ISY, ISD, *_) = LAY["dials"]["vitesse"], LAY["dials"]["iso"]
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -69,13 +72,13 @@ COMPONENTS = [
     ("declencheur", "Déclencheur + collier OFF/COULEUR/N&B",
      cyl(17, 11, 16, Z1 - 12, Z1), "estimation", False),
     ("vitesse", "Molette vitesse : capteur magnétique + cran à bille",
-     cyl(43, 16, 20, Z1 - 9, Z1), "estimation", False),
+     cyl(SPX, SPY, SPD - 3, Z1 - 9, Z1), "estimation", False),
     ("iso", "Molette ISO : capteur magnétique + cran à bille",
-     cyl(71, 17, 15, Z1 - 8, Z1), "estimation", False),
+     cyl(ISX, ISY, ISD - 2, Z1 - 8, Z1), "estimation", False),
     ("roue", "Roue de correction : petit circuit capteur sous la roue",
      box(5, 17, 24, Y1 - 2, Z1 - 8, Z1 - 4), "estimation (circuit à dessiner)", False),
     ("led", "LED d'état au dos",
-     {"kind": "ledx", "c": (70, H - 8), "d": 5, "y": (28.5, D)}, "fiche", True),
+     {"kind": "ledx", "c": (LAY["led_x"], H - 8), "d": 5, "y": (28.5, D)}, "fiche", True),
     ("trepied", "Écrou de trépied 1/4\" (insert laiton)",
      cyl(LX, 17.5, 10, 0, 9), "fiche", True),
     ("thermique", "Plaque alu de dissipation : Pi -> dos -> semelle métal",
@@ -85,6 +88,8 @@ COMPONENTS = [
     ("dragonne-d", "Logement de dragonne (côté viseur)",
      box(X1 - 3, X1, 9, 19, H - 16, H - 4), "fiche (modèle v2)", False),
 ]
+if not LAY["lugs"]:
+    COMPONENTS = [c for c in COMPONENTS if not c[0].startswith("dragonne")]
 
 
 def interior():
@@ -182,8 +187,8 @@ def draw(out):
     fig.text(0.52, 0.36, "\n".join(lines[half:]), fontsize=9, va="top")
     fig.text(0.03, 0.05, "Les formes qui se recouvrent sur un dessin sont à des hauteurs ou profondeurs différentes : "
              "le contrôle des chevauchements est fait en 3D par le script.", fontsize=9, color="#555")
-    fig.suptitle("PictureTime v2 (115 x 66 x 35 mm) : implantation intérieure. Pointillés : volume utile.", fontsize=13)
-    fig.savefig(out / "interieur-plan.png", bbox_inches="tight", facecolor="white")
+    fig.suptitle(f"PictureTime {LAYOUT} (115 x 66 x 35 mm) : implantation intérieure. Pointillés : volume utile.", fontsize=13)
+    fig.savefig(out / ("interieur-plan.png" if LAYOUT == "v2" else f"interieur-plan-{LAYOUT}.png"), bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
