@@ -76,3 +76,15 @@ Pour réduire : une seule carte microSD de 32 Go (~50 € de moins), pas de char
 ## Ne pas acheter maintenant
 
 Viseur électronique (plan à demander d'abord), capteurs AS5600 et aimants, capteur d'œil, griffe flash, capot et molettes usinés, cartes sur mesure, jetable AgfaPhoto (abandonné).
+
+## Précisions après vérification des fiches choisies (2026-12-14)
+
+- **Adaptateur série** AYWHP CP2102 HW-598 (lot de 2) : convient. Ne relier que GND, TX, RX au Pi ; jamais ses broches 5 V / 3V3.
+- **Wattmètre** AYWHP « 2 en 1 » USB-A / USB-C (3,6–36 V, 0–8 A) : convient si l'entrée et la sortie USB-A sont présentes (chaîne : chargeur USB-A → wattmètre → câble à interrupteur → Pi). Un avis signale qu'on ne peut pas mélanger entrée d'une norme et sortie de l'autre.
+- **LED** 5 mm, lot de 200 : convient, mais **sans résistances** : ajouter un assortiment de résistances ¼ W (330 Ω pour la LED ; 1 kΩ et 10 kΩ utiles plus tard). Prendre une LED rouge ou verte (une bleue ou blanche serait très faible en 3,3 V avec 330 Ω).
+- **Boutons** VooGenzek 6 × 6 mm, 100 pièces : conviennent.
+- **Inserts** QUTIASE 360 pièces : conviennent. Utiliser M2 × 4 (Ø 3,2) pour la caméra et M2,5 × 5 (Ø 3,5) pour le Pi. La coque d'essai doit être adaptée (plots plus larges, trous de 3,0 et 3,3 mm environ).
+- **Vis** : M2 × 6 (caméra) et M2,5 × 6 (Pi). Si l'assortiment « M2–M5 » ne contient pas de M2,5, prendre un sachet M2,5 × 6 à part.
+- **Barrette** : un seul morceau de 3 broches suffit (broches 6, 8, 10 pour l'adaptateur série) ; n'importe quelle barrette mâle sécable 2,54 mm.
+- **Mini-HDMI** : le Pi a une prise mini-HDMI femelle. Soit un câble mini-HDMI mâle → HDMI mâle (direct vers la télé), soit un adaptateur court mini-HDMI mâle → HDMI femelle + un câble HDMI existant. Éviter l'embout rigide qui fait levier sur la prise du Pi.
+- **Câble micro-USB données** : micro-USB mâle (côté Pi, prise marquée « USB », pas « PWR ») → USB-A mâle ou USB-C mâle selon les prises de l'ordinateur.
