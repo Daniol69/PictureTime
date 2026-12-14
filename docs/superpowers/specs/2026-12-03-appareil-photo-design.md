@@ -385,3 +385,8 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
   - **Version « liaison »** d'abord : les modules déjà validés (RP2040-Zero, module de charge) sont soudés sur la carte comme des composants. Peu de risque, la carte remplace surtout les fils.
   - **Version intégrée** ensuite, seulement si la place l'exige : puces soudées directement (charge, microcontrôleur). La partie charge de batterie reprend alors à l'identique un schéma de référence du fabricant.
 - Préalable : valider chaque fonction avec les modules du commerce (étape 2), puis dessiner les cartes. Fabrication et montage des composants par un service en ligne (JLCPCB ou équivalent), commande passée par le porteur. Prévoir au moins deux tours de fabrication.
+
+### 11.11 Pas de poignée, prise à deux mains (décision de la porteuse, 2026-12-14)
+
+- Ni poignée ni appui-pouce : inutiles sur un appareil petit et léger.
+- Prise : une main de chaque côté, pouces dessous, doigts dessus. Conséquences : index droit sur le déclencheur ; doigts de la main gauche sur les molettes vitesse et ISO (cohérent avec la disposition v3) ; dessous lisse et arrondi, sans ouverture sous les pouces (prises sur les tranches, insert de trépied centré) ; roue de correction au dos à juger sur la maquette (le pouce droit doit remonter pour l'atteindre).
