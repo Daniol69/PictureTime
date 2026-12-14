@@ -96,3 +96,24 @@ Viseur électronique (plan à demander d'abord), capteurs AS5600 et aimants, cap
 - **Bouton souple Stalora** (lot de 6, ~9 €) : convient pour la v1 (choisir le look, mesurer le filetage) ; diamètre non indiqué : vérifier ≤ 11 mm. Matière annoncée tantôt aluminium, tantôt laiton.
 - **Pistons à bille Fafeicy M3 × 8** (10 pièces, ~11,60 €) : conviennent ; force du ressort non indiquée, c'est le banc d'essai qui dira. Livraison annoncée après Noël.
 - **Prise USB-C** à la place de la SparkFun BOB-17110, introuvable : Adafruit 4090 « USB C Breakout Board - Downstream Connection » (Pimoroni, Kubii…) ou une carte générique « USB-C 16 broches » **avec D+ et D− sorties et résistances 5,1 kΩ sur CC**. Éviter les cartes « 6 broches » (courant seulement, pas de données).
+
+## État du panier du porteur (2026-12-14) et manquants
+
+Choix : déclencheur à deux étages seulement (pas d'Omron D2F).
+
+- **Alps SKRNPEE010 : composant à souder en surface**, 6,0 × 6,0 × 0,9 mm, course totale 0,4 mm (1er étage 0,25 mm à 0,59 N, 2e à 1,57 N), 100 000 cycles. Pas de pattes : souder des fils fins sur ses plages est délicat. En prendre 3 à 5 (quelques € pièce). Il trouvera sa vraie place sur la future carte sur mesure.
+- **Grayhill 94HBB16RAT** : 3 pièces. Vérifier à réception l'orientation de l'axe (version « angle droit » possible : axe parallèle à la carte).
+- Mouser : vérifier le seuil de port gratuit affiché dans le panier ; en dessous, le port peut coûter autant que les pièces.
+
+Manquants (en supposant que les 10 articles Amazon du panier sont : Pi Zero 2 W, CP2102, wattmètre, LED, boutons, inserts, RP2040, Lipo Rider Plus, boutons souples, pistons à bille) :
+1. **Kit caméra Arducam IMX477 + objectif 6 mm** (indispensable).
+2. Carte microSD (au moins une).
+3. Alimentation du Pi : câble USB-A → micro-USB à interrupteur, et un chargeur 5 V ≥ 2,4 A si tu n'en as pas.
+4. Câble ou adaptateur mini-HDMI → HDMI.
+5. Câble micro-USB données (s'il n'y en a pas à la maison).
+6. Résistances (330 Ω pour la LED) ; ou remplacer le lot de LED par l'assortiment LED + résistances.
+7. Fils dupont, barrette mâle sécable.
+8. Fil à souder, tresse à dessouder, fil fin + gaine (si tu n'en as pas déjà).
+9. Vis M2 × 6 et M2,5 × 6.
+10. Pied à coulisse numérique.
+11. Batterie Ampul.eu 104050 (autre site).
