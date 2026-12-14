@@ -16,7 +16,7 @@ Le jetable AgfaPhoto (viseur optique) ne sert plus : à annuler s'il n'est pas e
 | Alps SKRNPEE010 (déclencheur à deux étages) | 2 | quelques € (estimation) | Déclencheur à mi-course |
 | Omron D2F-01F (microrupteur) | 2 | ~1 € pièce | Déclencheur simple, pour comparer |
 | Pistons à bille M3 (lot) | 1 lot | ~10 € | Banc d'essai du clic |
-| Bouton souple à visser (au choix de la porteuse) | 1 | ~10–20 € | Le choisir, et mesurer le filetage |
+| Bouton souple à visser, filetage standard, **Ø 11 mm max, profil bas** (JJC SRB-C11, Artisan Obscura petit modèle, Vello) ; couleur au choix de la porteuse (il cache l'accent rouge du déclencheur : rouge, ou accent déplacé) | 1 | ~10–25 € | Le choisir, et mesurer le filetage |
 | Inserts laiton à chaud M2 et M2,5 (sachets) + vis M2 × 6 et M2,5 × 6 | 1 de chaque | ~15–20 € | Fixer caméra, Pi et pièces dans la coque |
 | Waveshare RP2040-Zero | 1 | ~5 € | Microcontrôleur (lecture des molettes) |
 | Module IP5306 USB-C, **le modèle de la photo du fichier 3D** (25 × 20 mm) | 2 | ~3–5 € pièce | Charge + 5 V |
