@@ -348,3 +348,13 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
 - L'heure est gardée sans pièce de plus par le microcontrôleur, qui reste alimenté par la batterie même appareil éteint (horloge interne du RP2040) ; il la transmet au Pi au démarrage. Elle n'est perdue que si la batterie se vide complètement ou est débranchée.
 - Dans ce cas, l'appareil repart de la dernière heure enregistrée sur la carte : les dates sont fausses, mais les photos restent dans l'ordre (le nom des fichiers, PT_00001, PT_00002…, ne dépend pas de l'heure).
 - Le réglage de l'heure par le fichier `HEURE` reste possible, pour qui voudrait des dates justes.
+
+### 11.7 Viseur électronique fluide (exigence du porteur, 2026-12-14)
+
+- Exigence : un aperçu à 30 images/s au moins ; 10 images/s est jugé trop saccadé.
+- Le capteur IMX477 sur un Pi (2 voies CSI) donne 10 images/s en pleine définition, 40 images/s en 2028 × 1520 (2 × 2), 50 en 2028 × 1080, 120 en 1332 × 990. L'aperçu fluide impose donc un mode réduit pendant la visée.
+- Trois voies, à départager par la mesure à l'étape 1 :
+  1. **Visée en mode réduit (40 img/s), bascule en pleine définition à l'appui.** Même matériel. Inconnue : la durée de la bascule sur le Pi Zero 2 W ; si elle dépasse ~0,2 s, le délai au déclenchement devient gênant pour la rue. Atténuation : déclencheur sensible au toucher qui bascule dès que le doigt se pose.
+  2. **Tout en mode réduit : photos de 3 Mpx**, fluides et instantanées, moins de bruit la nuit (pixels regroupés) mais définition limitée.
+  3. **Changer de plateforme** (Pi 5 ou Compute Module 5, connecteur 4 voies) avec un capteur plus rapide et plus grand : IMX585 (8 Mpx, 1/1,2", ~30 img/s en pleine définition d'après une source, à vérifier, carte StarlightEye plus vendue) ou IMX283 (20 Mpx, 1", ~18 img/s seulement). Conséquences estimées : 4 à 6 W au lieu de ~1,5 W, batterie 3 à 4 fois plus grosse, boîtier vers 130 × 75 × 45 mm et ~500 g, refroidissement, nouveaux objectifs, +250 à 450 €.
+- Ordre retenu : mesurer la voie 1 sur le matériel de l'étape 1 avant toute décision d'achat.
