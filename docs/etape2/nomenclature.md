@@ -162,3 +162,20 @@ Restent à dessiner sur mesure, faute de pièce du commerce : capot (avec bosse)
 - **Viseurs électroniques candidats** (aucun ne publie de plan, à demander) : YX Microdisplay HMX039 (1024 × 768, oculaire, HDMI, ~189 $) ; Tindie (1024 × 768 + optique, 163 $) ; Hicenda (184–286 $) ; Displayman 0,40" 1440 × 1080, carte mini-HDMI, dégagement oculaire 25 mm, champ 32°, sur devis ; micro-OLED 0,39–0,4" 1280 × 960 HDMI avec oculaire (type EVFCamera), vendeur à trouver.
 - **Griffe flash :** au sommet de la bosse du viseur, au-dessus de l'objectif (disposition des appareils à viseur central).
 - **Molettes à 16 positions Grayhill pour les trois molettes :** possible si chaque molette a au plus 16 positions (correction : ±2 IL au tiers ou ±3 IL au demi = 13 positions). Rotation sans butée : butée à ajouter dans notre molette si besoin. Supprime capteurs AS5600, aimants et pistons à bille. À juger en main (~5 € la pièce).
+
+## Ce qu'on retient du projet EVFCamera (lecture du 2026-12-14)
+
+Pas de licence publiée : le code n'est pas réutilisable tel quel, seules les idées le sont.
+- Même stratégie que notre voie 1 : visée en mode réduit 2028 × 1520 (pixels regroupés), affichage 1280 × 960 par DRM/KMS, bascule de mode du capteur pour chaque photo (`switch_mode`) puis retour. Aucun chiffre publié de délai, de cadence, de démarrage ni de consommation.
+- Forçage du mode de l'écran dans `cmdline.txt` : `video=HDMI-A-1:1280x960@60D`, utile si la carte du viseur annonce mal ses modes.
+- Mode « loupe » 5× / 10× sur le centre de l'image pour faire la mise au point : à reprendre (un bouton, image agrandie dans le viseur).
+- Informations superposées dans le viseur (vitesse, ISO…) rafraîchies 5 fois par seconde : option possible, à discuter (l'idée de départ est un viseur sans informations).
+- Jauge de batterie MAX17048 (Adafruit 5580) et capteur d'œil VCNL4040 prévus plus tard ; charge Adafruit bq25185 + boost 5 V (6106).
+- Objectifs monture C d'occasion de vidéosurveillance : Fujinon-TV 9 mm f/1,4 (≈ 50 mm équivalent) et 17 mm f/1,7.
+- Carte mère maison (KiCad, 110,5 × 55 mm) portant le Pi sur connecteur, la charge, la jauge et les boutons : piste pour une v2 avec moins de fils.
+
+## Molettes : avis sur les encodeurs « à cran dur »
+
+- Grayhill 94H : cran discret et léger (petit commutateur réglé au tournevis), comme on s'y attendait. Bon pour la maquette, pas pour le toucher final.
+- Encodeurs Bourns PEC11H, Alps EC11E « fort couple », Grayhill 62AG : beau cran, mais **incrémentaux** (ils comptent des pas, ne connaissent pas leur position). Molette tournée appareil éteint ou batterie vide = gravure et réglage décalés. Écartés pour des molettes gravées.
+- Retenu : position absolue (AS5600 + aimant, ou Grayhill 94H) **plus** notre propre cran à bille sur une roue métal sous une molette métal. Variante simple : Grayhill 94H pour la lecture + cran à bille extérieur aligné sur ses 16 positions, qui masque son cran léger.
