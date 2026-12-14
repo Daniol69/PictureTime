@@ -129,3 +129,28 @@ Le budget estimé passe d'environ 500–750 € à **environ 620–900 €**. Le
 ## Piste : pièces d'un vieil argentique (2026-12-14)
 
 Un boîtier « pour pièces » (hors d'usage) peut fournir molette de vitesse, déclencheur fileté (ce qui règle la question de la norme ISO 6053), griffe flash, voire molette ISO (« ASA ») ou de correction selon le modèle. À garder : la pièce visible et son axe ; on ajoute dessous l'aimant, le capteur AS5600 et un cran à bille, car le cran d'origine est le plus souvent dans le mécanisme de l'appareil. Le logiciel s'adapte aux graduations (table angle → valeur par molette). À éviter : démonter un appareil qui fonctionne encore. Objectifs et viseur optique de l'argentique : inutilisables ici (champ ×5,6 environ, pas de mise au point visible). La CAO sera adaptée aux cotes des pièces récupérées.
+
+## Pièces du commerce à cotes connues (pour dessiner la maquette sur du réel)
+
+Principe (décision du porteur, 2026-12-14) : acheter le maximum de pièces dont le fabricant publie un modèle 3D ou un plan coté, et ne dessiner sur mesure que ce qui n'existe pas. Fichiers rangés dans `docs/etape2/plans/`.
+
+| Pièce | Référence | Source des cotes | Cotes retenues | État |
+|---|---|---|---|---|
+| Pi Zero 2 W | Raspberry Pi | Plan officiel (`docs/etape1/plans/`) | 65 × 30, trous M2,5 à 58 × 23 | Exact |
+| Caméra | Arducam IMX477 B0240 | Modèle 3D fourni par le porteur | Carte 38 × 38, trous M2 à 34 mm | Exact |
+| Microcontrôleur | Waveshare RP2040-Zero | Modèle 3D officiel (`waveshare-rp2040-zero.step.xz`) + plan coté | 18,0 × 24,7 × 5,3 mm (avec USB-C) | Exact |
+| Charge + 5 V (option A) | Waveshare UPS HAT (C) | Modèle 3D officiel (`waveshare-ups-hat-c.step`) | 65 × 30, trous 3,0 mm, se fixe sous le Pi par ressorts de contact | Carte exacte ; hauteur des ressorts et du connecteur à mesurer (le modèle 3D est plat) |
+| Charge + 5 V (option B) | Module IP5306 USB-C | Annonces de vendeurs, variables | ~19 × 22 à 20 × 25 mm | **Pas de plan fiable** : à mesurer à réception |
+| Déclencheur | Omron D2F-01F | Fiche Omron (`omron-d2f.pdf`) ; modèle 3D téléchargeable chez Omron | 12,7 × 5,7 mm, trous Ø 2 mm à 6,5 mm d'entraxe, course 0,5 mm | Exact |
+| Molette vitesse (secours) | Adafruit 5528 | Fiche produit | Ø 20 × 12,5 mm, alésage 6 mm, vis 2 mm | Exact (fiche) |
+| Molette ISO (secours) | Same Sky SAK-023 (ou SAK-003/004) | Plan sur la fiche DigiKey | Ø ~14,5–14,9 × 12,65–14 mm, axe 6 mm méplat | Plan à relever |
+| Molette 16 crans toute faite (essai) | Grayhill 94HBB16RAT, codée 16 positions, cran intégré | Plan Grayhill | ~10,9 × 10,2 × 7,2 mm, broches au pas de 2,54 | Plan à relever ; toucher à juger |
+| Piston à bille (cran) | Kipp K0310 M3 / M4 ou RS | Plan fabricant | Selon longueur choisie | Exact |
+| Aimant | Radial Magnets 9042 | Fiche | Ø 6 × 2,5 mm | Exact |
+| Capteurs AS5600 / VCNL4040 | Adafruit | Fichiers de circuit publiés par Adafruit | ~25 × 18 mm (format habituel, à relever) | À relever |
+| Prise USB-C | SparkFun BOB-17110 | Plan SparkFun | à relever | À relever |
+| Batterie | Ampul 104050 2 400 mAh | Annonce | 10 × 40 × 50 nominal (+ jeu 0,5–1 mm par face) | Cotes nominales ; mesurer à réception |
+| Griffe flash | Norme ISO 518 ; JJC JSC-2 | Norme payante ; pas de plan JJC | Rainure ~18,6 × 2 mm, contact central Ø 5 mm | À mesurer sur la pièce |
+| Viseur électronique | YX Microdisplay HMX039 | **Aucun plan publié** | — | Plan à demander au vendeur |
+
+Restent à dessiner sur mesure, faute de pièce du commerce : capot (avec bosse), faces gravées des molettes si l'on n'utilise pas les boutons du commerce, roues crantées (tôle inox découpée au laser), axes des molettes, déclencheur fileté.
