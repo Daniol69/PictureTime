@@ -1,6 +1,6 @@
 # Nomenclature de l'appareil final (v3, viseur électronique)
 
-**Mise à jour du 2026-12-14 (spec 11.9) :** plus d'heure du tout (RV-3028 retirée), pas de bouton souple vissé, bosse de viseur acceptée, mode clé USB automatique au branchement.
+**Mise à jour du 2026-12-14 (spec 11.9) :** plus d'heure du tout (RV-3028 retirée), déclencheur fileté pour bouton souple (comme les argentiques), bosse de viseur acceptée, mode clé USB automatique au branchement.
 
 Recherche du 2026-12-14. Elle remplace, pour les pièces qu'elle cite, les lignes correspondantes de `pieces.md`, écrites avant le viseur électronique et la disposition v3.
 
@@ -21,7 +21,7 @@ Recherche du 2026-12-14. Elle remplace, pour les pièces qu'elle cite, les ligne
 | Lecture des 3 molettes | 3 × AS5600 (ou AS5600L) + 3 aimants diamétraux 6 × 2,5 mm | ~3–8 $ + ~0,6 $ par molette |
 | Crans des molettes | Pistons à bille M3 (ou bille Ø 3 mm + ressort dans un logement imprimé) | ~1 € pièce (estimation) |
 | Molettes | Les trois gravées et usinées avec le capot ; secours pour la vitesse : bouton alu Ø 20 mm (Adafruit 5528), sans graduations | avec le capot / ~6 $ |
-| Déclencheur | Microrupteur Omron D2F-01F + bouton métal usiné avec le capot (pas de bouton souple vissé) | ~0,5–1,2 $ |
+| Déclencheur | Microrupteur Omron D2F-01F + bouton métal usiné avec le capot, fileté au centre (norme ISO 6053) pour un bouton souple | ~0,5–1,2 $ + bouton souple ~10–20 $ |
 | Capteur d'œil (optionnel) | Adafruit VCNL4040 (4161) | ~6 $ |
 | Griffe flash | Adaptateur JJC JSC-2 démonté + optocoupleur PC817 | ~5 € + ~0,3 € |
 | Inserts | Inserts laiton à chaud M2 et M2,5 (CNC Kitchen, vendus par Prusa) ; insert 1/4" pour le trépied | ~10–15 € les sachets (estimation) |
