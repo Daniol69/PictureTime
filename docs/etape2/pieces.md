@@ -2,6 +2,8 @@
 
 But : chiffrer le budget réel et repérer les références **avant** d'acheter. **Rien n'est à commander maintenant** : on attend le verdict de l'étape 1, et deux choix restent ouverts (en fin de document).
 
+**Mise à jour du 2026-12-14 :** la liste à jour des pièces manquantes (viseur électronique, charge, horloge sans pile, molettes, capteurs) est dans `nomenclature.md`. Elle remplace les lignes de ce document qui la contredisent, notamment le viseur optique et le PowerBoost.
+
 Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une ligne marquée « estimation » n'a pas de prix vérifié.
 
 ## Déjà achetées à l'étape 1 (rappel)
@@ -21,7 +23,7 @@ Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une li
 | Pièce | Référence repérée | Prix | Remarque |
 |---|---|---|---|
 | 2e objectif 8 mm CS (≈ 44 mm éq.) | Arducam 8 mm CS (plusieurs versions : choisir celle « manual focus **and adjustable aperture** », format ≥ 1/2,3") | ~17–25 € | Vérifier qu'il a une vraie bague de diaphragme. |
-| Viseur | TTArtisan 35 mm (viseur externe optique, 25 g) | ~50 € | Voir « Le viseur » plus bas. |
+| ~~Viseur~~ | ~~TTArtisan 35 mm (viseur externe optique, 25 g)~~ | ~~~50 €~~ | Remplacé par un viseur électronique (spec 11.5, `nomenclature.md`). |
 
 ### Commandes
 
@@ -39,7 +41,7 @@ Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une li
 | Pièce | Référence repérée | Prix | Remarque |
 |---|---|---|---|
 | Microcontrôleur | RP2040-Zero (Waveshare) ou équivalent | ~5 € | Lit les molettes, pilote l'alimentation. |
-| Charge USB-C + 5 V | Adafruit PowerBoost 1000C (broche « EN » pour couper le 5 V) ; ou module IP5306 bon marché | ~25 € / ~3 € | Le PowerBoost permet de charger pendant l'utilisation. |
+| Charge USB-C + 5 V | Module IP5306 (2,4 A) ou Waveshare UPS HAT (C) | ~3–5 € / ~20 € | Le PowerBoost 1000C (1 A) est trop juste avec le viseur électronique, voir `nomenclature.md`. |
 | Batterie | LiPo 1S ~2 500 mAh avec protection, format 104050 (10 × 40 × 50 mm) | ~10–15 € (estimation) | À confirmer après la mesure de consommation de l'étape 1. |
 | ~~Module horloge~~ | ~~DS3231 mini + pile CR1220~~ | ~~~4 €~~ | Retiré le 2026-12-14 : l'heure est gardée par le microcontrôleur (spec 11.6). |
 | Divers | Inserts filetés M2/M3, vis, fils, gaine, connecteurs | ~15 € | |

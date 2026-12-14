@@ -358,3 +358,10 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
   2. **Tout en mode réduit : photos de 3 Mpx**, fluides et instantanées, moins de bruit la nuit (pixels regroupés) mais définition limitée.
   3. **Changer de plateforme** (Pi 5 ou Compute Module 5, connecteur 4 voies) avec un capteur plus rapide et plus grand : IMX585 (8 Mpx, 1/1,2", ~30 img/s en pleine définition d'après une source, à vérifier, carte StarlightEye plus vendue) ou IMX283 (20 Mpx, 1", ~18 img/s seulement). Conséquences estimées : 4 à 6 W au lieu de ~1,5 W, batterie 3 à 4 fois plus grosse, boîtier vers 130 × 75 × 45 mm et ~500 g, refroidissement, nouveaux objectifs, +250 à 450 €.
 - Ordre retenu : mesurer la voie 1 sur le matériel de l'étape 1 avant toute décision d'achat.
+
+### 11.8 Heure sans pile, correction de 11.6 (2026-12-14)
+
+- Garder l'heure avec l'horloge interne du RP2040 oblige à le laisser tourner à l'arrêt : environ 1 à 2 mA (estimation, avec le régulateur et la LED de la carte RP2040-Zero), soit une batterie de 2 400 mAh vide en un à trois mois dans un tiroir. En veille profonde, il consomme beaucoup moins, mais son horloge s'arrête.
+- Proposition : RP2040 en veille profonde, réveillé par le collier ; heure gardée par une puce RV-3028-C7 (~45 nA) alimentée directement par la batterie principale. Aucune pile bouton, conformément à 11.6.
+- Charge et 5 V : avec le viseur électronique, la pointe est estimée à 1 à 1,2 A sous 5 V ; les cartes limitées à 1 A (PowerBoost 1000C, bq25185) sont écartées. Candidats : module IP5306 (2,4 A, à tester au branchement du câble) ou Waveshare UPS HAT (C). Détail dans `docs/etape2/nomenclature.md`.
+- Le viseur électronique (oculaire estimé à 18–24 mm de diamètre) ne tient probablement pas dans la bande du capot au-dessus de la caméra (~11 à 14 mm de haut). Position à trancher avec le plan mécanique du vendeur.
