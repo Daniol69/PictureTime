@@ -24,7 +24,7 @@ iso = auto
 mode = color
 ```
 
-Valeurs possibles : `shutter` = `auto`, `1/1000`, `1/500`, `1/250`, `1/125`, `1/60`, `1/30`, `1/15`, `1/8`, `1/4`, `1/2`, `1` ; `iso` = `auto`, `100`, `200`, `400`, `800`, `1600`, `3200`, `6400` ; `preview` = `auto` (aperçu si un écran est branché) ou `off`. Le fichier est lu à chaque démarrage.
+Valeurs possibles : `shutter` = `auto`, `1/1000`, `1/500`, `1/250`, `1/125`, `1/60`, `1/30`, `1/15`, `1/8`, `1/4`, `1/2`, `1` ; `iso` = `auto`, `100`, `200`, `400`, `800`, `1600`, `3200`, `6400` ; `preview` = `auto` (aperçu si un écran est branché) ou `off` ; `capture` = `continuous` (normal) ou `switch` (test de la procédure 8). Le fichier est lu à chaque démarrage.
 
 > Rappel : quand tu mets la carte dans le PC, Windows propose de formater un disque. **Toujours Annuler.**
 > Avant de retirer la carte de l'appareil : coupe le courant **quand la LED est fixe** (pas pendant qu'elle clignote).
@@ -106,6 +106,22 @@ Le programme affiche l'image de la caméra en direct sur un écran branché sur 
 
 **À m'envoyer :** `picturetime.log`, `latency.csv`, `boot.log`, les photos du chronomètre, les valeurs du wattmètre et ton impression de fluidité.
 
+## Procédure 8 — Viseur fluide : la bascule de mode (mode de test)
+
+But : savoir si l'on peut viser à 40 images/s (mode réduit) et quand même photographier en pleine définition, sans trop de délai au déclenchement. Se fait avec l'écran de la procédure 7 branché.
+
+1. Ajoute `capture = switch` dans `picturetime.conf`, redémarre. Dans `picturetime.log` : `capture: switch (test)`.
+2. **Fluidité** : passe la main devant l'objectif. Compare avec la procédure 7 (qui tournait à ~10 images/s).
+3. Refais la **procédure 3, séries A et B** (20 appuis espacés chacune). À chaque appui, l'écran devient noir un instant, le temps que le capteur passe en pleine définition puis revienne : c'est normal dans ce mode.
+4. Ouvre 3 ou 4 des photos prises : vérifie qu'elles sont **bien exposées** (pas trop sombres ni trop claires) par rapport à ce que montrait l'écran.
+5. Remets `capture = continuous` (ou retire la ligne) pour revenir au mode normal.
+
+L'appareil écrit `switch.csv` : pour chaque photo, la durée de la bascule vers la pleine définition (`to_full_ms`), le délai jusqu'à la photo (`frame_ms`), le retour à l'aperçu (`back_ms`), la fluidité mesurée juste avant l'appui (`preview_fps`), et l'exposition de l'aperçu et de la photo (pour voir si elle est conservée). `latency.csv` donne comme d'habitude le délai entre l'appui et le début de la pose.
+
+**Ce qu'on cherche :** `preview_fps` vers 30 à 40, et `latency_ms` sous ~200 ms. Au-delà, la bascule est trop lente pour la photo de rue, et il faudra choisir entre photos de 3 Mpx et changement de matériel (document de conception, section 11.7).
+
+**À m'envoyer :** `switch.csv`, `latency.csv`, `picturetime.log` et les photos de l'étape 4.
+
 ## Résultats (je remplis ce tableau avec ce que tu m'envoies)
 
 | Mesure | Critère | Résultat | OK ? |
@@ -124,6 +140,9 @@ Le programme affiche l'image de la caméra en direct sur un écran branché sur 
 | Aperçu : fluidité | impression notée | | |
 | Aperçu : retard de l'image | relevé (≤ 100 ms souhaité, estimation) | | |
 | Aperçu : effet sur le délai au déclenchement et la consommation | relevé | | |
+| Bascule : fluidité de l'aperçu (`preview_fps`) | ≥ 30 images/s | | |
+| Bascule : délai au déclenchement (`latency_ms`) | < ~200 ms | | |
+| Bascule : exposition conservée | photo exposée comme l'aperçu | | |
 
 ### Paliers d'optimisation du démarrage
 

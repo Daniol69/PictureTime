@@ -31,6 +31,10 @@ class DrmPreview {
   // Puts a YUV420 frame of the given size on screen. False if the display refused it.
   bool show(const YuvPlane planes[3], uint32_t width, uint32_t height);
 
+  // Takes the frame off the screen and drops every buffer it knows: call before the camera's
+  // buffers are freed (sensor mode change). The screen stays black until the next show().
+  void forget_buffers();
+
   uint32_t screen_width() const { return mode_.hdisplay; }
   uint32_t screen_height() const { return mode_.vdisplay; }
   const std::string& device() const { return device_; }

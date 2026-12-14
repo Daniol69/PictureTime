@@ -25,4 +25,16 @@ std::string boot_line(double app_start_s, double ready_s) {
   return buf;
 }
 
+std::string switch_csv_header() {
+  return "index,to_full_ms,frame_ms,back_ms,preview_fps,preview_exposure_us,preview_gain,shot_exposure_us,shot_gain";
+}
+
+std::string to_switch_csv_line(const SwitchRecord& r) {
+  char buf[192];
+  std::snprintf(buf, sizeof buf, "%d,%.1f,%.1f,%.1f,%.1f,%" PRIu32 ",%.2f,%" PRIu32 ",%.2f", r.index, r.to_full_ms,
+                r.frame_ms, r.back_ms, r.preview_fps, r.preview_exposure_us, r.preview_gain, r.shot_exposure_us,
+                r.shot_gain);
+  return buf;
+}
+
 }  // namespace pt

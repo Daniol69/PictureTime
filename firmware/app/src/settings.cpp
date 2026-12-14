@@ -77,6 +77,10 @@ ParseResult parse_settings(std::string_view text) {
       if (value == "on") r.settings.bw_push = true;
       else if (value == "off") r.settings.bw_push = false;
       else r.warnings.push_back(where + "invalid bw_push '" + value + "'");
+    } else if (key == "capture") {
+      if (value == "continuous") r.settings.capture = CaptureMode::Continuous;
+      else if (value == "switch") r.settings.capture = CaptureMode::Switch;
+      else r.warnings.push_back(where + "invalid capture '" + value + "'");
     } else if (key == "preview") {
       if (value == "auto") r.settings.preview = true;
       else if (value == "off") r.settings.preview = false;

@@ -20,3 +20,10 @@ TEST(ShotLog, CsvLineNegativeLatencyIsVisible) {
 TEST(ShotLog, BootLine) {
   EXPECT_EQ(pt::boot_line(1.2341, 2.5), "app_start_s=1.234 ready_s=2.500");
 }
+
+TEST(ShotLog, SwitchRecordLine) {
+  pt::SwitchRecord r{7, 412.34, 530.0, 380.25, 39.7, 33000, 4.5f, 32950, 4.47f};
+  EXPECT_EQ(pt::switch_csv_header(),
+            "index,to_full_ms,frame_ms,back_ms,preview_fps,preview_exposure_us,preview_gain,shot_exposure_us,shot_gain");
+  EXPECT_EQ(pt::to_switch_csv_line(r), "7,412.3,530.0,380.2,39.7,33000,4.50,32950,4.47");
+}

@@ -12,6 +12,7 @@
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -145,7 +146,9 @@ int main() {
       else
         std::cerr << "preview: off (" << why << ")\n";
     }
-    pt::CaptureSession camera(settings);
+    const bool switching = settings.capture == pt::CaptureMode::Switch;
+    if (switching) std::cerr << "capture: switch (test) - fast preview, full resolution only for the shot\n";
+    pt::CaptureSession camera(settings, switching ? pt::SensorMode::Fast : pt::SensorMode::Full);
     camera.set_preview(preview.get());
     camera.start();
     if (!camera.wait_completed(3, seconds(5)))  // let auto-exposure settle
@@ -189,13 +192,39 @@ int main() {
         continue;
       }
       const uint32_t expected_exposure = settings.shutter_us ? *settings.shutter_us : 100000;
-      auto frame = camera.wait_frame_after(*press, pt::frame_wait_timeout(expected_exposure));
+      std::optional<pt::SwitchRecord> sw;
+      if (switching) {
+        // Test mode: measure how long the sensor takes to go to full resolution and back.
+        sw = pt::SwitchRecord{};
+        sw->preview_fps = camera.recent_fps();
+        sw->preview_exposure_us = camera.last_exposure_us();
+        sw->preview_gain = camera.last_gain();
+        const auto t0 = steady_clock::now();
+        camera.switch_mode(pt::SensorMode::Full);
+        sw->to_full_ms = duration<double, std::milli>(steady_clock::now() - t0).count();
+      }
+      const auto t_wait = steady_clock::now();
+      auto frame = camera.wait_frame_after(*press, pt::frame_wait_timeout(expected_exposure) + (switching ? seconds(2) : seconds(0)));
+      if (sw) {
+        sw->frame_ms = sw->to_full_ms + duration<double, std::milli>(steady_clock::now() - t_wait).count();
+        const auto t1 = steady_clock::now();
+        const int before = camera.completed();
+        camera.switch_mode(pt::SensorMode::Fast);
+        camera.wait_completed(before + 1, seconds(2));
+        sw->back_ms = duration<double, std::milli>(steady_clock::now() - t1).count();
+      }
       if (!frame) {
         std::cerr << "no frame after press (timeout)\n";
         led.set(pt::LedState::Error);
         continue;
       }
       const int index = next_index++;
+      if (sw) {
+        sw->index = index;
+        sw->shot_exposure_us = frame->info.exposure_us;
+        sw->shot_gain = frame->md.analogue_gain;
+        append_line(data / "switch.csv", pt::to_switch_csv_line(*sw), pt::switch_csv_header());
+      }
       const uint64_t press_ns = *press;
       led.set(pt::LedState::Writing);
       queue.push([frame = std::move(*frame), index, press_ns, dcim, data]() mutable {

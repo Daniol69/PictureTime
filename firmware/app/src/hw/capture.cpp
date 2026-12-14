@@ -17,6 +17,7 @@ namespace {
 
 constexpr unsigned kBuffers = 4;
 const Size kRawSize{4056, 3040};
+const Size kFastRawSize{2028, 1520};  // 2 x 2 binned, full field of view
 const Size kViewfinderSize{640, 480};
 
 struct FormatInfo {
@@ -43,7 +44,7 @@ std::string now_exif_datetime() {
 
 }  // namespace
 
-CaptureSession::CaptureSession(const Settings& settings) : settings_(settings) {
+CaptureSession::CaptureSession(const Settings& settings, SensorMode mode) : settings_(settings) {
   manager_ = std::make_unique<CameraManager>();
   if (manager_->start() != 0) throw std::runtime_error("camera manager failed to start");
   // The sensor can finish probing a little after boot: retry for up to 3 s.
@@ -52,12 +53,16 @@ CaptureSession::CaptureSession(const Settings& settings) : settings_(settings) {
   if (manager_->cameras().empty()) throw std::runtime_error("no camera detected");
   camera_ = manager_->cameras().front();
   if (camera_->acquire() != 0) throw std::runtime_error("camera busy");
+  configure(mode);
+}
 
+void CaptureSession::configure(SensorMode mode) {
+  mode_ = mode;
   config_ = camera_->generateConfiguration({StreamRole::Raw, StreamRole::Viewfinder});
   if (!config_ || config_->size() != 2) throw std::runtime_error("cannot configure raw + viewfinder streams");
   StreamConfiguration& raw = config_->at(0);
   raw.pixelFormat = formats::SRGGB12_CSI2P;
-  raw.size = kRawSize;
+  raw.size = mode == SensorMode::Full ? kRawSize : kFastRawSize;  // the raw size picks the sensor mode
   raw.bufferCount = kBuffers;
   StreamConfiguration& vf = config_->at(1);
   vf.pixelFormat = formats::YUV420;
@@ -102,14 +107,20 @@ CaptureSession::CaptureSession(const Settings& settings) : settings_(settings) {
       mapped_[fd] = {static_cast<uint8_t*>(addr), length};
     }
   }
-  camera_->requestCompleted.connect(this, &CaptureSession::on_request_completed);
+}
+
+void CaptureSession::release_buffers() {
+  for (auto& [fd, m] : mapped_) munmap(m.first, m.second);
+  mapped_.clear();
+  on_screen_ = nullptr;
+  requests_.clear();
+  allocator_.reset();
+  config_.reset();
 }
 
 CaptureSession::~CaptureSession() {
   stop();
-  for (auto& [fd, m] : mapped_) munmap(m.first, m.second);
-  requests_.clear();
-  allocator_.reset();
+  release_buffers();
   if (camera_) camera_->release();
   camera_.reset();
   if (manager_) manager_->stop();
@@ -121,13 +132,17 @@ void CaptureSession::start() {
     const int64_t exp = *settings_.shutter_us;
     controls.set(controls::ExposureTime, static_cast<int32_t>(exp));
     // Long exposures need a frame duration at least as long as the exposure.
-    const int64_t max_frame = std::max<int64_t>(100000, exp + 20000);
+    const int64_t max_frame = std::max<int64_t>(mode_ == SensorMode::Fast ? 33333 : 100000, exp + 20000);
     controls.set(controls::FrameDurationLimits, Span<const int64_t, 2>({int64_t{0}, max_frame}));
+  } else if (mode_ == SensorMode::Fast) {
+    // Smooth preview: between 40 and 30 frames/s, the auto exposure working within 1/30 s.
+    controls.set(controls::FrameDurationLimits, Span<const int64_t, 2>({int64_t{25000}, int64_t{33333}}));
   }
   if (settings_.iso) controls.set(controls::AnalogueGain, iso_to_gain(*settings_.iso).analogue);
   // Auto shutter: the tuning file's "short" profile caps the exposure at 1/30 s (33333 us).
   if (!settings_.shutter_us) controls.set(controls::AeExposureMode, controls::ExposureShort);
 
+  camera_->requestCompleted.connect(this, &CaptureSession::on_request_completed);
   if (camera_->start(&controls) != 0) throw std::runtime_error("camera start failed");
   running_ = true;
   for (auto& request : requests_) {
@@ -138,6 +153,40 @@ void CaptureSession::start() {
 bool CaptureSession::wait_completed(int count, std::chrono::milliseconds timeout) {
   std::unique_lock<std::mutex> lock(mu_);
   return cv_.wait_for(lock, timeout, [&] { return completed_ >= count; });
+}
+
+int CaptureSession::completed() {
+  std::lock_guard<std::mutex> lock(mu_);
+  return completed_;
+}
+
+double CaptureSession::recent_fps() {
+  std::lock_guard<std::mutex> lock(mu_);
+  if (recent_ts_.size() < 2 || recent_ts_.back() <= recent_ts_.front()) return 0.0;
+  return (recent_ts_.size() - 1) * 1e9 / static_cast<double>(recent_ts_.back() - recent_ts_.front());
+}
+
+uint32_t CaptureSession::last_exposure_us() {
+  std::lock_guard<std::mutex> lock(mu_);
+  return last_exposure_us_;
+}
+
+float CaptureSession::last_gain() {
+  std::lock_guard<std::mutex> lock(mu_);
+  return last_gain_;
+}
+
+void CaptureSession::switch_mode(SensorMode mode) {
+  stop();
+  // The screen may still show one of the buffers about to be freed: let it drop them first.
+  if (preview_) preview_->forget_buffers();
+  release_buffers();
+  {
+    std::lock_guard<std::mutex> lock(mu_);
+    recent_ts_.clear();  // the frame rate changes with the mode
+  }
+  configure(mode);
+  start();
 }
 
 std::optional<CapturedFrame> CaptureSession::wait_frame_after(uint64_t press_ts_ns,
@@ -159,7 +208,6 @@ void CaptureSession::stop() {
   running_ = false;
   camera_->stop();
   camera_->requestCompleted.disconnect(this);
-  on_screen_ = nullptr;
 }
 
 CapturedFrame CaptureSession::copy_frame(Request* request, const FrameInfo& info) {
@@ -203,6 +251,10 @@ void CaptureSession::on_request_completed(Request* request) {
   {
     std::unique_lock<std::mutex> lock(mu_);
     ++completed_;
+    recent_ts_.push_back(info.sensor_ts_ns);
+    if (recent_ts_.size() > 16) recent_ts_.pop_front();
+    last_exposure_us_ = info.exposure_us;
+    last_gain_ = md.get(controls::AnalogueGain).value_or(1.0f);
     if (waiting_ && !result_ && exposure_started_after(info, press_ts_ns_)) {
       lock.unlock();
       CapturedFrame frame = copy_frame(request, info);

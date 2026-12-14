@@ -53,3 +53,14 @@ TEST(Settings, PreviewDefaultsToAutoAndCanBeTurnedOff) {
   EXPECT_TRUE(bad.settings.preview);
   EXPECT_EQ(bad.warnings.size(), 1u);
 }
+
+TEST(Settings, CaptureModeDefaultsToContinuousAndAcceptsSwitch) {
+  EXPECT_EQ(pt::parse_settings("").settings.capture, pt::CaptureMode::Continuous);
+  auto sw = pt::parse_settings("capture = switch\n");
+  EXPECT_EQ(sw.settings.capture, pt::CaptureMode::Switch);
+  EXPECT_TRUE(sw.warnings.empty());
+  EXPECT_EQ(pt::parse_settings("capture=continuous\n").settings.capture, pt::CaptureMode::Continuous);
+  auto bad = pt::parse_settings("capture=fast\n");
+  EXPECT_EQ(bad.settings.capture, pt::CaptureMode::Continuous);
+  EXPECT_EQ(bad.warnings.size(), 1u);
+}

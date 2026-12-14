@@ -162,10 +162,16 @@ bool DrmPreview::show(const YuvPlane planes[3], uint32_t width, uint32_t height)
                          static_cast<uint32_t>(dst.h), 0, 0, width << 16, height << 16) == 0;
 }
 
-DrmPreview::~DrmPreview() {
+void DrmPreview::forget_buffers() {
   if (fd_ < 0) return;
   if (plane_id_ && crtc_id_) drmModeSetPlane(fd_, plane_id_, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
   for (const auto& [dmabuf, fb] : fbs_) drmModeRmFB(fd_, fb);
+  fbs_.clear();
+}
+
+DrmPreview::~DrmPreview() {
+  if (fd_ < 0) return;
+  forget_buffers();
   if (black_fb_) drmModeRmFB(fd_, black_fb_);
   if (black_handle_) {
     drm_mode_destroy_dumb destroy{};
