@@ -47,8 +47,8 @@ def cyl(cx, cy, d, z0, z1):
 
 # (key, label, envelope, source, crosses_wall)
 COMPONENTS = [
-    ("camera", "Caméra IMX477 : carte 38 x 38 + monture CS (17,8 mm)",
-     box(LX - 19, LX + 19, Y0, Y0 + 17.8, LZ - 19, LZ + 19), "fiche", False),
+    ("camera", "Caméra Arducam IMX477 : carte 38 x 38, support 12,5 + carte et connecteur 4,4 mm",
+     box(LX - 19, LX + 19, Y0, Y0 + 16.9, LZ - 19, LZ + 19), "modèle 3D Arducam", False),
     ("pi", "Raspberry Pi Zero 2 W, debout, face composants vers le dos",
      box(47, 112, 22.0, 28.0, 14, 44), "fiche (65 x 30) ; épaisseur 6 estimée", False),
     ("sd", "Carte microSD, sort par une fente sur la tranche côté viseur",
