@@ -125,3 +125,7 @@ Le budget estimé passe d'environ 500–750 € à **environ 620–900 €**. Le
 1. **Étape 1 d'abord**, avec le matériel déjà commandé : consommation, bascule, aperçu sur la télé. Ces mesures décident du module de charge et confirment le besoin d'un viseur fluide.
 2. **Demander le plan mécanique du viseur électronique** au vendeur, puis je vérifie dans la CAO où il tient. C'est le choix qui peut changer la forme du boîtier.
 3. Ensuite seulement, commander : viseur, charge, batterie, capteurs, et faire chiffrer le capot.
+
+## Piste : pièces d'un vieil argentique (2026-12-14)
+
+Un boîtier « pour pièces » (hors d'usage) peut fournir molette de vitesse, déclencheur fileté (ce qui règle la question de la norme ISO 6053), griffe flash, voire molette ISO (« ASA ») ou de correction selon le modèle. À garder : la pièce visible et son axe ; on ajoute dessous l'aimant, le capteur AS5600 et un cran à bille, car le cran d'origine est le plus souvent dans le mécanisme de l'appareil. Le logiciel s'adapte aux graduations (table angle → valeur par molette). À éviter : démonter un appareil qui fonctionne encore. Objectifs et viseur optique de l'argentique : inutilisables ici (champ ×5,6 environ, pas de mise au point visible). La CAO sera adaptée aux cotes des pièces récupérées.
