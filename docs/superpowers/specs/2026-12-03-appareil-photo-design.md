@@ -374,3 +374,14 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
 - **Déclencheur fileté, comme sur les argentiques** (révisé le même jour, la porteuse ne voulait pas d'un bouton en caoutchouc, ce qui n'en est pas un) : bouton métal usiné (accent rouge) avec un filetage de déclencheur au centre, pour visser un bouton souple du commerce, voire un déclencheur souple à câble. Filetage normalisé par ISO 6053 (conique) : cotes à obtenir (norme ~44 CHF, ou mesure d'un bouton souple acheté) ; à défaut d'usinage possible, intégrer un bouton fileté de récupération ou de rechange.
 - **Molettes :** gravées et usinées avec le capot pour une finition homogène ; un bouton alu du commerce (Adafruit 5528) reste une solution de secours pour la vitesse, sans graduations.
 
+
+### 11.10 Cartes électroniques sur mesure (décision de principe du porteur, 2026-12-14)
+
+- But : supprimer le câblage volant entre modules et placer chaque capteur exactement où la mécanique l'attend.
+- Deux cartes, contours tirés de la CAO du boîtier :
+  1. **Carte du dessus**, sous le capot : capteurs des molettes centrés sous leurs axes (AS5600 ou Grayhill 94H), déclencheur (Alps SKRN à deux étages ou Omron D2F), capteurs du collier, LED, contact de la griffe et son optocoupleur.
+  2. **Carte principale**, contre le Pi : microcontrôleur, charge et 5 V, coupure du Pi, prise USB-C (charge + données), connecteur batterie, liaison au Pi et à la carte du dessus (nappe souple).
+- Démarche en deux temps :
+  - **Version « liaison »** d'abord : les modules déjà validés (RP2040-Zero, module de charge) sont soudés sur la carte comme des composants. Peu de risque, la carte remplace surtout les fils.
+  - **Version intégrée** ensuite, seulement si la place l'exige : puces soudées directement (charge, microcontrôleur). La partie charge de batterie reprend alors à l'identique un schéma de référence du fabricant.
+- Préalable : valider chaque fonction avec les modules du commerce (étape 2), puis dessiner les cartes. Fabrication et montage des composants par un service en ligne (JLCPCB ou équivalent), commande passée par le porteur. Prévoir au moins deux tours de fabrication.
