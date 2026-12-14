@@ -1,5 +1,7 @@
 # Nomenclature de l'appareil final (v3, viseur électronique)
 
+**Mise à jour du 2026-12-14 (spec 11.9) :** plus d'heure du tout (RV-3028 retirée), pas de bouton souple vissé, bosse de viseur acceptée, mode clé USB automatique au branchement.
+
 Recherche du 2026-12-14. Elle remplace, pour les pièces qu'elle cite, les lignes correspondantes de `pieces.md`, écrites avant le viseur électronique et la disposition v3.
 
 **Rien n'est à commander maintenant.** Trois mesures de l'étape 1 conditionnent les choix : la consommation réelle (procédure 7), la durée de la bascule de mode (procédure 8) et la cote des pièces reçues. Les prix sont relevés en ligne, indicatifs, hors port et douane ; « estimation » veut dire non vérifié.
@@ -14,12 +16,12 @@ Recherche du 2026-12-14. Elle remplace, pour les pièces qu'elle cite, les ligne
 | Charge USB-C + 5 V | Module IP5306 (2,4 A en sortie), à défaut Waveshare UPS HAT (C) | ~3–5 € / ~20 € (estimation) |
 | Coupure du 5 V du Pi | Interrupteur de charge ou MOSFET P piloté par le microcontrôleur | ~1–3 € (estimation) |
 | Microcontrôleur | RP2040-Zero (Waveshare) | ~5 € |
-| Heure | Puce horloge RV-3028-C7 alimentée par la batterie principale (pas de pile) | ~3–10 € (estimation) |
+| ~~Heure~~ | ~~Puce horloge RV-3028-C7~~ | Retirée le 2026-12-14 (spec 11.9) |
 | Prise USB-C (charge + photos) | SparkFun BOB-17110 (USB 2.0, D+/D−) | ~3 $ |
 | Lecture des 3 molettes | 3 × AS5600 (ou AS5600L) + 3 aimants diamétraux 6 × 2,5 mm | ~3–8 $ + ~0,6 $ par molette |
 | Crans des molettes | Pistons à bille M3 (ou bille Ø 3 mm + ressort dans un logement imprimé) | ~1 € pièce (estimation) |
-| Molettes | Vitesse : bouton alu usiné Ø 20 mm (Adafruit 5528, argent) ; ISO Ø 14 mm et roue : à faire usiner avec le capot | ~5–8 $ / avec le capot |
-| Déclencheur | Microrupteur Omron D2F-01F | ~0,5–1,2 $ |
+| Molettes | Les trois gravées et usinées avec le capot ; secours pour la vitesse : bouton alu Ø 20 mm (Adafruit 5528), sans graduations | avec le capot / ~6 $ |
+| Déclencheur | Microrupteur Omron D2F-01F + bouton métal usiné avec le capot (pas de bouton souple vissé) | ~0,5–1,2 $ |
 | Capteur d'œil (optionnel) | Adafruit VCNL4040 (4161) | ~6 $ |
 | Griffe flash | Adaptateur JJC JSC-2 démonté + optocoupleur PC817 | ~5 € + ~0,3 € |
 | Inserts | Inserts laiton à chaud M2 et M2,5 (CNC Kitchen, vendus par Prusa) ; insert 1/4" pour le trépied | ~10–15 € les sachets (estimation) |

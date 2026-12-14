@@ -365,3 +365,12 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
 - Proposition : RP2040 en veille profonde, réveillé par le collier ; heure gardée par une puce RV-3028-C7 (~45 nA) alimentée directement par la batterie principale. Aucune pile bouton, conformément à 11.6.
 - Charge et 5 V : avec le viseur électronique, la pointe est estimée à 1 à 1,2 A sous 5 V ; les cartes limitées à 1 A (PowerBoost 1000C, bq25185) sont écartées. Candidats : module IP5306 (2,4 A, à tester au branchement du câble) ou Waveshare UPS HAT (C). Détail dans `docs/etape2/nomenclature.md`.
 - Le viseur électronique (oculaire estimé à 18–24 mm de diamètre) ne tient probablement pas dans la bande du capot au-dessus de la caméra (~11 à 14 mm de haut). Position à trancher avec le plan mécanique du vendeur.
+
+### 11.9 Simplifications (décisions du porteur, 2026-12-14)
+
+- **Bosse de viseur acceptée** sur le capot si l'oculaire du viseur électronique ne tient pas dans la bande. Forme à dessiner avec le plan mécanique du vendeur.
+- **Plus d'heure du tout** (remplace 11.6 et 11.8) : ni module horloge, ni puce RV-3028, ni RP2040 qui tourne pour l'heure. Le Pi repart de la dernière heure enregistrée sur la carte : dates fausses, photos dans l'ordre. Le RP2040 reste en veille profonde à l'arrêt, uniquement pour l'extinction propre (attendre la fin de l'écriture de la photo avant de couper le Pi) ; consommation à l'arrêt estimée à quelques centaines de µA. Le fichier `HEURE` reste possible en option logicielle, sans matériel.
+- **Mode clé USB automatique :** brancher le câble suffit, même appareil éteint. Le RP2040 voit le 5 V du câble, allume le Pi, qui démarre directement en mode clé USB (environ 5 à 10 s, estimation, avant que le disque apparaisse sur l'ordinateur). Débrancher après éjection éteint le Pi. Collier sur ON pendant le branchement : l'appareil passe aussi en mode clé USB (on ne photographie pas branché, cf. 7.x).
+- **Pas de bouton souple vissé** : la porteuse n'en veut pas. Le déclencheur est un bouton métal usiné (accent rouge), commandé avec le capot ; plus de douille filetée.
+- **Molettes :** gravées et usinées avec le capot pour une finition homogène ; un bouton alu du commerce (Adafruit 5528) reste une solution de secours pour la vitesse, sans graduations.
+
