@@ -154,3 +154,11 @@ Principe (décision du porteur, 2026-12-14) : acheter le maximum de pièces dont
 | Viseur électronique | YX Microdisplay HMX039 | **Aucun plan publié** | — | Plan à demander au vendeur |
 
 Restent à dessiner sur mesure, faute de pièce du commerce : capot (avec bosse), faces gravées des molettes si l'on n'utilise pas les boutons du commerce, roues crantées (tôle inox découpée au laser), axes des molettes, déclencheur fileté.
+
+## Compléments du 2026-12-14 (soir)
+
+- **Module IP5306 :** modèle 3D simplifié trouvé par le porteur (`plans/ip5306-module-mutz.stl`, auteur MUTZ sur Printables, licence CC BY-NC 4.0 : usage personnel seulement). Carte 25 × 20 mm, 4 mm de haut avec la prise USB-C, qui dépasse de 1 mm. Valable seulement si le module acheté est celui de la photo du modèle. Sa prise USB-C ne transporte sans doute que le courant : la prise de l'appareil reste la carte SparkFun (5 V vers l'entrée du module, D+/D− vers le Pi).
+- **Référence qui valide notre base :** le projet EVFCamera (github.com/werksmini/EVFCamera) utilise Pi Zero 2 W + caméra HQ IMX477 + micro-OLED HDMI 0,4" 1280 × 960 à 60 Hz avec oculaire ×12,5, alimentés par un Adafruit bq25185 (boost 5 V de 1 A). Modèle d'écran, dimensions et consommation non publiés. Son déclencheur : Alps SKRNPEE010, contacteur à deux étages (mi-course + déclenchement).
+- **Viseurs électroniques candidats** (aucun ne publie de plan, à demander) : YX Microdisplay HMX039 (1024 × 768, oculaire, HDMI, ~189 $) ; Tindie (1024 × 768 + optique, 163 $) ; Hicenda (184–286 $) ; Displayman 0,40" 1440 × 1080, carte mini-HDMI, dégagement oculaire 25 mm, champ 32°, sur devis ; micro-OLED 0,39–0,4" 1280 × 960 HDMI avec oculaire (type EVFCamera), vendeur à trouver.
+- **Griffe flash :** au sommet de la bosse du viseur, au-dessus de l'objectif (disposition des appareils à viseur central).
+- **Molettes à 16 positions Grayhill pour les trois molettes :** possible si chaque molette a au plus 16 positions (correction : ±2 IL au tiers ou ±3 IL au demi = 13 positions). Rotation sans butée : butée à ajouter dans notre molette si besoin. Supprime capteurs AS5600, aimants et pistons à bille. À juger en main (~5 € la pièce).
