@@ -11,7 +11,7 @@ Le script place chaque composant comme un volume (boîte ou cylindre), vérifie 
 - **Au centre, derrière l'objectif :** la caméra (38 × 38 mm, 17,8 mm de profondeur avec la monture CS).
 - **Derrière la caméra, contre le dos :** le Pi Zero 2 W debout, face composants vers le dos. Une plaque d'aluminium relie sa puce à la semelle métal pour évacuer la chaleur (~1,5 W).
 - **Côté poignée, au fond :** la batterie 104050 (~2 500 mAh) debout.
-- **Côté poignée, devant :** la prise USB-C, le module de charge et le microcontrôleur, debout côte à côte ; l'horloge au-dessus.
+- **Côté poignée, devant :** la prise USB-C, le module de charge et le microcontrôleur, debout côte à côte (le microcontrôleur garde aussi l'heure : plus de module horloge à pile depuis le 2026-12-14).
 - **Côté viseur, en haut :** le bloc viseur, sous la griffe.
 - **Sous le capot :** les capteurs des molettes, le déclencheur et son collier.
 

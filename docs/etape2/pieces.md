@@ -41,7 +41,7 @@ Prix relevés en ligne en décembre 2026, indicatifs, hors frais de port. Une li
 | Microcontrôleur | RP2040-Zero (Waveshare) ou équivalent | ~5 € | Lit les molettes, pilote l'alimentation. |
 | Charge USB-C + 5 V | Adafruit PowerBoost 1000C (broche « EN » pour couper le 5 V) ; ou module IP5306 bon marché | ~25 € / ~3 € | Le PowerBoost permet de charger pendant l'utilisation. |
 | Batterie | LiPo 1S ~2 500 mAh avec protection, format 104050 (10 × 40 × 50 mm) | ~10–15 € (estimation) | À confirmer après la mesure de consommation de l'étape 1. |
-| Module horloge | DS3231 mini + pile CR1220 | ~4 € | Décidé. |
+| ~~Module horloge~~ | ~~DS3231 mini + pile CR1220~~ | ~~~4 €~~ | Retiré le 2026-12-14 : l'heure est gardée par le microcontrôleur (spec 11.6). |
 | Divers | Inserts filetés M2/M3, vis, fils, gaine, connecteurs | ~15 € | |
 
 ### Boîtier

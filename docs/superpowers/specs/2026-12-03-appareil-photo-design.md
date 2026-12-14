@@ -341,3 +341,10 @@ Le viseur optique montre le cadrage, pas la netteté. Pistes, de la plus simple 
   3. **Démarrage** : l'initialisation de l'affichage peut ajouter du temps.
   4. **Place** : un oculaire est plus volumineux que le bloc du LeBox ; sa position (milieu ou coin) se décide avec la pièce réelle.
 - Premier test sans rien acheter de spécial : afficher l'aperçu sur une télé par la sortie mini-HDMI du Pi (adaptateur mini-HDMI vers HDMI nécessaire), et mesurer fluidité, délai et consommation.
+
+### 11.6 Plus de module horloge à pile (décision du porteur, 2026-12-14)
+
+- La porteuse ne tient pas à l'horodatage : le module DS3231 et sa pile CR1220 sont retirés (remplace la partie « Horloge » de 7.2).
+- L'heure est gardée sans pièce de plus par le microcontrôleur, qui reste alimenté par la batterie même appareil éteint (horloge interne du RP2040) ; il la transmet au Pi au démarrage. Elle n'est perdue que si la batterie se vide complètement ou est débranchée.
+- Dans ce cas, l'appareil repart de la dernière heure enregistrée sur la carte : les dates sont fausses, mais les photos restent dans l'ordre (le nom des fichiers, PT_00001, PT_00002…, ne dépend pas de l'heure).
+- Le réglage de l'heure par le fichier `HEURE` reste possible, pour qui voudrait des dates justes.

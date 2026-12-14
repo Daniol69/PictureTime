@@ -61,8 +61,6 @@ COMPONENTS = [
      box(9, 31, Y0 + 1.5, Y0 + 7.5, Z0 + 0.5, Z0 + 19.5), "fiche (19 x 22, selon le vendeur)", False),
     ("mcu", "Microcontrôleur RP2040-Zero, debout",
      box(9, 32.5, Y0 + 8.5, Y0 + 14.2, Z0 + 0.5, Z0 + 18.5), "fiche (23,5 x 18 x 5,7)", False),
-    ("rtc", "Horloge DS3231 + pile CR1220",
-     box(6, 22, Y0 + 1.5, Y0 + 15.5, 26, 35), "estimation", False),
     ("divers", "Coupure d'alim du Pi + optocoupleur du flash",
      box(25, 36, Y0 + 9.5, Y0 + 17.5, 26, 30), "estimation", False),
     ("viseur", "Bloc viseur récupéré (LeBox), 20 x 11 mm de section visée",
