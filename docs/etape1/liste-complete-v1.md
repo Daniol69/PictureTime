@@ -88,3 +88,11 @@ Viseur électronique (plan à demander d'abord), capteurs AS5600 et aimants, cap
 - **Barrette** : un seul morceau de 3 broches suffit (broches 6, 8, 10 pour l'adaptateur série) ; n'importe quelle barrette mâle sécable 2,54 mm.
 - **Mini-HDMI** : le Pi a une prise mini-HDMI femelle. Soit un câble mini-HDMI mâle → HDMI mâle (direct vers la télé), soit un adaptateur court mini-HDMI mâle → HDMI femelle + un câble HDMI existant. Éviter l'embout rigide qui fait levier sur la prise du Pi.
 - **Câble micro-USB données** : micro-USB mâle (côté Pi, prise marquée « USB », pas « PWR ») → USB-A mâle ou USB-C mâle selon les prises de l'ordinateur.
+
+## Deuxième vérification (2026-12-14)
+
+- **RP2040 « Binghe Mini Zero »** (Amazon, ~9 €) : copie de la Waveshare RP2040-Zero (mêmes caractéristiques). Convient pour la v1 ; cotes à mesurer à réception (les copies ne sont pas garanties identiques au plan Waveshare).
+- **Charge + 5 V : Seeed Lipo Rider Plus** (Amazon, ~9 € + ~9 € de port) à la place du module IP5306 générique. Puce ETA9740 (pas une IP5306), entrée USB-C, charge jusqu'à 2 A, sortie 5 V / 2,4 A (prise USB-A + broches), 3,3 V / 250 mA. Carte ~25 × 41 mm ; schéma et fichiers de la carte publiés par Seeed. Plus grande que le module de 25 × 20 : la coque d'essai sera adaptée. Le fichier 3D IP5306 trouvé ne sert plus.
+- **Bouton souple Stalora** (lot de 6, ~9 €) : convient pour la v1 (choisir le look, mesurer le filetage) ; diamètre non indiqué : vérifier ≤ 11 mm. Matière annoncée tantôt aluminium, tantôt laiton.
+- **Pistons à bille Fafeicy M3 × 8** (10 pièces, ~11,60 €) : conviennent ; force du ressort non indiquée, c'est le banc d'essai qui dira. Livraison annoncée après Noël.
+- **Prise USB-C** à la place de la SparkFun BOB-17110, introuvable : Adafruit 4090 « USB C Breakout Board - Downstream Connection » (Pimoroni, Kubii…) ou une carte générique « USB-C 16 broches » **avec D+ et D− sorties et résistances 5,1 kΩ sur CC**. Éviter les cartes « 6 broches » (courant seulement, pas de données).
