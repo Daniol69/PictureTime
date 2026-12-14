@@ -38,6 +38,13 @@ Le plus intéressant est l'**IMX294** : un capteur Micro 4/3, environ 8 fois la 
 
 C'est une **version 2 possible**, pas un ajustement de la version actuelle.
 
+## Et le FourThirdsEye sur le Pi Zero 2 W ? (2026-12-14)
+
+- **Pas directement.** Le module demande un connecteur caméra **4 voies** ; celui du Pi Zero 2 W n'en câble que **2**. Le câble se branche (même connecteur 22 broches), mais il manque deux voies de données.
+- Même si le capteur et son pilote acceptaient de tourner sur 2 voies (rien ne l'indique : le pilote est écrit pour 4 voies), la cadence tomberait au mieux à la moitié environ : on retomberait sous les 30 images/s visées.
+- **Le compromis intéressant est le Compute Module 4 (pas 5)** : il a une entrée caméra 4 voies, et il utilise **la même électronique caméra que le Pi Zero 2 W** (même récepteur, même processeur d'image), sur laquelle FourThirdsEye a été testé. Notre programme fonctionnerait tel quel. Il consomme plus que le Zero mais moins que le CM5, et la carte fait 55 × 40 mm. Il faut toujours une petite carte support à concevoir.
+- À vérifier avant toute décision, auprès du concepteur du FourThirdsEye : la cadence obtenue en pleine définition sur CM4, la consommation du module, ses dimensions.
+
 ## Sources
 
 - [FourThirdsEye (Hackster)](https://hackster.io/news/will-whang-s-fourthirdseye-puts-a-sony-imx294-sensor-on-your-raspberry-pi-5-or-compute-module-4-db7af9ea10a2), [lancement à 399 $](https://www.hackster.io/news/will-whang-launches-the-fourthirdeye-giving-the-raspberry-pi-5-micro-four-thirds-support-for-399-dc0001c607cc), [caractéristiques et cadences (Electronics-lab)](https://www.electronics-lab.com/news/fourthirdeye-v1-0-micro-four-thirds-m4-3-camera-module-for-raspberry-pi-5-and-cm4-with-imx294-sensor-and-open-source-design/), [CNX Software](https://www.cnx-software.com/2025/03/27/fourthirdseye-is-an-open-source-hardware-10-7mp-imx294-camera-module-for-the-raspberry-pi-5-cm4/)
