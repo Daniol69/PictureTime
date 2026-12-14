@@ -1,5 +1,7 @@
 # Étape 1 — Panier Amazon (version avec soudure)
 
+**Remplacé le 2026-12-14 par `liste-complete-v1.md`** (liste complète de la v1, sans le jetable AgfaPhoto).
+
 Préparé le 2026-12-03. Tu as déjà : multimètre, fer à souder, lecteur microSD.
 
 ## Lien d'ajout groupé
