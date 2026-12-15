@@ -1,4 +1,6 @@
-"""Fit-test shell (first 3D print): the v3 body, hollow, with a removable back, holding the real parts.
+"""SUPERSEDED by cad/coque_v1.py (v1 parts chosen on 2026-12-14). Kept for history.
+
+Fit-test shell (first 3D print): the v3 body, hollow, with a removable back, holding the real parts.
 
 Positions and fixings come from the official mechanical drawings (docs/etape1/plans/):
 - Raspberry Pi Zero 2 W: 65 x 30 mm board, M2.5 holes 3.5 mm from the edges (58 x 23 mm apart);

@@ -1,5 +1,7 @@
 # Coque d'essai : première impression, pour y monter le vrai matériel
 
+> **Remplacée le 2026-12-15 par `docs/concepts/coque-v1/`** (pièces de la v1 choisies le 14 décembre). Ne pas imprimer celle-ci : deux plots du Pi et deux languettes du dos entrent dans la paroi.
+
 C'est la v3 en coque creuse, avec un dos amovible. Elle reçoit les pièces réelles : on vérifie qu'elles tiennent, on branche, on fait des photos avec, et on la prend en main avec le vrai poids des pièces.
 
 | Fichier | Contenu |
